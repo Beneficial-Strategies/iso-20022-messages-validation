@@ -15,6 +15,8 @@ public partial class InstructionProcessingStatus5Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public InstructionProcessingStatus5Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("InstructionProcessingStatus5.Status is required (1..1)."); 
+
         // ── AttendanceCardNumber1Rule ── if AttendanceCardNumber is present: Status equals AttendanceConfirmed
         // If AttendanceCardNumber is present, then Status must be ATTC (AttendanceConfirmed).
         RuleFor(x => x).Custom((x, ctx) =>

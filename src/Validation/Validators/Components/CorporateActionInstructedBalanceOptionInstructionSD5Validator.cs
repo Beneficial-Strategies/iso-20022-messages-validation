@@ -23,6 +23,7 @@ public partial class CorporateActionInstructedBalanceOptionInstructionSD5Validat
         RuleFor(x => x.OptionNumber).SetValidator(optionNumber1ChoiceValidator!);
         RuleFor(x => x.TransactionContraCUSIP).SetValidator(otherIdentification2Validator!);
         RuleFor(x => x.TransactionIdentificationOversubscriptionQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
+        RuleFor(x => x.TransactionIdentificationStatus).NotDefaultValue().WithMessage("CorporateActionInstructedBalanceOptionInstructionSD5.TransactionIdentificationStatus is required (1..1)."); 
         RuleFor(x => x.TaxCategory).MaximumItems(99).WithMessage("CorporateActionInstructedBalanceOptionInstructionSD5.TaxCategory may have at most 99 items."); 
         RuleForEach(x => x.TaxCategory).SetValidator(taxCategory2Validator!);
         AddHandWrittenRules();

@@ -19,6 +19,7 @@ public partial class TradeStatusReport1Validator : AbstractValidator<ITradeStatu
     {
         RuleFor(x => x.OriginalMessageDetails).NotNull().WithMessage("TradeStatusReport1.OriginalMessageDetails is required (1..1)."); 
         RuleFor(x => x.OriginalMessageDetails).SetValidator(originalMessage1Validator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TradeStatusReport1.Status is required (1..1)."); 
         RuleForEach(x => x.StatusReason).SetValidator(statusReasonInformation8Validator!);
         AddHandWrittenRules();
     }

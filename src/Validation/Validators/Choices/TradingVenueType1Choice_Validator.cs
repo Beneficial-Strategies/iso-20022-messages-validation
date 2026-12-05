@@ -15,8 +15,10 @@ public class TradingVenueType1Choice_Validator : AbstractValidator<ITradingVenue
     public TradingVenueType1Choice_Validator()
     {
         var offVenueVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradingVenueType1Choice.IOffVenue>();
+        offVenueVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradingVenueType1Choice.OffVenue.Value is required (1..1)."); 
 
         var onVenueVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradingVenueType1Choice.IOnVenue>();
+        onVenueVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradingVenueType1Choice.OnVenue.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

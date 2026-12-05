@@ -17,6 +17,7 @@ public partial class CardTransactionContext2Validator : AbstractValidator<ICardT
         IValidator<ICardTransactionRiskIndicator1> cardTransactionRiskIndicator1Validator
     )
     {
+        RuleFor(x => x.CardDataEntryMode).NotDefaultValue().WithMessage("CardTransactionContext2.CardDataEntryMode is required (1..1)."); 
         RuleForEach(x => x.SpecialConditions).SetValidator(cardTransactionCondition1Validator!);
         RuleForEach(x => x.RiskIndicator).SetValidator(cardTransactionRiskIndicator1Validator!);
         AddHandWrittenRules();

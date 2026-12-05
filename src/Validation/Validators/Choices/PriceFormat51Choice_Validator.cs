@@ -15,12 +15,14 @@ public class PriceFormat51Choice_Validator : AbstractValidator<IPriceFormat51Cho
     public PriceFormat51Choice_Validator()
     {
         var amountPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat51Choice.IAmountPrice>();
+        amountPriceVariantValidator.RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("PriceFormat51Choice.AmountPrice.AmountPriceType is required (1..1)."); 
         amountPriceVariantValidator.RuleFor(x => x.PriceValue).NotNull().WithMessage("PriceFormat51Choice.AmountPrice.PriceValue is required (1..1)."); 
 
         var indexPointsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat51Choice.IIndexPoints>();
         indexPointsVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceFormat51Choice.IndexPoints.Value is required (1..1)."); 
 
         var percentagePriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat51Choice.IPercentagePrice>();
+        percentagePriceVariantValidator.RuleFor(x => x.PercentagePriceType).NotDefaultValue().WithMessage("PriceFormat51Choice.PercentagePrice.PercentagePriceType is required (1..1)."); 
         percentagePriceVariantValidator.RuleFor(x => x.PriceValue).NotDefaultValue().WithMessage("PriceFormat51Choice.PercentagePrice.PriceValue is required (1..1)."); 
 
         this.SetVariantValidators(v =>

@@ -17,6 +17,7 @@ public partial class AttendanceCard3Validator : AbstractValidator<IAttendanceCar
         IValidator<INameAndAddress9> nameAndAddress9Validator
     )
     {
+        RuleFor(x => x.DeliveryMethod).NotDefaultValue().WithMessage("AttendanceCard3.DeliveryMethod is required (1..1)."); 
         RuleFor(x => x.OtherAddress).SetValidator(nameAndAddress9Validator!);
 
         // ── OtherAddressCode1Rule ── if DeliveryMethod equals OtherAddress: OtherAddress is present

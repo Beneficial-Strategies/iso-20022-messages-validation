@@ -19,6 +19,7 @@ public partial class ForeignExchangeSwapTransaction3Validator : AbstractValidato
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.ReportedTransactionStatus).NotDefaultValue().WithMessage("ForeignExchangeSwapTransaction3.ReportedTransactionStatus is required (1..1)."); 
         RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("ForeignExchangeSwapTransaction3.ProprietaryTransactionIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("ForeignExchangeSwapTransaction3.CounterpartyIdentification is required (1..1)."); 
         RuleFor(x => x.CounterpartyIdentification).SetValidator(counterpartyIdentification3ChoiceValidator!);
@@ -26,6 +27,7 @@ public partial class ForeignExchangeSwapTransaction3Validator : AbstractValidato
         RuleFor(x => x.TradeDate).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.SpotValueDate).NotDefaultValue().WithMessage("ForeignExchangeSwapTransaction3.SpotValueDate is required (1..1)."); 
         RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("ForeignExchangeSwapTransaction3.MaturityDate is required (1..1)."); 
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("ForeignExchangeSwapTransaction3.TransactionType is required (1..1)."); 
         RuleFor(x => x.TransactionNominalAmount).NotNull().WithMessage("ForeignExchangeSwapTransaction3.TransactionNominalAmount is required (1..1)."); 
         When(x => x.TransactionNominalAmount is not null, () => RuleFor(x => (string)x.TransactionNominalAmount!.Currency).NotEmpty().WithMessage("ForeignExchangeSwapTransaction3.TransactionNominalAmount.Currency is required.")); 
         RuleFor(x => x.ForeignExchange).NotNull().WithMessage("ForeignExchangeSwapTransaction3.ForeignExchange is required (1..1)."); 

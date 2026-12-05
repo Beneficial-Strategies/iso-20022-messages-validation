@@ -14,6 +14,7 @@ public partial class ATMService10Validator : AbstractValidator<IATMService10>
     /// <summary>Validates the type.</summary>
     public ATMService10Validator()
     {
+        RuleFor(x => x.ServiceType).NotDefaultValue().WithMessage("ATMService10.ServiceType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

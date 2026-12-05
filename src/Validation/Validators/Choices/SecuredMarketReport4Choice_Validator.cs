@@ -21,8 +21,10 @@ public class SecuredMarketReport4Choice_Validator : AbstractValidator<ISecuredMa
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuredMarketReport4Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuredMarketReport4Choice.DataSetAction.Value is required (1..1)."); 
 
         var transactionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuredMarketReport4Choice.ITransaction>();
+        transactionVariantValidator.RuleFor(x => x.ReportedTransactionStatus).NotDefaultValue().WithMessage("SecuredMarketReport4Choice.Transaction.ReportedTransactionStatus is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.ProprietaryTransactionIdentification).NotDefaultValue().WithMessage("SecuredMarketReport4Choice.Transaction.ProprietaryTransactionIdentification is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.CounterpartyIdentification).NotNull().WithMessage("SecuredMarketReport4Choice.Transaction.CounterpartyIdentification is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.CounterpartyIdentification).SetValidator(counterpartyIdentification3ChoiceValidator!);
@@ -30,7 +32,9 @@ public class SecuredMarketReport4Choice_Validator : AbstractValidator<ISecuredMa
         transactionVariantValidator.RuleFor(x => x.TradeDate).SetValidator(dateAndDateTimeChoiceValidator!);
         transactionVariantValidator.RuleFor(x => x.SettlementDate).NotDefaultValue().WithMessage("SecuredMarketReport4Choice.Transaction.SettlementDate is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.MaturityDate).NotDefaultValue().WithMessage("SecuredMarketReport4Choice.Transaction.MaturityDate is required (1..1)."); 
+        transactionVariantValidator.RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("SecuredMarketReport4Choice.Transaction.TransactionType is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.TransactionNominalAmount).NotNull().WithMessage("SecuredMarketReport4Choice.Transaction.TransactionNominalAmount is required (1..1)."); 
+        transactionVariantValidator.RuleFor(x => x.RateType).NotDefaultValue().WithMessage("SecuredMarketReport4Choice.Transaction.RateType is required (1..1)."); 
         transactionVariantValidator.When(x => x.FloatingRateRepurchaseAgreement is not null, () => transactionVariantValidator.RuleFor(x => x.FloatingRateRepurchaseAgreement).SetValidator(floatingRateNote2Validator!));
         transactionVariantValidator.RuleFor(x => x.Collateral).NotNull().WithMessage("SecuredMarketReport4Choice.Transaction.Collateral is required (1..1)."); 
         transactionVariantValidator.RuleFor(x => x.Collateral).SetValidator(collateral18Validator!);

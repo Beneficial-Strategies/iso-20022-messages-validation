@@ -19,6 +19,7 @@ public partial class FailedSettlementStatus1Validator : AbstractValidator<IFaile
         RuleFor(x => x.Reason).NotDefaultValue().WithMessage("FailedSettlementStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("FailedSettlementStatus1.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("FailedSettlementStatus1.NoSpecifiedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

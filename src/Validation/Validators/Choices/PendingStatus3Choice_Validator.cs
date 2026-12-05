@@ -17,6 +17,7 @@ public class PendingStatus3Choice_Validator : AbstractValidator<IPendingStatus3C
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingStatus3Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PendingStatus3Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingStatus3Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("PendingStatus3Choice.Reason.Code is required (1..1)."); 

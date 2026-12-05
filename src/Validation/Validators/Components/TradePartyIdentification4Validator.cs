@@ -18,6 +18,7 @@ public partial class TradePartyIdentification4Validator : AbstractValidator<ITra
     )
     {
         RuleFor(x => x.FundInformation).SetValidator(fundIdentification2Validator!);
+        RuleFor(x => x.BuyerOrSellerIndicator).NotDefaultValue().WithMessage("TradePartyIdentification4.BuyerOrSellerIndicator is required (1..1)."); 
         RuleFor(x => x.SubmittingParty).NotNull().WithMessage("TradePartyIdentification4.SubmittingParty is required (1..1)."); 
         RuleFor(x => x.SubmittingParty).SetValidator(partyIdentification8ChoiceValidator!);
         RuleFor(x => x.TradeParty).NotNull().WithMessage("TradePartyIdentification4.TradeParty is required (1..1)."); 

@@ -20,6 +20,7 @@ public class InterestRateUsedForPaymentFormat18Choice_Validator : AbstractValida
         amountVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("InterestRateUsedForPaymentFormat18Choice.Amount.Value is required (1..1)."); 
 
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat18Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InterestRateUsedForPaymentFormat18Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var rateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InterestRateUsedForPaymentFormat18Choice.IRate>();
         rateVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("InterestRateUsedForPaymentFormat18Choice.Rate.Value is required (1..1)."); 

@@ -17,6 +17,7 @@ public class OrderRestriction1Choice_Validator : AbstractValidator<IOrderRestric
     )
     {
         var orderRestrictionCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrderRestriction1Choice.IOrderRestrictionCode>();
+        orderRestrictionCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OrderRestriction1Choice.OrderRestrictionCode.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrderRestriction1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("OrderRestriction1Choice.Proprietary.Value is required (1..1)."); 

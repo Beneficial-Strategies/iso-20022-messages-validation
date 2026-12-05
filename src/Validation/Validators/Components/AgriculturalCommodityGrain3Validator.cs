@@ -14,6 +14,7 @@ public partial class AgriculturalCommodityGrain3Validator : AbstractValidator<IA
     /// <summary>Validates the type.</summary>
     public AgriculturalCommodityGrain3Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AgriculturalCommodityGrain3.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

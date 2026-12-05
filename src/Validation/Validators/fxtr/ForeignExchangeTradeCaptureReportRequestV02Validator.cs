@@ -26,6 +26,7 @@ public partial class ForeignExchangeTradeCaptureReportRequestV02Validator : Abst
     {
         RuleFor(x => x.QueryRequestIdentification).NotNull().WithMessage("ForeignExchangeTradeCaptureReportRequestV02.QueryRequestIdentification is required (1..1)."); 
         RuleFor(x => x.QueryRequestIdentification).SetValidator(messageIdentification1Validator!);
+        RuleFor(x => x.QueryOrderStatus).NotDefaultValue().WithMessage("ForeignExchangeTradeCaptureReportRequestV02.QueryOrderStatus is required (1..1)."); 
         RuleFor(x => x.QueryStartNumber).NotDefaultValue().WithMessage("ForeignExchangeTradeCaptureReportRequestV02.QueryStartNumber is required (1..1)."); 
         RuleFor(x => x.QueryByPeriod).NotDefaultValue().WithMessage("ForeignExchangeTradeCaptureReportRequestV02.QueryByPeriod is required (1..1)."); 
         RuleFor(x => x.QueryPeriod).SetValidator(period12Validator!);

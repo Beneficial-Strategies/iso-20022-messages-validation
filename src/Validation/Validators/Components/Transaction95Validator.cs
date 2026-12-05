@@ -18,6 +18,7 @@ public partial class Transaction95Validator : AbstractValidator<ITransaction95>
         IValidator<IAdditionalData1> additionalData1Validator
     )
     {
+        RuleFor(x => x.BatchManagementType).NotDefaultValue().WithMessage("Transaction95.BatchManagementType is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentification10Validator!);
         RuleForEach(x => x.AdditionalFees).SetValidator(additionalFee1Validator!);
         RuleForEach(x => x.AdditionalData).SetValidator(additionalData1Validator!);

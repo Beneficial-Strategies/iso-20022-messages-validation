@@ -14,6 +14,7 @@ public partial class InterestRateContractTerm1Validator : AbstractValidator<IInt
     /// <summary>Validates the type.</summary>
     public InterestRateContractTerm1Validator()
     {
+        RuleFor(x => x.Unit).NotDefaultValue().WithMessage("InterestRateContractTerm1.Unit is required (1..1)."); 
         RuleFor(x => x.Value).NotDefaultValue().WithMessage("InterestRateContractTerm1.Value is required (1..1)."); 
         AddHandWrittenRules();
     }

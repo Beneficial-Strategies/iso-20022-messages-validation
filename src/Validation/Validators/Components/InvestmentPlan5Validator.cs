@@ -17,6 +17,7 @@ public partial class InvestmentPlan5Validator : AbstractValidator<IInvestmentPla
         IValidator<IInvestmentFundCashSettlementInformation4> investmentFundCashSettlementInformation4Validator
     )
     {
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("InvestmentPlan5.Frequency is required (1..1)."); 
         RuleFor(x => x.ExtendedFrequency).NotDefaultValue().WithMessage("InvestmentPlan5.ExtendedFrequency is required (1..1)."); 
         RuleFor(x => x.StartDate).NotDefaultValue().WithMessage("InvestmentPlan5.StartDate is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("InvestmentPlan5.Amount is required (1..1)."); 

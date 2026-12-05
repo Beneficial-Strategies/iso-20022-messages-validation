@@ -15,6 +15,7 @@ public class TransferReason1Choice_Validator : AbstractValidator<ITransferReason
     public TransferReason1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferReason1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TransferReason1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferReason1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TransferReason1Choice.Proprietary.Identification is required (1..1)."); 

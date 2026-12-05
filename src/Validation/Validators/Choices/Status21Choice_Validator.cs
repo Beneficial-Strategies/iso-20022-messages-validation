@@ -28,6 +28,7 @@ public class Status21Choice_Validator : AbstractValidator<IStatus21Choice>
         rejectedVariantValidator.RuleFor(x => x.Reason).SetValidator(rejectedReason17ChoiceValidator!);
 
         var statusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Status21Choice.IStatus>();
+        statusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Status21Choice.Status.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

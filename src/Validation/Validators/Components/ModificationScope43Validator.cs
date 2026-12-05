@@ -16,6 +16,7 @@ public partial class ModificationScope43Validator : AbstractValidator<IModificat
         IValidator<IReferredAgent3> referredAgent3Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope43.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.Placement).NotNull().WithMessage("ModificationScope43.Placement is required (1..1)."); 
         RuleFor(x => x.Placement).SetValidator(referredAgent3Validator!);
         AddHandWrittenRules();

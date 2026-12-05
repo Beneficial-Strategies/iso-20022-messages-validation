@@ -15,6 +15,7 @@ public class AcknowledgementReason13Choice_Validator : AbstractValidator<IAcknow
     public AcknowledgementReason13Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AcknowledgementReason13Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AcknowledgementReason13Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AcknowledgementReason13Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AcknowledgementReason13Choice.Proprietary.Identification is required (1..1)."); 

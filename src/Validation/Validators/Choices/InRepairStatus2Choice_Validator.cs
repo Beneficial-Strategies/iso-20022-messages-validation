@@ -18,6 +18,7 @@ public class InRepairStatus2Choice_Validator : AbstractValidator<IInRepairStatus
         dataSourceSchemeVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("InRepairStatus2Choice.DataSourceScheme.Identification is required (1..1)."); 
 
         var noReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InRepairStatus2Choice.INoReason>();
+        noReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InRepairStatus2Choice.NoReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InRepairStatus2Choice.IReason>();
 

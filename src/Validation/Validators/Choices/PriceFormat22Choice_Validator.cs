@@ -17,20 +17,25 @@ public class PriceFormat22Choice_Validator : AbstractValidator<IPriceFormat22Cho
     )
     {
         var amountPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat22Choice.IAmountPrice>();
+        amountPriceVariantValidator.RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("PriceFormat22Choice.AmountPrice.AmountPriceType is required (1..1)."); 
         amountPriceVariantValidator.RuleFor(x => x.PriceValue).NotNull().WithMessage("PriceFormat22Choice.AmountPrice.PriceValue is required (1..1)."); 
 
         var amountPricePerAmountVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat22Choice.IAmountPricePerAmount>();
+        amountPricePerAmountVariantValidator.RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("PriceFormat22Choice.AmountPricePerAmount.AmountPriceType is required (1..1)."); 
         amountPricePerAmountVariantValidator.RuleFor(x => x.PriceValue).NotNull().WithMessage("PriceFormat22Choice.AmountPricePerAmount.PriceValue is required (1..1)."); 
         amountPricePerAmountVariantValidator.RuleFor(x => x.Amount).NotNull().WithMessage("PriceFormat22Choice.AmountPricePerAmount.Amount is required (1..1)."); 
 
         var amountPricePerFinancialInstrumentQuantityVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat22Choice.IAmountPricePerFinancialInstrumentQuantity>();
+        amountPricePerFinancialInstrumentQuantityVariantValidator.RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("PriceFormat22Choice.AmountPricePerFinancialInstrumentQuantity.AmountPriceType is required (1..1)."); 
         amountPricePerFinancialInstrumentQuantityVariantValidator.RuleFor(x => x.PriceValue).NotNull().WithMessage("PriceFormat22Choice.AmountPricePerFinancialInstrumentQuantity.PriceValue is required (1..1)."); 
         amountPricePerFinancialInstrumentQuantityVariantValidator.RuleFor(x => x.FinancialInstrumentQuantity).NotNull().WithMessage("PriceFormat22Choice.AmountPricePerFinancialInstrumentQuantity.FinancialInstrumentQuantity is required (1..1)."); 
         amountPricePerFinancialInstrumentQuantityVariantValidator.RuleFor(x => x.FinancialInstrumentQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 
         var notSpecifiedPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat22Choice.INotSpecifiedPrice>();
+        notSpecifiedPriceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceFormat22Choice.NotSpecifiedPrice.Value is required (1..1)."); 
 
         var percentagePriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceFormat22Choice.IPercentagePrice>();
+        percentagePriceVariantValidator.RuleFor(x => x.PercentagePriceType).NotDefaultValue().WithMessage("PriceFormat22Choice.PercentagePrice.PercentagePriceType is required (1..1)."); 
         percentagePriceVariantValidator.RuleFor(x => x.PriceValue).NotDefaultValue().WithMessage("PriceFormat22Choice.PercentagePrice.PriceValue is required (1..1)."); 
 
         this.SetVariantValidators(v =>

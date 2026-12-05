@@ -14,6 +14,7 @@ public partial class InstructionRejectionStatus1Validator : AbstractValidator<II
     /// <summary>Validates the type.</summary>
     public InstructionRejectionStatus1Validator()
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("InstructionRejectionStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("InstructionRejectionStatus1.ExtendedReason is required (1..1)."); 
         AddHandWrittenRules();
     }

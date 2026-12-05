@@ -20,6 +20,7 @@ public partial class CardPaymentTransaction110Validator : AbstractValidator<ICar
         IValidator<ICardPaymentToken5> cardPaymentToken5Validator
     )
     {
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("CardPaymentTransaction110.TransactionType is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("CardPaymentTransaction110.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentifier1Validator!);
         RuleFor(x => x.OriginalTransaction).SetValidator(cardPaymentTransaction112Validator!);

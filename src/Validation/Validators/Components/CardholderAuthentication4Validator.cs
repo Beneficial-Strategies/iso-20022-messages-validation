@@ -14,6 +14,8 @@ public partial class CardholderAuthentication4Validator : AbstractValidator<ICar
     /// <summary>Validates the type.</summary>
     public CardholderAuthentication4Validator()
     {
+        RuleFor(x => x.AuthenticationMethod).NotDefaultValue().WithMessage("CardholderAuthentication4.AuthenticationMethod is required (1..1)."); 
+        RuleFor(x => x.AuthenticationEntity).NotDefaultValue().WithMessage("CardholderAuthentication4.AuthenticationEntity is required (1..1)."); 
         AddHandWrittenRules();
     }
 

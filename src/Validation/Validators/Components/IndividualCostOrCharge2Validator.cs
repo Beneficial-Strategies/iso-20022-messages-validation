@@ -24,6 +24,7 @@ public partial class IndividualCostOrCharge2Validator : AbstractValidator<IIndiv
     {
         RuleFor(x => x.CostType).NotNull().WithMessage("IndividualCostOrCharge2.CostType is required (1..1)."); 
         RuleFor(x => x.CostType).SetValidator(chargeType8ChoiceValidator!);
+        RuleFor(x => x.ExAnteOrExPost).NotDefaultValue().WithMessage("IndividualCostOrCharge2.ExAnteOrExPost is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("IndividualCostOrCharge2.Amount.Currency is required.")); 
         RuleFor(x => x.ReferencePeriod).SetValidator(period15Validator!);
         RuleFor(x => x.AdditionalInformation).SetValidator(additionalInformation15Validator!);

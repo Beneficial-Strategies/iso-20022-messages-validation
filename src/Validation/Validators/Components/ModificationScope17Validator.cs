@@ -16,6 +16,7 @@ public partial class ModificationScope17Validator : AbstractValidator<IModificat
         IValidator<IGenericIdentification44> genericIdentification44Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope17.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.OtherIdentification).NotNull().WithMessage("ModificationScope17.OtherIdentification is required (1..1)."); 
         RuleFor(x => x.OtherIdentification).SetValidator(genericIdentification44Validator!);
         AddHandWrittenRules();

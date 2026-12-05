@@ -34,6 +34,8 @@ public partial class PenaltyTransactionRecord2Validator : AbstractValidator<IPen
         RuleFor(x => x.SafekeepingAccount).NotNull().WithMessage("PenaltyTransactionRecord2.SafekeepingAccount is required (1..1)."); 
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount19Validator!);
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification144Validator!);
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("PenaltyTransactionRecord2.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("PenaltyTransactionRecord2.Payment is required (1..1)."); 
         RuleFor(x => x.PostingQuantity).NotNull().WithMessage("PenaltyTransactionRecord2.PostingQuantity is required (1..1)."); 
         RuleFor(x => x.PostingQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.CashAccount).SetValidator(cashAccountIdentification5ChoiceValidator!);

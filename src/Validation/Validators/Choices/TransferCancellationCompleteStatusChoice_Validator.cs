@@ -18,6 +18,7 @@ public class TransferCancellationCompleteStatusChoice_Validator : AbstractValida
         dataSourceSchemeVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TransferCancellationCompleteStatusChoice.DataSourceScheme.Identification is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TransferCancellationCompleteStatusChoice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Structured).NotDefaultValue().WithMessage("TransferCancellationCompleteStatusChoice.Reason.Structured is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

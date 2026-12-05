@@ -17,6 +17,7 @@ public partial class AmountAndDirection8Validator : AbstractValidator<IAmountAnd
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("AmountAndDirection8.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("AmountAndDirection8.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("AmountAndDirection8.CreditDebitIndicator is required (1..1)."); 
         When(x => x.OriginalCurrencyAndOrderedAmount is not null, () => RuleFor(x => (string)x.OriginalCurrencyAndOrderedAmount!.Currency).NotEmpty().WithMessage("AmountAndDirection8.OriginalCurrencyAndOrderedAmount.Currency is required.")); 
 
         // ── CoexistenceAmountRule ── every amount of the message is at most 15 characters, the decimal point included (while the coexistence is on)

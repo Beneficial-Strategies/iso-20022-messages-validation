@@ -15,6 +15,7 @@ public class DebtorActivationStatusReason1Choice_Validator : AbstractValidator<I
     public DebtorActivationStatusReason1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DebtorActivationStatusReason1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DebtorActivationStatusReason1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DebtorActivationStatusReason1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DebtorActivationStatusReason1Choice.Proprietary.Value is required (1..1)."); 

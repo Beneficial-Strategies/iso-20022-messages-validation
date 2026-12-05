@@ -15,8 +15,10 @@ public class AssetClassCommodityOtherC102Choice_Validator : AbstractValidator<IA
     public AssetClassCommodityOtherC102Choice_Validator()
     {
         var deliverableVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityOtherC102Choice.IDeliverable>();
+        deliverableVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityOtherC102Choice.Deliverable.BaseProduct is required (1..1)."); 
 
         var nonDeliverableVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityOtherC102Choice.INonDeliverable>();
+        nonDeliverableVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityOtherC102Choice.NonDeliverable.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

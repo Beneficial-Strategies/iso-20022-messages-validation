@@ -20,6 +20,7 @@ public partial class HostToATMRequest1Validator : AbstractValidator<IHostToATMRe
         RuleFor(x => x.Environment).NotNull().WithMessage("HostToATMRequest1.Environment is required (1..1)."); 
         RuleFor(x => x.Environment).SetValidator(aTMEnvironment9Validator!);
         RuleFor(x => x.CommandIdentification).SetValidator(aTMCommandIdentification1Validator!);
+        RuleFor(x => x.ExpectedMessageFunction).NotDefaultValue().WithMessage("HostToATMRequest1.ExpectedMessageFunction is required (1..1)."); 
         AddHandWrittenRules();
     }
 

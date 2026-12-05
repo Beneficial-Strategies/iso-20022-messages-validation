@@ -17,6 +17,7 @@ public partial class Header19Validator : AbstractValidator<IHeader19>
         IValidator<ITraceability3> traceability3Validator
     )
     {
+        RuleFor(x => x.MessageFunction).NotDefaultValue().WithMessage("Header19.MessageFunction is required (1..1)."); 
         RuleFor(x => x.ProtocolVersion).NotDefaultValue().WithMessage("Header19.ProtocolVersion is required (1..1)."); 
         RuleFor(x => x.ExchangeIdentification).NotDefaultValue().WithMessage("Header19.ExchangeIdentification is required (1..1)."); 
         RuleFor(x => x.CreationDateTime).NotDefaultValue().WithMessage("Header19.CreationDateTime is required (1..1)."); 

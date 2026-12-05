@@ -16,6 +16,7 @@ public partial class TransferReason1Validator : AbstractValidator<ITransferReaso
         IValidator<IGenericIdentification27> genericIdentification27Validator
     )
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("TransferReason1.Code is required (1..1)."); 
         RuleFor(x => x.Proprietary).NotNull().WithMessage("TransferReason1.Proprietary is required (1..1)."); 
         RuleFor(x => x.Proprietary).SetValidator(genericIdentification27Validator!);
         AddHandWrittenRules();

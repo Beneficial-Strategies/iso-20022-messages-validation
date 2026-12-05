@@ -15,6 +15,7 @@ public partial class CaseStatusValidator : AbstractValidator<ICaseStatus>
     public CaseStatusValidator()
     {
         RuleFor(x => x.DateTime).NotDefaultValue().WithMessage("CaseStatus.DateTime is required (1..1)."); 
+        RuleFor(x => x.Value).NotDefaultValue().WithMessage("CaseStatus.Value is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -17,6 +17,7 @@ public partial class MemoryCharacteristics1Validator : AbstractValidator<IMemory
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("MemoryCharacteristics1.Identification is required (1..1)."); 
         RuleFor(x => x.TotalSize).NotDefaultValue().WithMessage("MemoryCharacteristics1.TotalSize is required (1..1)."); 
         RuleFor(x => x.FreeSize).NotDefaultValue().WithMessage("MemoryCharacteristics1.FreeSize is required (1..1)."); 
+        RuleFor(x => x.Unit).NotDefaultValue().WithMessage("MemoryCharacteristics1.Unit is required (1..1)."); 
         AddHandWrittenRules();
     }
 

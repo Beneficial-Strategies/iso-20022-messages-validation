@@ -25,6 +25,7 @@ public partial class SettlementData2Validator : AbstractValidator<ISettlementDat
         RuleFor(x => x.ReceivingParty).NotNull().WithMessage("SettlementData2.ReceivingParty is required (1..1)."); 
         RuleFor(x => x.ReceivingParty).SetValidator(partyIdentification8ChoiceValidator!);
         RuleFor(x => x.SettlementDate).NotDefaultValue().WithMessage("SettlementData2.SettlementDate is required (1..1)."); 
+        RuleFor(x => x.SettlementStatus).NotDefaultValue().WithMessage("SettlementData2.SettlementStatus is required (1..1)."); 
         RuleFor(x => x.ExtendedSettlementStatus).NotDefaultValue().WithMessage("SettlementData2.ExtendedSettlementStatus is required (1..1)."); 
         RuleFor(x => x.Suspended).NotDefaultValue().WithMessage("SettlementData2.Suspended is required (1..1)."); 
         RuleFor(x => x.Pending).NotDefaultValue().WithMessage("SettlementData2.Pending is required (1..1)."); 

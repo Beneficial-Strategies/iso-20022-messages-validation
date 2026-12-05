@@ -21,6 +21,8 @@ public partial class RelatedSettlementInstruction3Validator : AbstractValidator<
         IValidator<IPartyIdentification143> partyIdentification143Validator
     )
     {
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("RelatedSettlementInstruction3.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("RelatedSettlementInstruction3.Payment is required (1..1)."); 
         RuleFor(x => x.TradeDate).SetValidator(tradeDate8ChoiceValidator!);
         RuleFor(x => x.SettlementDate).NotNull().WithMessage("RelatedSettlementInstruction3.SettlementDate is required (1..1)."); 
         RuleFor(x => x.SettlementDate).SetValidator(settlementDate17ChoiceValidator!);

@@ -18,14 +18,17 @@ public class BalanceFormat14Choice_Validator : AbstractValidator<IBalanceFormat1
     )
     {
         var balanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceFormat14Choice.IBalance>();
+        balanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("BalanceFormat14Choice.Balance.ShortLongPosition is required (1..1)."); 
         balanceVariantValidator.RuleFor(x => x.QuantityChoice).NotNull().WithMessage("BalanceFormat14Choice.Balance.QuantityChoice is required (1..1)."); 
         balanceVariantValidator.RuleFor(x => x.QuantityChoice).SetValidator(quantity53ChoiceValidator!);
 
         var eligibleBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceFormat14Choice.IEligibleBalance>();
+        eligibleBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("BalanceFormat14Choice.EligibleBalance.ShortLongPosition is required (1..1)."); 
         eligibleBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("BalanceFormat14Choice.EligibleBalance.Quantity is required (1..1)."); 
         eligibleBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity36ChoiceValidator!);
 
         var notEligibleBalanceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceFormat14Choice.INotEligibleBalance>();
+        notEligibleBalanceVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("BalanceFormat14Choice.NotEligibleBalance.ShortLongPosition is required (1..1)."); 
         notEligibleBalanceVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("BalanceFormat14Choice.NotEligibleBalance.Quantity is required (1..1)."); 
         notEligibleBalanceVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity36ChoiceValidator!);
 

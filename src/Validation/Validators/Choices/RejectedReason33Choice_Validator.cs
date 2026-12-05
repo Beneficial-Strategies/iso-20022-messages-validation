@@ -15,6 +15,7 @@ public class RejectedReason33Choice_Validator : AbstractValidator<IRejectedReaso
     public RejectedReason33Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectedReason33Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RejectedReason33Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectedReason33Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RejectedReason33Choice.Proprietary.Identification is required (1..1)."); 

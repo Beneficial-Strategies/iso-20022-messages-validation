@@ -14,6 +14,7 @@ public partial class DebitAuthorisationDetailsValidator : AbstractValidator<IDeb
     /// <summary>Validates the type.</summary>
     public DebitAuthorisationDetailsValidator()
     {
+        RuleFor(x => x.CancellationReason).NotDefaultValue().WithMessage("DebitAuthorisationDetails.CancellationReason is required (1..1)."); 
         When(x => x.AmountToDebit is not null, () => RuleFor(x => (string)x.AmountToDebit!.Currency).NotEmpty().WithMessage("DebitAuthorisationDetails.AmountToDebit.Currency is required.")); 
         AddHandWrittenRules();
     }

@@ -19,6 +19,7 @@ public class BlockedReason1Choice_Validator : AbstractValidator<IBlockedReason1C
         proprietaryVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("BlockedReason1Choice.Proprietary.Issuer is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BlockedReason1Choice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BlockedReason1Choice.Reason.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

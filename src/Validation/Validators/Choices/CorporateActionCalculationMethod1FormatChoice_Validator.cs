@@ -15,6 +15,7 @@ public class CorporateActionCalculationMethod1FormatChoice_Validator : AbstractV
     public CorporateActionCalculationMethod1FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionCalculationMethod1FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionCalculationMethod1FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionCalculationMethod1FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CorporateActionCalculationMethod1FormatChoice.Proprietary.Identification is required (1..1)."); 

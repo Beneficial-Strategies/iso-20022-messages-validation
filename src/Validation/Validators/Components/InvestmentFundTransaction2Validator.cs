@@ -30,6 +30,7 @@ public partial class InvestmentFundTransaction2Validator : AbstractValidator<IIn
         RuleFor(x => x.RegisteredTransactionIndicator).NotDefaultValue().WithMessage("InvestmentFundTransaction2.RegisteredTransactionIndicator is required (1..1)."); 
         RuleFor(x => x.UnitsQuantity).NotNull().WithMessage("InvestmentFundTransaction2.UnitsQuantity is required (1..1)."); 
         RuleFor(x => x.UnitsQuantity).SetValidator(financialInstrumentQuantity1Validator!);
+        RuleFor(x => x.CreditDebit).NotDefaultValue().WithMessage("InvestmentFundTransaction2.CreditDebit is required (1..1)."); 
         When(x => x.GrossSettlementAmount is not null, () => RuleFor(x => (string)x.GrossSettlementAmount!.Currency).NotEmpty().WithMessage("InvestmentFundTransaction2.GrossSettlementAmount.Currency is required.")); 
         RuleFor(x => x.TradeDateTime).NotNull().WithMessage("InvestmentFundTransaction2.TradeDateTime is required (1..1)."); 
         RuleFor(x => x.TradeDateTime).SetValidator(dateAndDateTimeChoiceValidator!);

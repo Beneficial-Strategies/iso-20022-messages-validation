@@ -18,6 +18,7 @@ public partial class CryptographicKey5Validator : AbstractValidator<ICryptograph
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CryptographicKey5.Identification is required (1..1)."); 
         RuleFor(x => x.Version).NotDefaultValue().WithMessage("CryptographicKey5.Version is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("CryptographicKey5.Type is required (1..1)."); 
         RuleFor(x => x.Function).NotEmpty().WithMessage("CryptographicKey5.Function must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.KeyValue).NotNull().WithMessage("CryptographicKey5.KeyValue is required (1..1)."); 
         RuleFor(x => x.KeyValue).SetValidator(contentInformationType10Validator!);

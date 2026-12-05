@@ -15,8 +15,14 @@ public class AssetClassCommodityMetal1Choice_Validator : AbstractValidator<IAsse
     public AssetClassCommodityMetal1Choice_Validator()
     {
         var nonPreciousVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityMetal1Choice.INonPrecious>();
+        nonPreciousVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityMetal1Choice.NonPrecious.BaseProduct is required (1..1)."); 
+        nonPreciousVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityMetal1Choice.NonPrecious.SubProduct is required (1..1)."); 
+        nonPreciousVariantValidator.RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("AssetClassCommodityMetal1Choice.NonPrecious.AdditionalSubProduct is required (1..1)."); 
 
         var preciousVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityMetal1Choice.IPrecious>();
+        preciousVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityMetal1Choice.Precious.BaseProduct is required (1..1)."); 
+        preciousVariantValidator.RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("AssetClassCommodityMetal1Choice.Precious.SubProduct is required (1..1)."); 
+        preciousVariantValidator.RuleFor(x => x.AdditionalSubProduct).NotDefaultValue().WithMessage("AssetClassCommodityMetal1Choice.Precious.AdditionalSubProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

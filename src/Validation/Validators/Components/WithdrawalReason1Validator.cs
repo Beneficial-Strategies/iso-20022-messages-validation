@@ -14,6 +14,7 @@ public partial class WithdrawalReason1Validator : AbstractValidator<IWithdrawalR
     /// <summary>Validates the type.</summary>
     public WithdrawalReason1Validator()
     {
+        RuleFor(x => x.WithdrawalReasonCode).NotDefaultValue().WithMessage("WithdrawalReason1.WithdrawalReasonCode is required (1..1)."); 
         AddHandWrittenRules();
     }
 

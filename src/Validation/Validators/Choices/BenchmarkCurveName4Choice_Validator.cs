@@ -18,6 +18,7 @@ public class BenchmarkCurveName4Choice_Validator : AbstractValidator<IBenchmarkC
         iSINVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BenchmarkCurveName4Choice.ISIN.Value is required (1..1)."); 
 
         var indexVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BenchmarkCurveName4Choice.IIndex>();
+        indexVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BenchmarkCurveName4Choice.Index.Value is required (1..1)."); 
 
         var nameVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BenchmarkCurveName4Choice.IName>();
         nameVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BenchmarkCurveName4Choice.Name.Value is required (1..1)."); 

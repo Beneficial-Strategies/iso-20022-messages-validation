@@ -15,6 +15,7 @@ public class AdditionalBusinessProcessFormat16Choice_Validator : AbstractValidat
     public AdditionalBusinessProcessFormat16Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat16Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AdditionalBusinessProcessFormat16Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat16Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AdditionalBusinessProcessFormat16Choice.Proprietary.Identification is required (1..1)."); 

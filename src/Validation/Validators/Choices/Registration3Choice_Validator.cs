@@ -15,6 +15,7 @@ public class Registration3Choice_Validator : AbstractValidator<IRegistration3Cho
     public Registration3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Registration3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Registration3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Registration3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("Registration3Choice.Proprietary.Identification is required (1..1)."); 

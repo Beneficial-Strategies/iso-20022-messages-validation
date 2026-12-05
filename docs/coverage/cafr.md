@@ -8,17 +8,17 @@ a message with a link has them written out.
 
 | | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |
 |:-:|---|---|--:|--:|--:|--:|
-| ✅ | `cafr.001.001.01` | Fraud Reporting Initiation | 284 | 0 | 1 | 14 |
-| ✅ | `cafr.001.001.03` | Fraud Reporting Initiation | 443 | 0 | 1 | 12 |
-| ✅ | `cafr.001.001.04` **latest** | Fraud Reporting Initiation | 498 | 0 | 0 | 3 |
-| ✅ | `cafr.002.001.01` | Fraud Reporting Response | 164 | 0 | 1 | 3 |
-| ✅ | `cafr.002.001.03` | Fraud Reporting Response | 374 | 0 | 1 | 9 |
+| ✅ | `cafr.001.001.01` | Fraud Reporting Initiation | 298 | 0 | 1 | 0 |
+| ✅ | `cafr.001.001.03` | Fraud Reporting Initiation | 455 | 0 | 1 | 0 |
+| ✅ | `cafr.001.001.04` **latest** | Fraud Reporting Initiation | 501 | 0 | 0 | 0 |
+| ✅ | `cafr.002.001.01` | Fraud Reporting Response | 167 | 0 | 1 | 0 |
+| ✅ | `cafr.002.001.03` | Fraud Reporting Response | 383 | 0 | 1 | 0 |
 | ✅ | `cafr.002.001.04` **latest** | Fraud Reporting Response | 449 | 0 | 0 | 0 |
-| ✅ | `cafr.003.001.01` | Fraud Disposition Initiation | 170 | 0 | 1 | 7 |
-| ✅ | `cafr.003.001.03` | Fraud Disposition Initiation | 388 | 0 | 1 | 12 |
-| ✅ | `cafr.003.001.04` **latest** | Fraud Disposition Initiation | 444 | 0 | 0 | 4 |
-| ✅ | `cafr.004.001.01` | Fraud Disposition Response | 164 | 0 | 1 | 3 |
-| ✅ | `cafr.004.001.03` | Fraud Disposition Response | 374 | 0 | 1 | 9 |
+| ✅ | `cafr.003.001.01` | Fraud Disposition Initiation | 177 | 0 | 1 | 0 |
+| ✅ | `cafr.003.001.03` | Fraud Disposition Initiation | 400 | 0 | 1 | 0 |
+| ✅ | `cafr.003.001.04` **latest** | Fraud Disposition Initiation | 448 | 0 | 0 | 0 |
+| ✅ | `cafr.004.001.01` | Fraud Disposition Response | 167 | 0 | 1 | 0 |
+| ✅ | `cafr.004.001.03` | Fraud Disposition Response | 383 | 0 | 1 | 0 |
 | ✅ | `cafr.004.001.04` **latest** | Fraud Disposition Response | 449 | 0 | 0 | 0 |
 
 [All areas](../MessageCoverage.md)

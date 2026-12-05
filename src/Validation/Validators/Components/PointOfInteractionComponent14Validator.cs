@@ -21,6 +21,7 @@ public partial class PointOfInteractionComponent14Validator : AbstractValidator<
         IValidator<IPackageType4> packageType4Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("PointOfInteractionComponent14.Type is required (1..1)."); 
         RuleFor(x => x.Identification).NotNull().WithMessage("PointOfInteractionComponent14.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(pointOfInteractionComponentIdentification2Validator!);
         RuleFor(x => x.Status).SetValidator(pointOfInteractionComponentStatus3Validator!);

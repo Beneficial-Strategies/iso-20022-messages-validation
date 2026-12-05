@@ -15,6 +15,7 @@ public class DateCode21Choice_Validator : AbstractValidator<IDateCode21Choice>
     public DateCode21Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateCode21Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DateCode21Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateCode21Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("DateCode21Choice.Proprietary.Identification is required (1..1)."); 

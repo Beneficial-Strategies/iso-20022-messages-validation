@@ -15,6 +15,7 @@ public class CRSStatus3Choice_Validator : AbstractValidator<ICRSStatus3Choice>
     public CRSStatus3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CRSStatus3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CRSStatus3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CRSStatus3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CRSStatus3Choice.Proprietary.Identification is required (1..1)."); 

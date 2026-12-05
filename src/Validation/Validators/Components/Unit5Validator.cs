@@ -18,6 +18,7 @@ public partial class Unit5Validator : AbstractValidator<IUnit5>
     {
         RuleFor(x => x.UnitsNumber).NotNull().WithMessage("Unit5.UnitsNumber is required (1..1)."); 
         RuleFor(x => x.UnitsNumber).SetValidator(financialInstrumentQuantity1Validator!);
+        RuleFor(x => x.Group1Or2Units).NotDefaultValue().WithMessage("Unit5.Group1Or2Units is required (1..1)."); 
         AddHandWrittenRules();
     }
 

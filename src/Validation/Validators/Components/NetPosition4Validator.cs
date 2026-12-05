@@ -40,6 +40,7 @@ public partial class NetPosition4Validator : AbstractValidator<INetPosition4>
         RuleFor(x => x.AverageDealPrice).SetValidator(price14Validator!);
         RuleFor(x => x.NetQuantity).NotNull().WithMessage("NetPosition4.NetQuantity is required (1..1)."); 
         RuleFor(x => x.NetQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("NetPosition4.SecuritiesMovementType is required (1..1)."); 
         RuleFor(x => x.Depository).NotNull().WithMessage("NetPosition4.Depository is required (1..1)."); 
         RuleFor(x => x.Depository).SetValidator(partyIdentification255ChoiceValidator!);
         RuleFor(x => x.PlaceOfTrade).SetValidator(marketIdentification20Validator!);

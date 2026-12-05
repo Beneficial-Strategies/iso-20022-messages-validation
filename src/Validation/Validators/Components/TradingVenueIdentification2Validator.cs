@@ -15,6 +15,7 @@ public partial class TradingVenueIdentification2Validator : AbstractValidator<IT
     public TradingVenueIdentification2Validator()
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TradingVenueIdentification2.Identification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradingVenueIdentification2.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

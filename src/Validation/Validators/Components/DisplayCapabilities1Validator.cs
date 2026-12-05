@@ -14,6 +14,7 @@ public partial class DisplayCapabilities1Validator : AbstractValidator<IDisplayC
     /// <summary>Validates the type.</summary>
     public DisplayCapabilities1Validator()
     {
+        RuleFor(x => x.DisplayType).NotDefaultValue().WithMessage("DisplayCapabilities1.DisplayType is required (1..1)."); 
         RuleFor(x => x.NumberOfLines).NotDefaultValue().WithMessage("DisplayCapabilities1.NumberOfLines is required (1..1)."); 
         RuleFor(x => x.LineWidth).NotDefaultValue().WithMessage("DisplayCapabilities1.LineWidth is required (1..1)."); 
         AddHandWrittenRules();

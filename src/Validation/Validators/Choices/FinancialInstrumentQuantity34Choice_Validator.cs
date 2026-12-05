@@ -18,6 +18,7 @@ public class FinancialInstrumentQuantity34Choice_Validator : AbstractValidator<I
         amortisedValueVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FinancialInstrumentQuantity34Choice.AmortisedValue.Value is required (1..1)."); 
 
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity34Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FinancialInstrumentQuantity34Choice.Code.Value is required (1..1)."); 
 
         var digitalTokenUnitVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FinancialInstrumentQuantity34Choice.IDigitalTokenUnit>();
         digitalTokenUnitVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FinancialInstrumentQuantity34Choice.DigitalTokenUnit.Value is required (1..1)."); 

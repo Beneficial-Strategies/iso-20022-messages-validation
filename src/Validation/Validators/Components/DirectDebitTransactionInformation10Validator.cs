@@ -44,6 +44,7 @@ public partial class DirectDebitTransactionInformation10Validator : AbstractVali
         RuleFor(x => x.InterbankSettlementAmount).NotNull().WithMessage("DirectDebitTransactionInformation10.InterbankSettlementAmount is required (1..1)."); 
         When(x => x.InterbankSettlementAmount is not null, () => RuleFor(x => (string)x.InterbankSettlementAmount!.Currency).NotEmpty().WithMessage("DirectDebitTransactionInformation10.InterbankSettlementAmount.Currency is required.")); 
         When(x => x.InstructedAmount is not null, () => RuleFor(x => (string)x.InstructedAmount!.Currency).NotEmpty().WithMessage("DirectDebitTransactionInformation10.InstructedAmount.Currency is required.")); 
+        RuleFor(x => x.ChargeBearer).NotDefaultValue().WithMessage("DirectDebitTransactionInformation10.ChargeBearer is required (1..1)."); 
         RuleForEach(x => x.ChargesInformation).SetValidator(chargesInformation5Validator!);
         RuleFor(x => x.DirectDebitTransaction).SetValidator(directDebitTransaction6Validator!);
         RuleFor(x => x.Creditor).NotNull().WithMessage("DirectDebitTransactionInformation10.Creditor is required (1..1)."); 

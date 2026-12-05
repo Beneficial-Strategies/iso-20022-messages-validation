@@ -17,6 +17,7 @@ public class AcceptedStatus10Choice_Validator : AbstractValidator<IAcceptedStatu
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AcceptedStatus10Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AcceptedStatus10Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AcceptedStatus10Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.ReasonCode).NotNull().WithMessage("AcceptedStatus10Choice.Reason.ReasonCode is required (1..1)."); 

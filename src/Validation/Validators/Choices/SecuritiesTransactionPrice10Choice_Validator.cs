@@ -20,6 +20,7 @@ public class SecuritiesTransactionPrice10Choice_Validator : AbstractValidator<IS
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionPrice10Choice.IOther>();
 
         var pendingPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionPrice10Choice.IPendingPrice>();
+        pendingPriceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesTransactionPrice10Choice.PendingPrice.Value is required (1..1)."); 
 
         var percentageVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesTransactionPrice10Choice.IPercentage>();
         percentageVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesTransactionPrice10Choice.Percentage.Value is required (1..1)."); 

@@ -14,6 +14,8 @@ public partial class FinancialReconciliation4Validator : AbstractValidator<IFina
     /// <summary>Validates the type.</summary>
     public FinancialReconciliation4Validator()
     {
+        RuleFor(x => x.Impact).NotDefaultValue().WithMessage("FinancialReconciliation4.Impact is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("FinancialReconciliation4.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("FinancialReconciliation4.Amount is required (1..1)."); 
         RuleFor(x => x.Count).NotDefaultValue().WithMessage("FinancialReconciliation4.Count is required (1..1)."); 
         AddHandWrittenRules();

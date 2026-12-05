@@ -14,6 +14,7 @@ public partial class TradeConfirmation2Validator : AbstractValidator<ITradeConfi
     /// <summary>Validates the type.</summary>
     public TradeConfirmation2Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradeConfirmation2.Type is required (1..1)."); 
         RuleFor(x => x.TimeStamp).NotDefaultValue().WithMessage("TradeConfirmation2.TimeStamp is required (1..1)."); 
         AddHandWrittenRules();
     }

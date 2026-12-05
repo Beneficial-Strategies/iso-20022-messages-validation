@@ -17,6 +17,7 @@ public class RejectedStatus29Choice_Validator : AbstractValidator<IRejectedStatu
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectedStatus29Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RejectedStatus29Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectedStatus29Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.ReasonCode).NotNull().WithMessage("RejectedStatus29Choice.Reason.ReasonCode is required (1..1)."); 

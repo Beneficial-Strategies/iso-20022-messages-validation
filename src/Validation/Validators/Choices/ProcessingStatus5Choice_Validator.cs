@@ -26,6 +26,7 @@ public class ProcessingStatus5Choice_Validator : AbstractValidator<IProcessingSt
         acknowledgedAcceptedVariantValidator.RuleFor(x => x.Value).SetValidator(acknowledgedAcceptedStatus3ChoiceValidator!);
 
         var completedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus5Choice.ICompleted>();
+        completedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("ProcessingStatus5Choice.Completed.NoSpecifiedReason is required (1..1)."); 
 
         var deniedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus5Choice.IDenied>();
         deniedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ProcessingStatus5Choice.Denied.Value is required (1..1)."); 

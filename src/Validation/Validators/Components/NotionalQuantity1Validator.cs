@@ -18,6 +18,7 @@ public partial class NotionalQuantity1Validator : AbstractValidator<INotionalQua
     {
         RuleFor(x => x.Quantity).NotDefaultValue().WithMessage("NotionalQuantity1.Quantity is required (1..1)."); 
         RuleForEach(x => x.Schedule).SetValidator(schedule2Validator!);
+        RuleFor(x => x.UnitOfMeasure).NotDefaultValue().WithMessage("NotionalQuantity1.UnitOfMeasure is required (1..1)."); 
         AddHandWrittenRules();
     }
 

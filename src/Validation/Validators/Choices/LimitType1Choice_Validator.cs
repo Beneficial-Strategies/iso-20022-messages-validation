@@ -15,6 +15,7 @@ public class LimitType1Choice_Validator : AbstractValidator<ILimitType1Choice>
     public LimitType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.LimitType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("LimitType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.LimitType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("LimitType1Choice.Proprietary.Value is required (1..1)."); 

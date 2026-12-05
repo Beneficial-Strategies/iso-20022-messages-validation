@@ -17,6 +17,7 @@ public class InstructionStatus4Choice_Validator : AbstractValidator<IInstruction
     )
     {
         var processingStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionStatus4Choice.IProcessingStatus>();
+        processingStatusVariantValidator.RuleFor(x => x.Status).NotDefaultValue().WithMessage("InstructionStatus4Choice.ProcessingStatus.Status is required (1..1)."); 
 
         var rejectionStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionStatus4Choice.IRejectionStatus>();
         rejectionStatusVariantValidator.RuleFor(x => x.Reason).NotNull().WithMessage("InstructionStatus4Choice.RejectionStatus.Reason is required (1..1)."); 

@@ -15,6 +15,7 @@ public class CorporateActionOption46Choice_Validator : AbstractValidator<ICorpor
     public CorporateActionOption46Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionOption46Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionOption46Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionOption46Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CorporateActionOption46Choice.Proprietary.Identification is required (1..1)."); 

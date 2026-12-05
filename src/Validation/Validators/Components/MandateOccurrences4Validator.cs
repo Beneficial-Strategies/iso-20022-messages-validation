@@ -17,6 +17,7 @@ public partial class MandateOccurrences4Validator : AbstractValidator<IMandateOc
         IValidator<IDatePeriodDetails1> datePeriodDetails1Validator
     )
     {
+        RuleFor(x => x.SequenceType).NotDefaultValue().WithMessage("MandateOccurrences4.SequenceType is required (1..1)."); 
         RuleFor(x => x.Frequency).SetValidator(frequency36ChoiceValidator!);
         RuleFor(x => x.Duration).SetValidator(datePeriodDetails1Validator!);
         AddHandWrittenRules();

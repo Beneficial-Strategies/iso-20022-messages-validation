@@ -15,6 +15,7 @@ public class ProcessingPosition18Choice_Validator : AbstractValidator<IProcessin
     public ProcessingPosition18Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingPosition18Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ProcessingPosition18Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingPosition18Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ProcessingPosition18Choice.Proprietary.Identification is required (1..1)."); 

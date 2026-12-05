@@ -24,6 +24,7 @@ public partial class SupportingDocumentRequestOrLetter2Validator : AbstractValid
         RuleFor(x => x.Receiver).SetValidator(party40ChoiceValidator!);
         RuleForEach(x => x.OriginalReferences).SetValidator(originalMessage4Validator!);
         RuleFor(x => x.Subject).NotDefaultValue().WithMessage("SupportingDocumentRequestOrLetter2.Subject is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("SupportingDocumentRequestOrLetter2.Type is required (1..1)."); 
         RuleFor(x => x.ResponseRequired).NotDefaultValue().WithMessage("SupportingDocumentRequestOrLetter2.ResponseRequired is required (1..1)."); 
         RuleForEach(x => x.Attachment).SetValidator(documentGeneralInformation3Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);

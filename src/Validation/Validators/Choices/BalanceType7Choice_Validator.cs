@@ -21,6 +21,7 @@ public class BalanceType7Choice_Validator : AbstractValidator<IBalanceType7Choic
         accountVariantValidator.When(x => x.Type is not null, () => accountVariantValidator.RuleFor(x => x.Type).SetValidator(genericIdentification30Validator!));
 
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceType7Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BalanceType7Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BalanceType7Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("BalanceType7Choice.Proprietary.Identification is required (1..1)."); 

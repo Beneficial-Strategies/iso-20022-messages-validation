@@ -24,6 +24,8 @@ public partial class TransactionDetails158Validator : AbstractValidator<ITransac
     {
         RuleFor(x => x.FinancialInstrumentIdentification).NotNull().WithMessage("TransactionDetails158.FinancialInstrumentIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification20Validator!);
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("TransactionDetails158.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("TransactionDetails158.Payment is required (1..1)."); 
         RuleFor(x => x.SettlementQuantity).NotNull().WithMessage("TransactionDetails158.SettlementQuantity is required (1..1)."); 
         RuleFor(x => x.SettlementQuantity).SetValidator(quantity54ChoiceValidator!);
         RuleFor(x => x.SettlementAmount).SetValidator(amountAndDirection67Validator!);

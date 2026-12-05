@@ -15,6 +15,7 @@ public class MatchingStatus28Choice_Validator : AbstractValidator<IMatchingStatu
     public MatchingStatus28Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingStatus28Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("MatchingStatus28Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingStatus28Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("MatchingStatus28Choice.Proprietary.Identification is required (1..1)."); 

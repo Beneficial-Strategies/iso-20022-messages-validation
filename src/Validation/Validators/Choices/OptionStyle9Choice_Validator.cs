@@ -15,6 +15,7 @@ public class OptionStyle9Choice_Validator : AbstractValidator<IOptionStyle9Choic
     public OptionStyle9Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OptionStyle9Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OptionStyle9Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OptionStyle9Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("OptionStyle9Choice.Proprietary.Identification is required (1..1)."); 

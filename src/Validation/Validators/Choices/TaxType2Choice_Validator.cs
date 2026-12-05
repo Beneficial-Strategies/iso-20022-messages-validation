@@ -18,6 +18,7 @@ public class TaxType2Choice_Validator : AbstractValidator<ITaxType2Choice>
         otherTaxTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxType2Choice.OtherTaxType.Value is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxType2Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxType2Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

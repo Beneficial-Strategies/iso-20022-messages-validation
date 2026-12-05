@@ -15,6 +15,8 @@ public partial class OtherCollateralResponse1Validator : AbstractValidator<IOthe
     /// <summary>Validates the type.</summary>
     public OtherCollateralResponse1Validator()
     {
+        RuleFor(x => x.ResponseType).NotDefaultValue().WithMessage("OtherCollateralResponse1.ResponseType is required (1..1)."); 
+
         // ── ProposalRejectionRule ── if ResponseType equals Rejected: RejectionReason is present
         // If Status is rejected then RejectionReason or RejectionInformation must be present or both.
         RuleFor(x => x).Custom((x, ctx) =>

@@ -14,6 +14,7 @@ public partial class ActionMessage3Validator : AbstractValidator<IActionMessage3
     /// <summary>Validates the type.</summary>
     public ActionMessage3Validator()
     {
+        RuleFor(x => x.Destination).NotDefaultValue().WithMessage("ActionMessage3.Destination is required (1..1)."); 
         RuleFor(x => x.Content).NotDefaultValue().WithMessage("ActionMessage3.Content is required (1..1)."); 
         AddHandWrittenRules();
     }

@@ -32,6 +32,8 @@ public partial class SecuritiesTradeDetails138Validator : AbstractValidator<ISec
         IValidator<ISupplementaryData1> supplementaryData1Validator
     )
     {
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SecuritiesTradeDetails138.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SecuritiesTradeDetails138.Payment is required (1..1)."); 
         RuleFor(x => x.Status).SetValidator(portfolioTransferStatus2ChoiceValidator!);
         RuleFor(x => x.TradeDate).SetValidator(tradeDate8ChoiceValidator!);
         RuleFor(x => x.SettlementDate).NotNull().WithMessage("SecuritiesTradeDetails138.SettlementDate is required (1..1)."); 

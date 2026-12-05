@@ -20,9 +20,11 @@ public partial class FinancialInstrument20Validator : AbstractValidator<IFinanci
         RuleFor(x => x.DematerialisedBearerSecurities).NotDefaultValue().WithMessage("FinancialInstrument20.DematerialisedBearerSecurities is required (1..1)."); 
         RuleFor(x => x.PhysicalRegisteredSecurities).NotDefaultValue().WithMessage("FinancialInstrument20.PhysicalRegisteredSecurities is required (1..1)."); 
         RuleFor(x => x.DematerialisedRegisteredSecurities).NotDefaultValue().WithMessage("FinancialInstrument20.DematerialisedRegisteredSecurities is required (1..1)."); 
+        RuleFor(x => x.DistributionPolicy).NotDefaultValue().WithMessage("FinancialInstrument20.DistributionPolicy is required (1..1)."); 
         RuleFor(x => x.FrontEndLoad).NotDefaultValue().WithMessage("FinancialInstrument20.FrontEndLoad is required (1..1)."); 
         RuleFor(x => x.BackEndLoad).NotDefaultValue().WithMessage("FinancialInstrument20.BackEndLoad is required (1..1)."); 
         RuleFor(x => x.SwitchFee).NotDefaultValue().WithMessage("FinancialInstrument20.SwitchFee is required (1..1)."); 
+        RuleFor(x => x.EUSavingsDirective).NotDefaultValue().WithMessage("FinancialInstrument20.EUSavingsDirective is required (1..1)."); 
 
         // FinancialInstrumentIdentificationGuideline: a guideline of the specification, delegated to the caller:
         //   It is recommended that ISIN be used in Identification.

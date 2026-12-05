@@ -14,6 +14,7 @@ public partial class CommunicationCharacteristics3Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public CommunicationCharacteristics3Validator()
     {
+        RuleFor(x => x.CommunicationType).NotDefaultValue().WithMessage("CommunicationCharacteristics3.CommunicationType is required (1..1)."); 
         RuleFor(x => x.RemoteParty).NotEmpty().WithMessage("CommunicationCharacteristics3.RemoteParty must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.Active).NotDefaultValue().WithMessage("CommunicationCharacteristics3.Active is required (1..1)."); 
         AddHandWrittenRules();

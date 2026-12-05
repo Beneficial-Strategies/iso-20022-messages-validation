@@ -15,6 +15,8 @@ public partial class FundOrderType1Validator : AbstractValidator<IFundOrderType1
     /// <summary>Validates the type.</summary>
     public FundOrderType1Validator()
     {
+        RuleFor(x => x.Structured).NotDefaultValue().WithMessage("FundOrderType1.Structured is required (1..1)."); 
+
         // ── OtherCodeRule ── if Structured equals OTHR: AdditionalInformation is present
         // If Structured is OTHR, then AdditionalInformation is mandatory.
         // (the rule is read from the prose (translations/OtherCodeRule.8677fa95.json))

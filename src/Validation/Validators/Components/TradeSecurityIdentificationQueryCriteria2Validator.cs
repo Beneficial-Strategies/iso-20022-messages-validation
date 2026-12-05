@@ -18,6 +18,7 @@ public partial class TradeSecurityIdentificationQueryCriteria2Validator : Abstra
         IValidator<ISecurityIdentificationQuery3Choice> securityIdentificationQuery3ChoiceValidator
     )
     {
+        RuleFor(x => x.Operator).NotDefaultValue().WithMessage("TradeSecurityIdentificationQueryCriteria2.Operator is required (1..1)."); 
         RuleForEach(x => x.Identification).SetValidator(securityIdentificationQueryCriteria1Validator!);
         RuleForEach(x => x.UnderlyingInstrumentIdentification).SetValidator(securityIdentificationQuery3ChoiceValidator!);
 

@@ -14,6 +14,7 @@ public partial class OriginalAndCurrentQuantities7Validator : AbstractValidator<
     /// <summary>Validates the type.</summary>
     public OriginalAndCurrentQuantities7Validator()
     {
+        RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("OriginalAndCurrentQuantities7.ShortLongPosition is required (1..1)."); 
         RuleFor(x => x.FaceAmount).NotDefaultValue().WithMessage("OriginalAndCurrentQuantities7.FaceAmount is required (1..1)."); 
         RuleFor(x => x.AmortisedValue).NotDefaultValue().WithMessage("OriginalAndCurrentQuantities7.AmortisedValue is required (1..1)."); 
         AddHandWrittenRules();

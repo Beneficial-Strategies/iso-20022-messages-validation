@@ -15,6 +15,7 @@ public class TradeType4Choice_Validator : AbstractValidator<ITradeType4Choice>
     public TradeType4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeType4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeType4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeType4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TradeType4Choice.Proprietary.Identification is required (1..1)."); 

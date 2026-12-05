@@ -21,6 +21,7 @@ public partial class SecuritiesTransaction3Validator : AbstractValidator<ISecuri
     )
     {
         RuleFor(x => x.TradeDate).NotDefaultValue().WithMessage("SecuritiesTransaction3.TradeDate is required (1..1)."); 
+        RuleFor(x => x.TradingCapacity).NotDefaultValue().WithMessage("SecuritiesTransaction3.TradingCapacity is required (1..1)."); 
         RuleFor(x => x.Quantity).NotNull().WithMessage("SecuritiesTransaction3.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity25ChoiceValidator!);
         RuleForEach(x => x.DigitalTokenQuantity).SetValidator(digitalTokenAmount2Validator!);

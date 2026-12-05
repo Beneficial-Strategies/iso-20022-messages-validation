@@ -17,6 +17,7 @@ public class SortCriteria1Choice_Validator : AbstractValidator<ISortCriteria1Cho
     )
     {
         var predefinedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SortCriteria1Choice.IPredefined>();
+        predefinedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SortCriteria1Choice.Predefined.Value is required (1..1)."); 
 
         var userDefinedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SortCriteria1Choice.IUserDefined>();
         userDefinedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("SortCriteria1Choice.UserDefined.Value is required (1..1)."); 

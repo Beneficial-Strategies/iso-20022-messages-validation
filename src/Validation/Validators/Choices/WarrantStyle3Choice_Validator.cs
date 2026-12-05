@@ -15,6 +15,7 @@ public class WarrantStyle3Choice_Validator : AbstractValidator<IWarrantStyle3Cho
     public WarrantStyle3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.WarrantStyle3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("WarrantStyle3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.WarrantStyle3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("WarrantStyle3Choice.Proprietary.Identification is required (1..1)."); 

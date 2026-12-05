@@ -28,8 +28,11 @@ public partial class Trade9Validator : AbstractValidator<ITrade9>
     {
         RuleFor(x => x.TradeIdentification).NotDefaultValue().WithMessage("Trade9.TradeIdentification is required (1..1)."); 
         RuleFor(x => x.TradeDate).NotDefaultValue().WithMessage("Trade9.TradeDate is required (1..1)."); 
+        RuleFor(x => x.ForeignExchangeTradeProduct).NotDefaultValue().WithMessage("Trade9.ForeignExchangeTradeProduct is required (1..1)."); 
         When(x => x.TradingCurrency is not null, () => RuleFor(x => x.TradingCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));
         When(x => x.SettlementCurrency is not null, () => RuleFor(x => x.SettlementCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));
+        RuleFor(x => x.TradingMode).NotDefaultValue().WithMessage("Trade9.TradingMode is required (1..1)."); 
+        RuleFor(x => x.ClearingMethod).NotDefaultValue().WithMessage("Trade9.ClearingMethod is required (1..1)."); 
         RuleFor(x => x.ForeignExchangeDetails).SetValidator(trade10Validator!);
         RuleForEach(x => x.SwapLeg).SetValidator(instrumentLeg7Validator!);
         RuleFor(x => x.ProductIdentification).SetValidator(securityIdentification38ChoiceValidator!);

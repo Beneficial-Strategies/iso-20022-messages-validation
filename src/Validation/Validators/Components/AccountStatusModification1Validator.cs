@@ -14,6 +14,7 @@ public partial class AccountStatusModification1Validator : AbstractValidator<IAc
     /// <summary>Validates the type.</summary>
     public AccountStatusModification1Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("AccountStatusModification1.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

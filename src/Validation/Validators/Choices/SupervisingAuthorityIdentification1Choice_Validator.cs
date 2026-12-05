@@ -18,6 +18,7 @@ public class SupervisingAuthorityIdentification1Choice_Validator : AbstractValid
         fullNameVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SupervisingAuthorityIdentification1Choice.FullName.Value is required (1..1)."); 
 
         var proprietaryIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SupervisingAuthorityIdentification1Choice.IProprietaryIdentification>();
+        proprietaryIdentificationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SupervisingAuthorityIdentification1Choice.ProprietaryIdentification.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -17,6 +17,7 @@ public class TrancheIndicator2Choice_Validator : AbstractValidator<ITrancheIndic
         var tranchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TrancheIndicator2Choice.ITranched>();
 
         var untranchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TrancheIndicator2Choice.IUntranched>();
+        untranchedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TrancheIndicator2Choice.Untranched.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

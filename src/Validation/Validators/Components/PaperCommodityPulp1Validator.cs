@@ -14,6 +14,7 @@ public partial class PaperCommodityPulp1Validator : AbstractValidator<IPaperComm
     /// <summary>Validates the type.</summary>
     public PaperCommodityPulp1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("PaperCommodityPulp1.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

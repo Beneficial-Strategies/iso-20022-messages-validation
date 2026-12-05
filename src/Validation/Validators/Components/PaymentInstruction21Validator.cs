@@ -28,6 +28,7 @@ public partial class PaymentInstruction21Validator : AbstractValidator<IPaymentI
     )
     {
         RuleFor(x => x.PaymentInformationIdentification).NotDefaultValue().WithMessage("PaymentInstruction21.PaymentInformationIdentification is required (1..1)."); 
+        RuleFor(x => x.PaymentMethod).NotDefaultValue().WithMessage("PaymentInstruction21.PaymentMethod is required (1..1)."); 
         RuleFor(x => x.PaymentTypeInformation).SetValidator(paymentTypeInformation24Validator!);
         RuleFor(x => x.RequestedCollectionDate).NotDefaultValue().WithMessage("PaymentInstruction21.RequestedCollectionDate is required (1..1)."); 
         RuleFor(x => x.Creditor).NotNull().WithMessage("PaymentInstruction21.Creditor is required (1..1)."); 

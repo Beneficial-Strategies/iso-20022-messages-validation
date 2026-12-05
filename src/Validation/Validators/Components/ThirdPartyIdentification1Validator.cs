@@ -16,6 +16,7 @@ public partial class ThirdPartyIdentification1Validator : AbstractValidator<IThi
         IValidator<IPartyIdentification221> partyIdentification221Validator
     )
     {
+        RuleFor(x => x.Role).NotDefaultValue().WithMessage("ThirdPartyIdentification1.Role is required (1..1)."); 
         RuleFor(x => x.LegalPersonIdentification).SetValidator(partyIdentification221Validator!);
         AddHandWrittenRules();
     }

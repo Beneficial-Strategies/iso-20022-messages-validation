@@ -15,6 +15,7 @@ public class PaymentRole1Choice_Validator : AbstractValidator<IPaymentRole1Choic
     public PaymentRole1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentRole1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentRole1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentRole1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentRole1Choice.Proprietary.Value is required (1..1)."); 

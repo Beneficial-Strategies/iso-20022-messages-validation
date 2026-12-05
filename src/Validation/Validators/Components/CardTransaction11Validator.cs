@@ -16,6 +16,7 @@ public partial class CardTransaction11Validator : AbstractValidator<ICardTransac
         IValidator<IResponseType2> responseType2Validator
     )
     {
+        RuleFor(x => x.NetworkManagementType).NotDefaultValue().WithMessage("CardTransaction11.NetworkManagementType is required (1..1)."); 
         RuleFor(x => x.TransactionResponse).SetValidator(responseType2Validator!);
         AddHandWrittenRules();
     }

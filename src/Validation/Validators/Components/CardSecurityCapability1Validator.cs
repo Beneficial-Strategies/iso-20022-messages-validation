@@ -15,6 +15,7 @@ public partial class CardSecurityCapability1Validator : AbstractValidator<ICardS
     /// <summary>Validates the type.</summary>
     public CardSecurityCapability1Validator()
     {
+        RuleFor(x => x.Capability).NotDefaultValue().WithMessage("CardSecurityCapability1.Capability is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -14,6 +14,7 @@ public partial class NoSpecifiedReason1Validator : AbstractValidator<INoSpecifie
     /// <summary>Validates the type.</summary>
     public NoSpecifiedReason1Validator()
     {
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("NoSpecifiedReason1.NoSpecifiedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

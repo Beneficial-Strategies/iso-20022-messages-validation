@@ -20,6 +20,7 @@ public partial class OrderStatusAndReason3Validator : AbstractValidator<IOrderSt
         IValidator<IPartyIdentification2Choice> partyIdentification2ChoiceValidator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("OrderStatusAndReason3.Status is required (1..1)."); 
         RuleFor(x => x.Cancelled).NotNull().WithMessage("OrderStatusAndReason3.Cancelled is required (1..1)."); 
         RuleFor(x => x.Cancelled).SetValidator(cancelledStatus1Validator!);
         RuleFor(x => x.ConditionallyAccepted).NotNull().WithMessage("OrderStatusAndReason3.ConditionallyAccepted is required (1..1)."); 

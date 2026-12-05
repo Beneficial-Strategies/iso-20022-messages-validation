@@ -15,6 +15,7 @@ public class TaxExemptionReason2Choice_Validator : AbstractValidator<ITaxExempti
     public TaxExemptionReason2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxExemptionReason2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TaxExemptionReason2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TaxExemptionReason2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TaxExemptionReason2Choice.Proprietary.Identification is required (1..1)."); 

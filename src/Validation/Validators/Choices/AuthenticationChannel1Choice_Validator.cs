@@ -15,6 +15,7 @@ public class AuthenticationChannel1Choice_Validator : AbstractValidator<IAuthent
     public AuthenticationChannel1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AuthenticationChannel1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AuthenticationChannel1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AuthenticationChannel1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AuthenticationChannel1Choice.Proprietary.Value is required (1..1)."); 

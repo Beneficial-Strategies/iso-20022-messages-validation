@@ -19,6 +19,7 @@ public partial class UnitPrice15Validator : AbstractValidator<IUnitPrice15>
         IValidator<ITax17> tax17Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("UnitPrice15.Type is required (1..1)."); 
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("UnitPrice15.ExtendedType is required (1..1)."); 
         RuleFor(x => x.ValueInInvestmentCurrency).NotEmpty().WithMessage("UnitPrice15.ValueInInvestmentCurrency must have at least 1 item(s) (1..n)."); 
         RuleForEach(x => x.ValueInInvestmentCurrency).SetValidator(priceValue1Validator!);

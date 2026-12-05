@@ -15,6 +15,7 @@ public partial class RecurringTransaction1Validator : AbstractValidator<IRecurri
     public RecurringTransaction1Validator()
     {
         RuleFor(x => x.SequenceNumber).NotDefaultValue().WithMessage("RecurringTransaction1.SequenceNumber is required (1..1)."); 
+        RuleFor(x => x.PeriodUnit).NotDefaultValue().WithMessage("RecurringTransaction1.PeriodUnit is required (1..1)."); 
         RuleFor(x => x.InstalmentPeriod).NotDefaultValue().WithMessage("RecurringTransaction1.InstalmentPeriod is required (1..1)."); 
         RuleFor(x => x.TotalNumberOfPayments).NotDefaultValue().WithMessage("RecurringTransaction1.TotalNumberOfPayments is required (1..1)."); 
         AddHandWrittenRules();

@@ -15,6 +15,7 @@ public class TimeFrame6Choice_Validator : AbstractValidator<ITimeFrame6Choice>
     public TimeFrame6Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TimeFrame6Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TimeFrame6Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TimeFrame6Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TimeFrame6Choice.Proprietary.Identification is required (1..1)."); 

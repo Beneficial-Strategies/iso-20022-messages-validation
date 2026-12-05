@@ -14,6 +14,7 @@ public partial class EnergyCommodityDistillates2Validator : AbstractValidator<IE
     /// <summary>Validates the type.</summary>
     public EnergyCommodityDistillates2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("EnergyCommodityDistillates2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

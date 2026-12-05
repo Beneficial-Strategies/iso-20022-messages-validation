@@ -18,6 +18,7 @@ public partial class Proxy4Validator : AbstractValidator<IProxy4>
         IValidator<IVote2Choice> vote2ChoiceValidator
     )
     {
+        RuleFor(x => x.ProxyType).NotDefaultValue().WithMessage("Proxy4.ProxyType is required (1..1)."); 
         RuleFor(x => x.PersonDetails).SetValidator(individualPerson17Validator!);
         RuleFor(x => x.VoteInstructionForAgendaResolution).SetValidator(vote2ChoiceValidator!);
 

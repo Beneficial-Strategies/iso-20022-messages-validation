@@ -21,6 +21,7 @@ public partial class Adjustment7Validator : AbstractValidator<IAdjustment7>
         RuleFor(x => x.Type).SetValidator(adjustmentType1ChoiceValidator!);
         RuleFor(x => x.AmountOrPercentage).NotNull().WithMessage("Adjustment7.AmountOrPercentage is required (1..1)."); 
         RuleFor(x => x.AmountOrPercentage).SetValidator(amountOrPercentage2ChoiceValidator!);
+        RuleFor(x => x.Direction).NotDefaultValue().WithMessage("Adjustment7.Direction is required (1..1)."); 
         AddHandWrittenRules();
     }
 

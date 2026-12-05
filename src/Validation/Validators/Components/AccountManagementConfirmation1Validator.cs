@@ -14,6 +14,7 @@ public partial class AccountManagementConfirmation1Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public AccountManagementConfirmation1Validator()
     {
+        RuleFor(x => x.ConfirmationType).NotDefaultValue().WithMessage("AccountManagementConfirmation1.ConfirmationType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

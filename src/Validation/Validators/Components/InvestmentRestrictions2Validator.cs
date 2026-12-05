@@ -18,6 +18,7 @@ public partial class InvestmentRestrictions2Validator : AbstractValidator<IInves
         When(x => x.MinimumSubsequentSubscriptionAmount is not null, () => RuleFor(x => (string)x.MinimumSubsequentSubscriptionAmount!.Currency).NotEmpty().WithMessage("InvestmentRestrictions2.MinimumSubsequentSubscriptionAmount.Currency is required.")); 
         When(x => x.MaximumRedemptionAmount is not null, () => RuleFor(x => (string)x.MaximumRedemptionAmount!.Currency).NotEmpty().WithMessage("InvestmentRestrictions2.MaximumRedemptionAmount.Currency is required.")); 
         When(x => x.MinimumHoldingAmount is not null, () => RuleFor(x => (string)x.MinimumHoldingAmount!.Currency).NotEmpty().WithMessage("InvestmentRestrictions2.MinimumHoldingAmount.Currency is required.")); 
+        RuleFor(x => x.HoldingTransferable).NotDefaultValue().WithMessage("InvestmentRestrictions2.HoldingTransferable is required (1..1)."); 
         AddHandWrittenRules();
     }
 

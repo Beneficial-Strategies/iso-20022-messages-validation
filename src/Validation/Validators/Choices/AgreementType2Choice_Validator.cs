@@ -18,6 +18,7 @@ public class AgreementType2Choice_Validator : AbstractValidator<IAgreementType2C
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AgreementType2Choice.Proprietary.Value is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AgreementType2Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AgreementType2Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

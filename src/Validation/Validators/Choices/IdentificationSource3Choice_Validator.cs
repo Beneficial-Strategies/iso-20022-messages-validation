@@ -15,6 +15,7 @@ public class IdentificationSource3Choice_Validator : AbstractValidator<IIdentifi
     public IdentificationSource3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.IdentificationSource3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("IdentificationSource3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.IdentificationSource3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("IdentificationSource3Choice.Proprietary.Value is required (1..1)."); 

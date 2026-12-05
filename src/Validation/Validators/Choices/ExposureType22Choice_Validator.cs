@@ -15,6 +15,7 @@ public class ExposureType22Choice_Validator : AbstractValidator<IExposureType22C
     public ExposureType22Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExposureType22Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExposureType22Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExposureType22Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ExposureType22Choice.Proprietary.Identification is required (1..1)."); 

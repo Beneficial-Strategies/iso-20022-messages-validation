@@ -15,6 +15,7 @@ public class ClaimNonReceiptRejectReason1Choice_Validator : AbstractValidator<IC
     public ClaimNonReceiptRejectReason1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ClaimNonReceiptRejectReason1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ClaimNonReceiptRejectReason1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ClaimNonReceiptRejectReason1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ClaimNonReceiptRejectReason1Choice.Proprietary.Value is required (1..1)."); 

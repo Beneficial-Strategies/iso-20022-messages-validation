@@ -15,6 +15,7 @@ public partial class SearchAnd1Validator : AbstractValidator<ISearchAnd1>
     public SearchAnd1Validator()
     {
         RuleFor(x => x.Target).NotDefaultValue().WithMessage("SearchAnd1.Target is required (1..1)."); 
+        RuleFor(x => x.Operator).NotDefaultValue().WithMessage("SearchAnd1.Operator is required (1..1)."); 
         RuleFor(x => x.Value).NotDefaultValue().WithMessage("SearchAnd1.Value is required (1..1)."); 
         AddHandWrittenRules();
     }

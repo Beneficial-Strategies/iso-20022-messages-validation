@@ -32,6 +32,7 @@ public partial class BatchManagementInitiationV04Validator : AbstractValidator<I
     {
         RuleFor(x => x.Header).NotNull().WithMessage("BatchManagementInitiationV04.Header is required (1..1)."); 
         RuleFor(x => x.Header).SetValidator(header72Validator!);
+        RuleFor(x => x.BatchManagementType).NotDefaultValue().WithMessage("BatchManagementInitiationV04.BatchManagementType is required (1..1)."); 
         RuleFor(x => x.Originator).SetValidator(originatorData2Validator!);
         RuleFor(x => x.Sender).SetValidator(senderData1Validator!);
         RuleFor(x => x.Receiver).SetValidator(receiverData1Validator!);

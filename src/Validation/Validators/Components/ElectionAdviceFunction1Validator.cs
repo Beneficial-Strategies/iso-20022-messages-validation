@@ -17,6 +17,7 @@ public partial class ElectionAdviceFunction1Validator : AbstractValidator<IElect
         IValidator<IDocumentIdentification8> documentIdentification8Validator
     )
     {
+        RuleFor(x => x.ElectionType).NotDefaultValue().WithMessage("ElectionAdviceFunction1.ElectionType is required (1..1)."); 
         RuleFor(x => x.PreviousAgentCAElectionAdviceIdentification).SetValidator(documentIdentification8Validator!);
         RuleFor(x => x.AgentCAElectionStatusAdviceIdentification).SetValidator(documentIdentification8Validator!);
         RuleFor(x => x.AgentCAElectionAmendmentRequestIdentification).SetValidator(documentIdentification8Validator!);

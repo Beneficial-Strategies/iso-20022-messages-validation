@@ -15,9 +15,11 @@ public class TradeConfirmation1Choice_Validator : AbstractValidator<ITradeConfir
     public TradeConfirmation1Choice_Validator()
     {
         var confirmedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeConfirmation1Choice.IConfirmed>();
+        confirmedVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradeConfirmation1Choice.Confirmed.Type is required (1..1)."); 
         confirmedVariantValidator.RuleFor(x => x.TimeStamp).NotDefaultValue().WithMessage("TradeConfirmation1Choice.Confirmed.TimeStamp is required (1..1)."); 
 
         var nonConfirmedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeConfirmation1Choice.INonConfirmed>();
+        nonConfirmedVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradeConfirmation1Choice.NonConfirmed.Type is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

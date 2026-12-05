@@ -15,6 +15,7 @@ public class UnmatchedReason24Choice_Validator : AbstractValidator<IUnmatchedRea
     public UnmatchedReason24Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnmatchedReason24Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnmatchedReason24Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnmatchedReason24Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("UnmatchedReason24Choice.Proprietary.Identification is required (1..1)."); 

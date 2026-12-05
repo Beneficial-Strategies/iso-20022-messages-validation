@@ -25,6 +25,7 @@ public partial class CashOption31Validator : AbstractValidator<ICashOption31>
         IValidator<IPriceDetails15> priceDetails15Validator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CashOption31.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.NonEligibleProceedsIndicator).SetValidator(nonEligibleProceedsIndicator1ChoiceValidator!);
         RuleFor(x => x.IncomeType).SetValidator(genericIdentification20Validator!);
         RuleForEach(x => x.ExemptionType).SetValidator(genericIdentification20Validator!);

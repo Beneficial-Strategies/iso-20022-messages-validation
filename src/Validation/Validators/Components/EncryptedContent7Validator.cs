@@ -16,6 +16,7 @@ public partial class EncryptedContent7Validator : AbstractValidator<IEncryptedCo
         IValidator<IAlgorithmIdentification32> algorithmIdentification32Validator
     )
     {
+        RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("EncryptedContent7.ContentType is required (1..1)."); 
         RuleFor(x => x.ContentEncryptionAlgorithm).SetValidator(algorithmIdentification32Validator!);
         RuleFor(x => x.EncryptedData).NotDefaultValue().WithMessage("EncryptedContent7.EncryptedData is required (1..1)."); 
         AddHandWrittenRules();

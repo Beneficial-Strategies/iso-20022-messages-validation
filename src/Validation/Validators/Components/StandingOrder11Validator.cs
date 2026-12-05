@@ -26,6 +26,7 @@ public partial class StandingOrder11Validator : AbstractValidator<IStandingOrder
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("StandingOrder11.Amount is required (1..1)."); 
         RuleFor(x => x.Amount).SetValidator(amount2ChoiceValidator!);
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("StandingOrder11.CreditDebitIndicator is required (1..1)."); 
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(activeCurrencyCodeValidator!));
         RuleFor(x => x.Type).SetValidator(standingOrderType1ChoiceValidator!);
         RuleFor(x => x.AssociatedPoolAccount).SetValidator(accountIdentification4ChoiceValidator!);

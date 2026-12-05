@@ -14,6 +14,8 @@ public partial class CorporateActionEventStatus1Validator : AbstractValidator<IC
     /// <summary>Validates the type.</summary>
     public CorporateActionEventStatus1Validator()
     {
+        RuleFor(x => x.EventCompletenessStatus).NotDefaultValue().WithMessage("CorporateActionEventStatus1.EventCompletenessStatus is required (1..1)."); 
+        RuleFor(x => x.EventConfirmationStatus).NotDefaultValue().WithMessage("CorporateActionEventStatus1.EventConfirmationStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

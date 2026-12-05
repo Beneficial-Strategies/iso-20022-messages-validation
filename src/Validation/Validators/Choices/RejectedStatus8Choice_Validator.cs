@@ -21,6 +21,7 @@ public class RejectedStatus8Choice_Validator : AbstractValidator<IRejectedStatus
         extendedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RejectedStatus8Choice.ExtendedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectedStatus8Choice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RejectedStatus8Choice.Reason.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

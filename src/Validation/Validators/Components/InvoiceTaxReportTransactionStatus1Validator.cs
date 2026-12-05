@@ -18,6 +18,7 @@ public partial class InvoiceTaxReportTransactionStatus1Validator : AbstractValid
     )
     {
         RuleFor(x => x.TaxReportIdentification).NotDefaultValue().WithMessage("InvoiceTaxReportTransactionStatus1.TaxReportIdentification is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("InvoiceTaxReportTransactionStatus1.Status is required (1..1)."); 
         RuleForEach(x => x.ValidationRule).SetValidator(genericValidationRuleIdentification1Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();

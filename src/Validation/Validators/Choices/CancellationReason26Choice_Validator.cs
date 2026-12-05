@@ -15,6 +15,7 @@ public class CancellationReason26Choice_Validator : AbstractValidator<ICancellat
     public CancellationReason26Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationReason26Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CancellationReason26Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationReason26Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CancellationReason26Choice.Proprietary.Identification is required (1..1)."); 

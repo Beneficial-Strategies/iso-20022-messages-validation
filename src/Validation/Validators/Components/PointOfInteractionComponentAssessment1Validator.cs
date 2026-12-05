@@ -14,6 +14,7 @@ public partial class PointOfInteractionComponentAssessment1Validator : AbstractV
     /// <summary>Validates the type.</summary>
     public PointOfInteractionComponentAssessment1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("PointOfInteractionComponentAssessment1.Type is required (1..1)."); 
         RuleFor(x => x.Assigner).NotEmpty().WithMessage("PointOfInteractionComponentAssessment1.Assigner must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.Number).NotDefaultValue().WithMessage("PointOfInteractionComponentAssessment1.Number is required (1..1)."); 
         AddHandWrittenRules();

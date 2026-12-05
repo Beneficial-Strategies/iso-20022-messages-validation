@@ -24,6 +24,7 @@ public partial class TradeNewTransaction9Validator : AbstractValidator<ITradeNew
         RuleFor(x => x.LoanData).NotNull().WithMessage("TradeNewTransaction9.LoanData is required (1..1)."); 
         RuleFor(x => x.LoanData).SetValidator(transactionLoanData17ChoiceValidator!);
         RuleFor(x => x.CollateralData).SetValidator(transactionCollateralData14ChoiceValidator!);
+        RuleFor(x => x.LevelType).NotDefaultValue().WithMessage("TradeNewTransaction9.LevelType is required (1..1)."); 
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();
     }

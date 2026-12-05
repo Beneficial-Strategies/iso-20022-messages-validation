@@ -14,6 +14,7 @@ public partial class AccountIdentification10Validator : AbstractValidator<IAccou
     /// <summary>Validates the type.</summary>
     public AccountIdentification10Validator()
     {
+        RuleFor(x => x.IdentificationCode).NotDefaultValue().WithMessage("AccountIdentification10.IdentificationCode is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -18,6 +18,7 @@ public partial class CorporateActionMovement1Validator : AbstractValidator<ICorp
         IValidator<IUnitOrFaceAmount1Choice> unitOrFaceAmount1ChoiceValidator
     )
     {
+        RuleFor(x => x.OrderType).NotDefaultValue().WithMessage("CorporateActionMovement1.OrderType is required (1..1)."); 
         RuleFor(x => x.HighPriorityIndicator).NotDefaultValue().WithMessage("CorporateActionMovement1.HighPriorityIndicator is required (1..1)."); 
         RuleFor(x => x.OptionType).SetValidator(corporateActionOption1FormatChoiceValidator!);
         RuleFor(x => x.RequestedExecutionDate).NotDefaultValue().WithMessage("CorporateActionMovement1.RequestedExecutionDate is required (1..1)."); 

@@ -15,6 +15,7 @@ public class SettleStyle2Choice_Validator : AbstractValidator<ISettleStyle2Choic
     public SettleStyle2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettleStyle2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SettleStyle2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettleStyle2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SettleStyle2Choice.Proprietary.Identification is required (1..1)."); 

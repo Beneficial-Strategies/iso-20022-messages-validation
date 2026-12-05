@@ -15,6 +15,7 @@ public partial class IntraPositionReport4Validator : AbstractValidator<IIntraPos
     /// <summary>Validates the type.</summary>
     public IntraPositionReport4Validator()
     {
+        RuleFor(x => x.QueryType).NotDefaultValue().WithMessage("IntraPositionReport4.QueryType is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("IntraPositionReport4.ActivityIndicator is required (1..1)."); 
 
         // ReportIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: the same on all pages and different from the reports sent before compare separate messages, and the type does not have the long number and UpdateType that a similar text names: not checkable on one message

@@ -14,6 +14,7 @@ public partial class TradingSystemData2Validator : AbstractValidator<ITradingSys
     /// <summary>Validates the type.</summary>
     public TradingSystemData2Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradingSystemData2.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

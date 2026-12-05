@@ -14,7 +14,9 @@ public partial class TriggerInformation1Validator : AbstractValidator<ITriggerIn
     /// <summary>Validates the type.</summary>
     public TriggerInformation1Validator()
     {
+        RuleFor(x => x.TriggerSource).NotDefaultValue().WithMessage("TriggerInformation1.TriggerSource is required (1..1)."); 
         RuleFor(x => x.SourceIdentification).NotDefaultValue().WithMessage("TriggerInformation1.SourceIdentification is required (1..1)."); 
+        RuleFor(x => x.TriggerType).NotDefaultValue().WithMessage("TriggerInformation1.TriggerType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

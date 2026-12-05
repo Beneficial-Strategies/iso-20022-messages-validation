@@ -18,6 +18,7 @@ public class PriceSourceFormatChoice_Validator : AbstractValidator<IPriceSourceF
         localMarketPlaceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceSourceFormatChoice.LocalMarketPlace.Value is required (1..1)."); 
 
         var nonLocalMarketPlaceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceSourceFormatChoice.INonLocalMarketPlace>();
+        nonLocalMarketPlaceVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PriceSourceFormatChoice.NonLocalMarketPlace.Value is required (1..1)."); 
 
         var placeAsDSSVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PriceSourceFormatChoice.IPlaceAsDSS>();
         placeAsDSSVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("PriceSourceFormatChoice.PlaceAsDSS.Issuer is required (1..1)."); 

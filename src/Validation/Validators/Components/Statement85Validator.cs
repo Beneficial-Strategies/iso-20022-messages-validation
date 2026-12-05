@@ -18,6 +18,7 @@ public partial class Statement85Validator : AbstractValidator<IStatement85>
     {
         RuleFor(x => x.StatementIdentification).NotDefaultValue().WithMessage("Statement85.StatementIdentification is required (1..1)."); 
         RuleFor(x => x.ActivityIndicator).NotDefaultValue().WithMessage("Statement85.ActivityIndicator is required (1..1)."); 
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("Statement85.Frequency is required (1..1)."); 
         RuleFor(x => x.StatementDateTime).NotNull().WithMessage("Statement85.StatementDateTime is required (1..1)."); 
         RuleFor(x => x.StatementDateTime).SetValidator(dateAndDateTime2ChoiceValidator!);
         AddHandWrittenRules();

@@ -16,6 +16,7 @@ public partial class ValidationStatusInformation1Validator : AbstractValidator<I
         IValidator<IStatusReason4Choice> statusReason4ChoiceValidator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("ValidationStatusInformation1.Status is required (1..1)."); 
         RuleFor(x => x.StatusReason).SetValidator(statusReason4ChoiceValidator!);
         AddHandWrittenRules();
     }

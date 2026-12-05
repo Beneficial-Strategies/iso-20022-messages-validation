@@ -17,6 +17,7 @@ public class TradeData62Choice_Validator : AbstractValidator<ITradeData62Choice>
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeData62Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeData62Choice.DataSetAction.Value is required (1..1)."); 
 
         var stateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeData62Choice.IState>();
         stateVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("TradeData62Choice.State.Value is required (1..1)."); 

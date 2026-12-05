@@ -15,6 +15,7 @@ public class ReferredDocumentType3Choice_Validator : AbstractValidator<IReferred
     public ReferredDocumentType3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReferredDocumentType3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReferredDocumentType3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReferredDocumentType3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReferredDocumentType3Choice.Proprietary.Value is required (1..1)."); 

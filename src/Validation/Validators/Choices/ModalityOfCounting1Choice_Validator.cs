@@ -15,6 +15,7 @@ public class ModalityOfCounting1Choice_Validator : AbstractValidator<IModalityOf
     public ModalityOfCounting1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ModalityOfCounting1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ModalityOfCounting1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ModalityOfCounting1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ModalityOfCounting1Choice.Proprietary.Identification is required (1..1)."); 

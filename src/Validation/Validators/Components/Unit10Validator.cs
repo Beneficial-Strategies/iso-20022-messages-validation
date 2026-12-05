@@ -15,6 +15,7 @@ public partial class Unit10Validator : AbstractValidator<IUnit10>
     public Unit10Validator()
     {
         RuleFor(x => x.UnitsNumber).NotDefaultValue().WithMessage("Unit10.UnitsNumber is required (1..1)."); 
+        RuleFor(x => x.Group1Or2Units).NotDefaultValue().WithMessage("Unit10.Group1Or2Units is required (1..1)."); 
         AddHandWrittenRules();
     }
 

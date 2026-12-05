@@ -15,6 +15,8 @@ public partial class TransferCancellationStatusValidator : AbstractValidator<ITr
     /// <summary>Validates the type.</summary>
     public TransferCancellationStatusValidator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TransferCancellationStatus.Status is required (1..1)."); 
+
         // ── PendingAdditionalInformation ── if Status differs from CANP: AdditionalInformation is absent
         // If Status is Pending, then AdditionalInformation is allowed. If Status is not Pending, then AdditionalInformation is not allowed.
         // (the rule is read from the prose (translations/PendingAdditionalInformation.f033f439.json))

@@ -16,6 +16,7 @@ public partial class SettlementInstructionQueryDefinition4Validator : AbstractVa
         IValidator<ISettlementInstructionQueryCriteria4> settlementInstructionQueryCriteria4Validator
     )
     {
+        RuleFor(x => x.QueryType).NotDefaultValue().WithMessage("SettlementInstructionQueryDefinition4.QueryType is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).NotNull().WithMessage("SettlementInstructionQueryDefinition4.SearchCriteria is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).SetValidator(settlementInstructionQueryCriteria4Validator!);
         AddHandWrittenRules();

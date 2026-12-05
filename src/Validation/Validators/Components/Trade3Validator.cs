@@ -22,6 +22,7 @@ public partial class Trade3Validator : AbstractValidator<ITrade3>
         When(x => x.ExecutionPrice is not null, () => RuleFor(x => (string)x.ExecutionPrice!.Currency).NotEmpty().WithMessage("Trade3.ExecutionPrice.Currency is required.")); 
         RuleFor(x => x.LastQuantity).NotNull().WithMessage("Trade3.LastQuantity is required (1..1)."); 
         When(x => x.LastQuantity is not null, () => RuleFor(x => (string)x.LastQuantity!.Currency).NotEmpty().WithMessage("Trade3.LastQuantity.Currency is required.")); 
+        RuleFor(x => x.SettlementType).NotDefaultValue().WithMessage("Trade3.SettlementType is required (1..1)."); 
         RuleFor(x => x.SettlementDate).NotDefaultValue().WithMessage("Trade3.SettlementDate is required (1..1)."); 
         RuleFor(x => x.ValuationRate).NotNull().WithMessage("Trade3.ValuationRate is required (1..1)."); 
         RuleFor(x => x.ValuationRate).SetValidator(agreedRate3Validator!);

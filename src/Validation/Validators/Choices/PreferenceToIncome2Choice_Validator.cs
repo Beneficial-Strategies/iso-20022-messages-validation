@@ -15,6 +15,7 @@ public class PreferenceToIncome2Choice_Validator : AbstractValidator<IPreference
     public PreferenceToIncome2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PreferenceToIncome2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PreferenceToIncome2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PreferenceToIncome2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PreferenceToIncome2Choice.Proprietary.Identification is required (1..1)."); 

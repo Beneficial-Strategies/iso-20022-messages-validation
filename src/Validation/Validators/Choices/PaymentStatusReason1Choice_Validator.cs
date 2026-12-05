@@ -15,10 +15,13 @@ public class PaymentStatusReason1Choice_Validator : AbstractValidator<IPaymentSt
     public PaymentStatusReason1Choice_Validator()
     {
         var cancelledVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusReason1Choice.ICancelled>();
+        cancelledVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusReason1Choice.Cancelled.Value is required (1..1)."); 
 
         var pendingFailingSettlementVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusReason1Choice.IPendingFailingSettlement>();
+        pendingFailingSettlementVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusReason1Choice.PendingFailingSettlement.Value is required (1..1)."); 
 
         var pendingSettlementVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusReason1Choice.IPendingSettlement>();
+        pendingSettlementVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusReason1Choice.PendingSettlement.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusReason1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusReason1Choice.Proprietary.Value is required (1..1)."); 
@@ -28,8 +31,10 @@ public class PaymentStatusReason1Choice_Validator : AbstractValidator<IPaymentSt
         proprietaryRejectionVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("PaymentStatusReason1Choice.ProprietaryRejection.Reason is required (1..1)."); 
 
         var suspendedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusReason1Choice.ISuspended>();
+        suspendedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusReason1Choice.Suspended.Value is required (1..1)."); 
 
         var unmatchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentStatusReason1Choice.IUnmatched>();
+        unmatchedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentStatusReason1Choice.Unmatched.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

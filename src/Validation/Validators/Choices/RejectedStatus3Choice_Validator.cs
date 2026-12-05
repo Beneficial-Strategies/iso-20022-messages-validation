@@ -18,6 +18,7 @@ public class RejectedStatus3Choice_Validator : AbstractValidator<IRejectedStatus
         dataSourceSchemeVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RejectedStatus3Choice.DataSourceScheme.Identification is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectedStatus3Choice.IReason>();
+        reasonVariantValidator.RuleFor(x => x.Structured).NotDefaultValue().WithMessage("RejectedStatus3Choice.Reason.Structured is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

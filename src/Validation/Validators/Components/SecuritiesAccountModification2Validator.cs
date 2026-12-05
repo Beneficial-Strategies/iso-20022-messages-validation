@@ -16,6 +16,7 @@ public partial class SecuritiesAccountModification2Validator : AbstractValidator
         IValidator<ISecuritiesAccountModification2Choice> securitiesAccountModification2ChoiceValidator
     )
     {
+        RuleFor(x => x.ScopeIndication).NotDefaultValue().WithMessage("SecuritiesAccountModification2.ScopeIndication is required (1..1)."); 
         RuleFor(x => x.RequestedModification).NotNull().WithMessage("SecuritiesAccountModification2.RequestedModification is required (1..1)."); 
         RuleFor(x => x.RequestedModification).SetValidator(securitiesAccountModification2ChoiceValidator!);
         AddHandWrittenRules();

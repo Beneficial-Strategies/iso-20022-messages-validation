@@ -17,6 +17,7 @@ public class CancelledStatus15Choice_Validator : AbstractValidator<ICancelledSta
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancelledStatus15Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CancelledStatus15Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancelledStatus15Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.ReasonCode).NotNull().WithMessage("CancelledStatus15Choice.Reason.ReasonCode is required (1..1)."); 

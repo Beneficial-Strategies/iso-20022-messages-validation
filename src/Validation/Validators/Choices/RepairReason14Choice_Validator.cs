@@ -15,6 +15,7 @@ public class RepairReason14Choice_Validator : AbstractValidator<IRepairReason14C
     public RepairReason14Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RepairReason14Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RepairReason14Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RepairReason14Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RepairReason14Choice.Proprietary.Identification is required (1..1)."); 

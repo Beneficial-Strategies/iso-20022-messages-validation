@@ -18,6 +18,7 @@ public class PaymentOrigin1Choice_Validator : AbstractValidator<IPaymentOrigin1C
         fINMessageTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentOrigin1Choice.FINMessageType.Value is required (1..1)."); 
 
         var instrumentVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentOrigin1Choice.IInstrument>();
+        instrumentVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentOrigin1Choice.Instrument.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentOrigin1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentOrigin1Choice.Proprietary.Value is required (1..1)."); 

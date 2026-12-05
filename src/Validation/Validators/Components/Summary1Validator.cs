@@ -18,6 +18,7 @@ public partial class Summary1Validator : AbstractValidator<ISummary1>
     {
         When(x => x.ExposedAmountPartyA is not null, () => RuleFor(x => (string)x.ExposedAmountPartyA!.Currency).NotEmpty().WithMessage("Summary1.ExposedAmountPartyA.Currency is required.")); 
         When(x => x.ExposedAmountPartyB is not null, () => RuleFor(x => (string)x.ExposedAmountPartyB!.Currency).NotEmpty().WithMessage("Summary1.ExposedAmountPartyB.Currency is required.")); 
+        RuleFor(x => x.ExposureType).NotDefaultValue().WithMessage("Summary1.ExposureType is required (1..1)."); 
         RuleFor(x => x.TotalValueOfCollateral).NotNull().WithMessage("Summary1.TotalValueOfCollateral is required (1..1)."); 
         When(x => x.TotalValueOfCollateral is not null, () => RuleFor(x => (string)x.TotalValueOfCollateral!.Currency).NotEmpty().WithMessage("Summary1.TotalValueOfCollateral.Currency is required.")); 
         When(x => x.NetExcessDeficit is not null, () => RuleFor(x => (string)x.NetExcessDeficit!.Currency).NotEmpty().WithMessage("Summary1.NetExcessDeficit.Currency is required.")); 

@@ -15,10 +15,13 @@ public class ATMCommandParameters1Choice_Validator : AbstractValidator<IATMComma
     public ATMCommandParameters1Choice_Validator()
     {
         var aTMRequiredGlobalStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters1Choice.IATMRequiredGlobalStatus>();
+        aTMRequiredGlobalStatusVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ATMCommandParameters1Choice.ATMRequiredGlobalStatus.Value is required (1..1)."); 
 
         var expectedMessageFunctionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters1Choice.IExpectedMessageFunction>();
+        expectedMessageFunctionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ATMCommandParameters1Choice.ExpectedMessageFunction.Value is required (1..1)."); 
 
         var requiredConfigurationParameterVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ATMCommandParameters1Choice.IRequiredConfigurationParameter>();
+        requiredConfigurationParameterVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("ATMCommandParameters1Choice.RequiredConfigurationParameter.Type is required (1..1)."); 
         requiredConfigurationParameterVariantValidator.RuleFor(x => x.Version).NotDefaultValue().WithMessage("ATMCommandParameters1Choice.RequiredConfigurationParameter.Version is required (1..1)."); 
 
         this.SetVariantValidators(v =>

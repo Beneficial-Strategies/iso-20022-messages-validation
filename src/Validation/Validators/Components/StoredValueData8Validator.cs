@@ -19,6 +19,7 @@ public partial class StoredValueData8Validator : AbstractValidator<IStoredValueD
         IValidator<ActiveCurrencyCode> activeCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("StoredValueData8.TransactionType is required (1..1)."); 
         RuleFor(x => x.AccountIdentification).SetValidator(storedValueAccount2Validator!);
         RuleFor(x => x.OriginalPOITransaction).SetValidator(paymentTransaction165Validator!);
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(activeCurrencyCodeValidator!));

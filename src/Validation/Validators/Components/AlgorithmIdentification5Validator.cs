@@ -14,6 +14,7 @@ public partial class AlgorithmIdentification5Validator : AbstractValidator<IAlgo
     /// <summary>Validates the type.</summary>
     public AlgorithmIdentification5Validator()
     {
+        RuleFor(x => x.Algorithm).NotDefaultValue().WithMessage("AlgorithmIdentification5.Algorithm is required (1..1)."); 
         AddHandWrittenRules();
     }
 

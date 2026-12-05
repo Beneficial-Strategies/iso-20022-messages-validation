@@ -17,6 +17,7 @@ public partial class CollateralSubstitutionResponse3Validator : AbstractValidato
         RuleFor(x => x.CollateralSubstitutionRequestIdentification).NotDefaultValue().WithMessage("CollateralSubstitutionResponse3.CollateralSubstitutionRequestIdentification is required (1..1)."); 
         RuleFor(x => x.RejectedAmount).NotNull().WithMessage("CollateralSubstitutionResponse3.RejectedAmount is required (1..1)."); 
         When(x => x.RejectedAmount is not null, () => RuleFor(x => (string)x.RejectedAmount!.Currency).NotEmpty().WithMessage("CollateralSubstitutionResponse3.RejectedAmount.Currency is required.")); 
+        RuleFor(x => x.RejectionReason).NotDefaultValue().WithMessage("CollateralSubstitutionResponse3.RejectionReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

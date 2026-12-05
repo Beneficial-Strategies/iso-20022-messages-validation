@@ -17,6 +17,7 @@ public partial class StatementFrequencyAndForm1Validator : AbstractValidator<ISt
         IValidator<ICommunicationFormat1Choice> communicationFormat1ChoiceValidator
     )
     {
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("StatementFrequencyAndForm1.Frequency is required (1..1)."); 
         RuleFor(x => x.CommunicationMethod).NotNull().WithMessage("StatementFrequencyAndForm1.CommunicationMethod is required (1..1)."); 
         RuleFor(x => x.CommunicationMethod).SetValidator(communicationMethod2ChoiceValidator!);
         RuleFor(x => x.DeliveryAddress).NotDefaultValue().WithMessage("StatementFrequencyAndForm1.DeliveryAddress is required (1..1)."); 

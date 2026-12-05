@@ -16,6 +16,8 @@ public partial class TransferUnmatchedStatus2Validator : AbstractValidator<ITran
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("TransferUnmatchedStatus2.NoSpecifiedReason is required (1..1)."); 
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("TransferUnmatchedStatus2.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("TransferUnmatchedStatus2.ExtendedReason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("TransferUnmatchedStatus2.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);

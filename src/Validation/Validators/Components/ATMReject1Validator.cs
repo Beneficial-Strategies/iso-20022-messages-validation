@@ -16,6 +16,7 @@ public partial class ATMReject1Validator : AbstractValidator<IATMReject1>
         IValidator<IATMCommand1> aTMCommand1Validator
     )
     {
+        RuleFor(x => x.RejectReason).NotDefaultValue().WithMessage("ATMReject1.RejectReason is required (1..1)."); 
         RuleForEach(x => x.Command).SetValidator(aTMCommand1Validator!);
         AddHandWrittenRules();
     }

@@ -15,6 +15,7 @@ public partial class CardholderVerificationCapabilities1Validator : AbstractVali
     /// <summary>Validates the type.</summary>
     public CardholderVerificationCapabilities1Validator()
     {
+        RuleFor(x => x.Capability).NotDefaultValue().WithMessage("CardholderVerificationCapabilities1.Capability is required (1..1)."); 
         AddHandWrittenRules();
     }
 

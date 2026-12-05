@@ -21,6 +21,7 @@ public partial class ExtendOrPayQuery2Validator : AbstractValidator<IExtendOrPay
         RuleFor(x => x.UndertakingIdentification).SetValidator(undertaking9Validator!);
         RuleFor(x => x.DemandDetails).NotNull().WithMessage("ExtendOrPayQuery2.DemandDetails is required (1..1)."); 
         RuleFor(x => x.DemandDetails).SetValidator(demand4Validator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("ExtendOrPayQuery2.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

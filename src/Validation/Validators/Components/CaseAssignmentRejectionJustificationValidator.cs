@@ -14,6 +14,7 @@ public partial class CaseAssignmentRejectionJustificationValidator : AbstractVal
     /// <summary>Validates the type.</summary>
     public CaseAssignmentRejectionJustificationValidator()
     {
+        RuleFor(x => x.RejectionReason).NotDefaultValue().WithMessage("CaseAssignmentRejectionJustification.RejectionReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

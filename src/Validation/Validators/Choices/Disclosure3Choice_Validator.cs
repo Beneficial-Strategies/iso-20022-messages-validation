@@ -17,6 +17,7 @@ public class Disclosure3Choice_Validator : AbstractValidator<IDisclosure3Choice>
     )
     {
         var noDisclosureVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Disclosure3Choice.INoDisclosure>();
+        noDisclosureVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Disclosure3Choice.NoDisclosure.Value is required (1..1)."); 
 
         var safekeepingAccountAndHoldingsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Disclosure3Choice.ISafekeepingAccountAndHoldings>();
         safekeepingAccountAndHoldingsVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("Disclosure3Choice.SafekeepingAccountAndHoldings.Value is required (1..1)."); 

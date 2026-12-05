@@ -15,8 +15,10 @@ public class Direction4Choice_Validator : AbstractValidator<IDirection4Choice>
     public Direction4Choice_Validator()
     {
         var counterpartySideVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Direction4Choice.ICounterpartySide>();
+        counterpartySideVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Direction4Choice.CounterpartySide.Value is required (1..1)."); 
 
         var directionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Direction4Choice.IDirection>();
+        directionVariantValidator.RuleFor(x => x.DirectionOfTheFirstLeg).NotDefaultValue().WithMessage("Direction4Choice.Direction.DirectionOfTheFirstLeg is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

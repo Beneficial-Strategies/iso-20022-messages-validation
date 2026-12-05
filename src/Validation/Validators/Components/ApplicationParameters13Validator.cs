@@ -16,6 +16,7 @@ public partial class ApplicationParameters13Validator : AbstractValidator<IAppli
         IValidator<IContentInformationType40> contentInformationType40Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("ApplicationParameters13.ActionType is required (1..1)."); 
         RuleFor(x => x.ApplicationIdentification).NotDefaultValue().WithMessage("ApplicationParameters13.ApplicationIdentification is required (1..1)."); 
         RuleFor(x => x.EncryptedParameters).SetValidator(contentInformationType40Validator!);
         AddHandWrittenRules();

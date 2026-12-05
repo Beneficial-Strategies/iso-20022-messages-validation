@@ -22,6 +22,7 @@ public partial class DerivativeInstrument9Validator : AbstractValidator<IDerivat
         RuleFor(x => x.UnderlyingInstrument).NotNull().WithMessage("DerivativeInstrument9.UnderlyingInstrument is required (1..1)."); 
         RuleFor(x => x.UnderlyingInstrument).SetValidator(underlyingIdentification3ChoiceValidator!);
         RuleFor(x => x.StrikePrice).SetValidator(securitiesTransactionPrice4ChoiceValidator!);
+        RuleFor(x => x.DeliveryType).NotDefaultValue().WithMessage("DerivativeInstrument9.DeliveryType is required (1..1)."); 
         RuleFor(x => x.AssetClassSpecificAttributes).SetValidator(assetClassAttributes1ChoiceValidator!);
         AddHandWrittenRules();
     }

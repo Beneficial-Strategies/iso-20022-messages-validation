@@ -16,6 +16,7 @@ public partial class AdditionalService3Validator : AbstractValidator<IAdditional
         IValidator<ISO8583AdditionalServiceResultCode> iSO8583AdditionalServiceResultCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("AdditionalService3.Type is required (1..1)."); 
         When(x => x.Result is not null, () => RuleFor(x => x.Result!.Value).SetValidator(iSO8583AdditionalServiceResultCodeValidator!));
         AddHandWrittenRules();
     }

@@ -16,6 +16,7 @@ public partial class FraudDispositionStatus1Validator : AbstractValidator<IFraud
         IValidator<IAdditionalInformation22> additionalInformation22Validator
     )
     {
+        RuleFor(x => x.ActionTaken).NotDefaultValue().WithMessage("FraudDispositionStatus1.ActionTaken is required (1..1)."); 
         RuleFor(x => x.AdditionalInformation).SetValidator(additionalInformation22Validator!);
         AddHandWrittenRules();
     }

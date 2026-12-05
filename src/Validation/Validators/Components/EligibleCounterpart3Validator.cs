@@ -22,6 +22,7 @@ public partial class EligibleCounterpart3Validator : AbstractValidator<IEligible
         RuleFor(x => x.EligibleCounterpartIdentification).NotNull().WithMessage("EligibleCounterpart3.EligibleCounterpartIdentification is required (1..1)."); 
         RuleFor(x => x.EligibleCounterpartIdentification).SetValidator(systemPartyIdentification2ChoiceValidator!);
         RuleFor(x => x.ValidFrom).NotDefaultValue().WithMessage("EligibleCounterpart3.ValidFrom is required (1..1)."); 
+        RuleFor(x => x.EligibilityType).NotDefaultValue().WithMessage("EligibleCounterpart3.EligibilityType is required (1..1)."); 
         RuleFor(x => x.EligibilityIdentification).NotNull().WithMessage("EligibleCounterpart3.EligibilityIdentification is required (1..1)."); 
         RuleFor(x => x.EligibilityIdentification).SetValidator(eligibilityIdentification3ChoiceValidator!);
         AddHandWrittenRules();

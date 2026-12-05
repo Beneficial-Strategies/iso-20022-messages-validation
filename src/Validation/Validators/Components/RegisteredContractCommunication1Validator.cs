@@ -14,6 +14,7 @@ public partial class RegisteredContractCommunication1Validator : AbstractValidat
     /// <summary>Validates the type.</summary>
     public RegisteredContractCommunication1Validator()
     {
+        RuleFor(x => x.Method).NotDefaultValue().WithMessage("RegisteredContractCommunication1.Method is required (1..1)."); 
         RuleFor(x => x.Date).NotDefaultValue().WithMessage("RegisteredContractCommunication1.Date is required (1..1)."); 
         AddHandWrittenRules();
     }

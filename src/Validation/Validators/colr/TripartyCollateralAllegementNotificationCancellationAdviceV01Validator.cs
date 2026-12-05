@@ -32,6 +32,7 @@ public partial class TripartyCollateralAllegementNotificationCancellationAdviceV
         RuleFor(x => x.CollateralTransactionType).SetValidator(collateralTransactionType1ChoiceValidator!);
         RuleFor(x => x.ExposureType).NotNull().WithMessage("TripartyCollateralAllegementNotificationCancellationAdviceV01.ExposureType is required (1..1)."); 
         RuleFor(x => x.ExposureType).SetValidator(exposureType23ChoiceValidator!);
+        RuleFor(x => x.CollateralSide).NotDefaultValue().WithMessage("TripartyCollateralAllegementNotificationCancellationAdviceV01.CollateralSide is required (1..1)."); 
         RuleFor(x => x.EligibilitySetProfile).SetValidator(genericIdentification1Validator!);
         RuleFor(x => x.CollateralParties).NotNull().WithMessage("TripartyCollateralAllegementNotificationCancellationAdviceV01.CollateralParties is required (1..1)."); 
         RuleFor(x => x.CollateralParties).SetValidator(collateralParties8Validator!);

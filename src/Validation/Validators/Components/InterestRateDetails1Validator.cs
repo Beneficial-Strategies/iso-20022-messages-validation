@@ -14,6 +14,7 @@ public partial class InterestRateDetails1Validator : AbstractValidator<IInterest
     /// <summary>Validates the type.</summary>
     public InterestRateDetails1Validator()
     {
+        RuleFor(x => x.Period).NotDefaultValue().WithMessage("InterestRateDetails1.Period is required (1..1)."); 
         RuleFor(x => x.Rate).NotDefaultValue().WithMessage("InterestRateDetails1.Rate is required (1..1)."); 
         AddHandWrittenRules();
     }

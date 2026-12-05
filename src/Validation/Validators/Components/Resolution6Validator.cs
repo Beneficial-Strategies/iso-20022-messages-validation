@@ -23,6 +23,7 @@ public partial class Resolution6Validator : AbstractValidator<IResolution6>
         RuleFor(x => x.IssuerLabel).NotDefaultValue().WithMessage("Resolution6.IssuerLabel is required (1..1)."); 
         RuleForEach(x => x.Description).SetValidator(itemDescription1Validator!);
         RuleFor(x => x.ForInformationOnly).NotDefaultValue().WithMessage("Resolution6.ForInformationOnly is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("Resolution6.Status is required (1..1)."); 
         RuleForEach(x => x.VoteInstructionType).SetValidator(voteInstructionType1Validator!);
         RuleFor(x => x.Entitlement).SetValidator(entitlement1ChoiceValidator!);
         RuleForEach(x => x.VotingRightsThresholdForApproval).SetValidator(votingRightsThreshold1Validator!);

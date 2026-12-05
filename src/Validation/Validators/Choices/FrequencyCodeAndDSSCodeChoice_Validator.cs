@@ -15,6 +15,7 @@ public class FrequencyCodeAndDSSCodeChoice_Validator : AbstractValidator<IFreque
     public FrequencyCodeAndDSSCodeChoice_Validator()
     {
         var frequencyAsCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FrequencyCodeAndDSSCodeChoice.IFrequencyAsCode>();
+        frequencyAsCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FrequencyCodeAndDSSCodeChoice.FrequencyAsCode.Value is required (1..1)."); 
 
         var frequencyAsDSSVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FrequencyCodeAndDSSCodeChoice.IFrequencyAsDSS>();
         frequencyAsDSSVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("FrequencyCodeAndDSSCodeChoice.FrequencyAsDSS.Issuer is required (1..1)."); 

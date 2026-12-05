@@ -25,11 +25,13 @@ public partial class TMSAction14Validator : AbstractValidator<ITMSAction14>
         IValidator<IDeviceRequest9> deviceRequest9Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TMSAction14.Type is required (1..1)."); 
         RuleFor(x => x.RemoteAccess).SetValidator(networkParameters7Validator!);
         RuleForEach(x => x.Key).SetValidator(cryptographicKey19Validator!);
         RuleFor(x => x.TerminalManagerIdentification).SetValidator(genericIdentification176Validator!);
         RuleFor(x => x.DataSetIdentification).SetValidator(dataSetIdentification11Validator!);
         RuleFor(x => x.ProtectedDelegationProof).SetValidator(contentInformationType39Validator!);
+        RuleFor(x => x.Trigger).NotDefaultValue().WithMessage("TMSAction14.Trigger is required (1..1)."); 
         RuleFor(x => x.ReTry).SetValidator(processRetry3Validator!);
         RuleFor(x => x.TimeCondition).SetValidator(processTiming5Validator!);
         RuleForEach(x => x.ErrorAction).SetValidator(errorAction5Validator!);

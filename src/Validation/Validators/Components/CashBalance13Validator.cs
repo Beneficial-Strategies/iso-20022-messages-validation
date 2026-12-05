@@ -19,6 +19,7 @@ public partial class CashBalance13Validator : AbstractValidator<ICashBalance13>
     )
     {
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("CashBalance13.Amount is required (1..1)."); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CashBalance13.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(balanceType11ChoiceValidator!);
         RuleFor(x => x.ValueDate).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleFor(x => x.ProcessingDate).SetValidator(dateAndDateTime2ChoiceValidator!);

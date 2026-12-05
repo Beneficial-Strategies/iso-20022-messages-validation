@@ -15,6 +15,7 @@ public partial class PartyProfileInformation1Validator : AbstractValidator<IPart
     public PartyProfileInformation1Validator()
     {
         RuleFor(x => x.CertificationIndicator).NotDefaultValue().WithMessage("PartyProfileInformation1.CertificationIndicator is required (1..1)."); 
+        RuleFor(x => x.CertificateType).NotDefaultValue().WithMessage("PartyProfileInformation1.CertificateType is required (1..1)."); 
         RuleFor(x => x.ExtendedCertificateType).NotDefaultValue().WithMessage("PartyProfileInformation1.ExtendedCertificateType is required (1..1)."); 
         AddHandWrittenRules();
     }

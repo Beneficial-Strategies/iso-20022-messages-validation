@@ -18,6 +18,7 @@ public partial class Clearing4Validator : AbstractValidator<IClearing4>
         IValidator<INonGuaranteedTrade3> nonGuaranteedTrade3Validator
     )
     {
+        RuleFor(x => x.SettlementNettingEligibleCode).NotDefaultValue().WithMessage("Clearing4.SettlementNettingEligibleCode is required (1..1)."); 
         RuleFor(x => x.ClearingSegment).SetValidator(partyIdentification35ChoiceValidator!);
         RuleFor(x => x.NonGuaranteedTrade).SetValidator(nonGuaranteedTrade3Validator!);
 

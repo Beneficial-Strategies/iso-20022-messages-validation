@@ -17,6 +17,7 @@ public class DateFormat58Choice_Validator : AbstractValidator<IDateFormat58Choic
     )
     {
         var dateCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat58Choice.IDateCode>();
+        dateCodeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DateFormat58Choice.DateCode.Value is required (1..1)."); 
 
         var dateOrDateTimeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DateFormat58Choice.IDateOrDateTime>();
         dateOrDateTimeVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("DateFormat58Choice.DateOrDateTime.Value is required (1..1)."); 

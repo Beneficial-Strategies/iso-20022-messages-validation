@@ -23,6 +23,7 @@ public class AmountPrice1Choice_Validator : AbstractValidator<IAmountPrice1Choic
         amountVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("AmountPrice1Choice.Amount.Value is required (1..1)."); 
 
         var unitPriceVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AmountPrice1Choice.IUnitPrice>();
+        unitPriceVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("AmountPrice1Choice.UnitPrice.Type is required (1..1)."); 
         unitPriceVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("AmountPrice1Choice.UnitPrice.Value is required (1..1)."); 
         unitPriceVariantValidator.RuleFor(x => x.Value).SetValidator(priceValue1Validator!);
 

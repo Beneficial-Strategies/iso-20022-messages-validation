@@ -16,6 +16,7 @@ public partial class NonFinancialInstitutionSector4Validator : AbstractValidator
         IValidator<INonFinancialInstitutionSector2> nonFinancialInstitutionSector2Validator
     )
     {
+        RuleFor(x => x.NonFinancialInstitution).NotDefaultValue().WithMessage("NonFinancialInstitutionSector4.NonFinancialInstitution is required (1..1)."); 
         RuleFor(x => x.NonFinancialInstitutionIdentifier).SetValidator(nonFinancialInstitutionSector2Validator!);
         AddHandWrittenRules();
     }

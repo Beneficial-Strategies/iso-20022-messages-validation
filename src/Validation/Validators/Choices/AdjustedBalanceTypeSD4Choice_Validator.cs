@@ -17,10 +17,12 @@ public class AdjustedBalanceTypeSD4Choice_Validator : AbstractValidator<IAdjuste
     )
     {
         var repoVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AdjustedBalanceTypeSD4Choice.IRepo>();
+        repoVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("AdjustedBalanceTypeSD4Choice.Repo.ShortLongPosition is required (1..1)."); 
         repoVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("AdjustedBalanceTypeSD4Choice.Repo.Quantity is required (1..1)."); 
         repoVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 
         var stockLoanVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AdjustedBalanceTypeSD4Choice.IStockLoan>();
+        stockLoanVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("AdjustedBalanceTypeSD4Choice.StockLoan.ShortLongPosition is required (1..1)."); 
         stockLoanVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("AdjustedBalanceTypeSD4Choice.StockLoan.Quantity is required (1..1)."); 
         stockLoanVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
 

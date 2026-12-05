@@ -15,6 +15,7 @@ public class ExPostCostCalculationBasis1Choice_Validator : AbstractValidator<IEx
     public ExPostCostCalculationBasis1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExPostCostCalculationBasis1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExPostCostCalculationBasis1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExPostCostCalculationBasis1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ExPostCostCalculationBasis1Choice.Proprietary.Identification is required (1..1)."); 

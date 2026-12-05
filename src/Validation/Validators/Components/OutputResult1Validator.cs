@@ -16,6 +16,8 @@ public partial class OutputResult1Validator : AbstractValidator<IOutputResult1>
         IValidator<IResponseType9> responseType9Validator
     )
     {
+        RuleFor(x => x.DeviceType).NotDefaultValue().WithMessage("OutputResult1.DeviceType is required (1..1)."); 
+        RuleFor(x => x.InformationQualifier).NotDefaultValue().WithMessage("OutputResult1.InformationQualifier is required (1..1)."); 
         RuleFor(x => x.Response).NotNull().WithMessage("OutputResult1.Response is required (1..1)."); 
         RuleFor(x => x.Response).SetValidator(responseType9Validator!);
         AddHandWrittenRules();

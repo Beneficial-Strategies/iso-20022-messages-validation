@@ -18,6 +18,7 @@ public class SecurityIdentification26Choice_Validator : AbstractValidator<ISecur
         identificationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityIdentification26Choice.Identification.Value is required (1..1)."); 
 
         var notAvailableVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecurityIdentification26Choice.INotAvailable>();
+        notAvailableVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityIdentification26Choice.NotAvailable.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

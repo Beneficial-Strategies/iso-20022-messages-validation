@@ -17,6 +17,7 @@ public class ContractTerm3Choice_Validator : AbstractValidator<IContractTerm3Cho
         var fixedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ContractTerm3Choice.IFixed>();
 
         var openVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ContractTerm3Choice.IOpen>();
+        openVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ContractTerm3Choice.Open.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -28,6 +28,7 @@ public class SettlementTotalData1Choice_Validator : AbstractValidator<ISettlemen
         dataVariantValidator.RuleFor(x => x.FailedRate).SetValidator(settlementDataRate2Validator!);
 
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementTotalData1Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SettlementTotalData1Choice.DataSetAction.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

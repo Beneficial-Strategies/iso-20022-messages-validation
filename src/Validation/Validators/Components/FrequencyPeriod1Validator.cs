@@ -14,6 +14,7 @@ public partial class FrequencyPeriod1Validator : AbstractValidator<IFrequencyPer
     /// <summary>Validates the type.</summary>
     public FrequencyPeriod1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("FrequencyPeriod1.Type is required (1..1)."); 
         RuleFor(x => x.CountPerPeriod).NotDefaultValue().WithMessage("FrequencyPeriod1.CountPerPeriod is required (1..1)."); 
         AddHandWrittenRules();
     }

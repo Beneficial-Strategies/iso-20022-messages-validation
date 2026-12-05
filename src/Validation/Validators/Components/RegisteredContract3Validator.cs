@@ -22,6 +22,7 @@ public partial class RegisteredContract3Validator : AbstractValidator<IRegistere
     {
         RuleFor(x => x.RegisteredContractAmendmentIdentification).NotDefaultValue().WithMessage("RegisteredContract3.RegisteredContractAmendmentIdentification is required (1..1)."); 
         RuleFor(x => x.OriginalRegisteredContractIdentification).NotDefaultValue().WithMessage("RegisteredContract3.OriginalRegisteredContractIdentification is required (1..1)."); 
+        RuleFor(x => x.Priority).NotDefaultValue().WithMessage("RegisteredContract3.Priority is required (1..1)."); 
         RuleFor(x => x.Contract).NotNull().WithMessage("RegisteredContract3.Contract is required (1..1)."); 
         RuleFor(x => x.Contract).SetValidator(underlyingContract1ChoiceValidator!);
         RuleForEach(x => x.ContractBalance).SetValidator(contractBalance1Validator!);

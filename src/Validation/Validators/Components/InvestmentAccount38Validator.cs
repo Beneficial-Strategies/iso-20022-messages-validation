@@ -39,6 +39,7 @@ public partial class InvestmentAccount38Validator : AbstractValidator<IInvestmen
     {
         RuleFor(x => x.Identification).NotNull().WithMessage("InvestmentAccount38.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(accountIdentification1Validator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("InvestmentAccount38.Status is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(accountType1ChoiceValidator!);
         RuleFor(x => x.OwnershipType).NotNull().WithMessage("InvestmentAccount38.OwnershipType is required (1..1)."); 
         RuleFor(x => x.OwnershipType).SetValidator(ownershipType1ChoiceValidator!);

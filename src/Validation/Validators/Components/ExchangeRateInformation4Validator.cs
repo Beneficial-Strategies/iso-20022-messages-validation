@@ -14,6 +14,7 @@ public partial class ExchangeRateInformation4Validator : AbstractValidator<IExch
     /// <summary>Validates the type.</summary>
     public ExchangeRateInformation4Validator()
     {
+        RuleFor(x => x.RateType).NotDefaultValue().WithMessage("ExchangeRateInformation4.RateType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -15,6 +15,7 @@ public class StatementBasis8Choice_Validator : AbstractValidator<IStatementBasis
     public StatementBasis8Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementBasis8Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("StatementBasis8Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.StatementBasis8Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("StatementBasis8Choice.Proprietary.Identification is required (1..1)."); 

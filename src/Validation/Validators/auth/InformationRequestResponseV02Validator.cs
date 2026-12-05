@@ -24,6 +24,7 @@ public partial class InformationRequestResponseV02Validator : AbstractValidator<
     {
         RuleFor(x => x.ResponseIdentification).NotDefaultValue().WithMessage("InformationRequestResponseV02.ResponseIdentification is required (1..1)."); 
         RuleFor(x => x.InvestigationIdentification).NotDefaultValue().WithMessage("InformationRequestResponseV02.InvestigationIdentification is required (1..1)."); 
+        RuleFor(x => x.ResponseStatus).NotDefaultValue().WithMessage("InformationRequestResponseV02.ResponseStatus is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).NotNull().WithMessage("InformationRequestResponseV02.SearchCriteria is required (1..1)."); 
         RuleFor(x => x.SearchCriteria).SetValidator(searchCriteria2ChoiceValidator!);
         RuleFor(x => x.ReturnIndicator).NotEmpty().WithMessage("InformationRequestResponseV02.ReturnIndicator must have at least 1 item(s) (1..n)."); 

@@ -15,6 +15,7 @@ public class UpdateType15Choice_Validator : AbstractValidator<IUpdateType15Choic
     public UpdateType15Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UpdateType15Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UpdateType15Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UpdateType15Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("UpdateType15Choice.Proprietary.Identification is required (1..1)."); 

@@ -14,6 +14,7 @@ public partial class PartyIdentification90Validator : AbstractValidator<IPartyId
     /// <summary>Validates the type.</summary>
     public PartyIdentification90Validator()
     {
+        RuleFor(x => x.IdentificationType).NotDefaultValue().WithMessage("PartyIdentification90.IdentificationType is required (1..1)."); 
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PartyIdentification90.Identification is required (1..1)."); 
         AddHandWrittenRules();
     }

@@ -14,6 +14,7 @@ public partial class TransactionStatus5Validator : AbstractValidator<ITransactio
     /// <summary>Validates the type.</summary>
     public TransactionStatus5Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("TransactionStatus5.Status is required (1..1)."); 
         RuleFor(x => x.ChangeDateTime).NotDefaultValue().WithMessage("TransactionStatus5.ChangeDateTime is required (1..1)."); 
         AddHandWrittenRules();
     }

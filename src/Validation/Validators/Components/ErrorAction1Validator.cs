@@ -15,6 +15,7 @@ public partial class ErrorAction1Validator : AbstractValidator<IErrorAction1>
     public ErrorAction1Validator()
     {
         RuleFor(x => x.ActionResult).NotEmpty().WithMessage("ErrorAction1.ActionResult must have at least 1 item(s) (1..n)."); 
+        RuleFor(x => x.ActionToProcess).NotDefaultValue().WithMessage("ErrorAction1.ActionToProcess is required (1..1)."); 
         AddHandWrittenRules();
     }
 

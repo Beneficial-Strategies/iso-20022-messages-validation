@@ -18,6 +18,7 @@ public partial class Collateral6Validator : AbstractValidator<ICollateral6>
         When(x => x.PostHaircutValue is not null, () => RuleFor(x => (string)x.PostHaircutValue!.Currency).NotEmpty().WithMessage("Collateral6.PostHaircutValue.Currency is required.")); 
         RuleFor(x => x.MarketValue).NotNull().WithMessage("Collateral6.MarketValue is required (1..1)."); 
         When(x => x.MarketValue is not null, () => RuleFor(x => (string)x.MarketValue!.Currency).NotEmpty().WithMessage("Collateral6.MarketValue.Currency is required.")); 
+        RuleFor(x => x.CollateralType).NotDefaultValue().WithMessage("Collateral6.CollateralType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

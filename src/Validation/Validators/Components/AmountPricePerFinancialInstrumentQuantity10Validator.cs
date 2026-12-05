@@ -16,6 +16,7 @@ public partial class AmountPricePerFinancialInstrumentQuantity10Validator : Abst
         IValidator<IFinancialInstrumentQuantity33Choice> financialInstrumentQuantity33ChoiceValidator
     )
     {
+        RuleFor(x => x.AmountPriceType).NotDefaultValue().WithMessage("AmountPricePerFinancialInstrumentQuantity10.AmountPriceType is required (1..1)."); 
         RuleFor(x => x.PriceValue).NotNull().WithMessage("AmountPricePerFinancialInstrumentQuantity10.PriceValue is required (1..1)."); 
         When(x => x.PriceValue is not null, () => RuleFor(x => (string)x.PriceValue!.Currency).NotEmpty().WithMessage("AmountPricePerFinancialInstrumentQuantity10.PriceValue.Currency is required.")); 
         RuleFor(x => x.FinancialInstrumentQuantity).NotNull().WithMessage("AmountPricePerFinancialInstrumentQuantity10.FinancialInstrumentQuantity is required (1..1)."); 

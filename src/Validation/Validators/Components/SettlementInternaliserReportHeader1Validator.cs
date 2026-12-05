@@ -20,6 +20,7 @@ public partial class SettlementInternaliserReportHeader1Validator : AbstractVali
         RuleFor(x => x.ReportingDate).NotDefaultValue().WithMessage("SettlementInternaliserReportHeader1.ReportingDate is required (1..1)."); 
         RuleFor(x => x.Currency).NotDefaultValue().WithMessage("SettlementInternaliserReportHeader1.Currency is required (1..1)."); 
         RuleFor(x => x.Currency).SetValidator(activeCurrencyCodeValidator!);
+        RuleFor(x => x.ReportStatus).NotDefaultValue().WithMessage("SettlementInternaliserReportHeader1.ReportStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

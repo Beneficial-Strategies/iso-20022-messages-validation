@@ -23,7 +23,7 @@ public class DescribeRulesTests(Xunit.Abstractions.ITestOutputHelper output)
 
         bool Has(string path, EnforcedKind kind, string description) => rows.Any(r => r.Path == path && r.Kind == kind && r.Description == description);
         Assert.True(Has("MessageFunction", EnforcedKind.Required, "is required"));
-        Assert.True(Has("MessageFunction.Function", EnforcedKind.Required, "is not enforced as required: an unset code reads as the first code of the set"));
+        Assert.True(Has("MessageFunction.Function", EnforcedKind.Required, "is required"));
         Assert.Contains(rows, r => r.Path == "MessageFunction.Function" && r.Kind == EnforcedKind.CodeSet && r.Description.StartsWith("is one of the 37 values"));
         Assert.True(Has("MessageFunction.ATMServiceCode", EnforcedKind.Length, "is 1–35 characters"));
         Assert.True(Has("MessageFunction.HostServiceCode", EnforcedKind.Length, "is 1–35 characters"));
@@ -88,12 +88,12 @@ public class DescribeRulesTests(Xunit.Abstractions.ITestOutputHelper output)
     }
 
     [Fact]
-    public void ARequiredCode_ThatTheValidatorCannotTellIsUnset_IsSaidToBeNotEnforced()
+    public void ARequiredCode_IsEnforcedByTheValidator()
     {
-        var row = Header().First(r => r.Path == "MessageFunction.Function" && r.Status == EnforcementStatus.NotEnforced);
+        var row = Header().Single(r => r.Path == "MessageFunction.Function" && r.Kind == EnforcedKind.Required);
 
-        Assert.Equal(EnforcedKind.Required, row.Kind);
-        Assert.Contains("first code", row.Description);
+        Assert.Equal(EnforcementStatus.Enforced, row.Status);
+        Assert.Equal(EnforcedBy.Validator, row.EnforcedBy);
     }
 
     // ── in a context ──

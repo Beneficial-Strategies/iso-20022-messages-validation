@@ -17,6 +17,7 @@ public class BeneficiaryCertificationType14Choice_Validator : AbstractValidator<
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BeneficiaryCertificationType14Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BeneficiaryCertificationType14Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BeneficiaryCertificationType14Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("BeneficiaryCertificationType14Choice.Proprietary.Value is required (1..1)."); 

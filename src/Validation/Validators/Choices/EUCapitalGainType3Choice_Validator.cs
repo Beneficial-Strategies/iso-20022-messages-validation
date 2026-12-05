@@ -15,6 +15,7 @@ public class EUCapitalGainType3Choice_Validator : AbstractValidator<IEUCapitalGa
     public EUCapitalGainType3Choice_Validator()
     {
         var eUCapitalGainVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EUCapitalGainType3Choice.IEUCapitalGain>();
+        eUCapitalGainVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("EUCapitalGainType3Choice.EUCapitalGain.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EUCapitalGainType3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("EUCapitalGainType3Choice.Proprietary.Identification is required (1..1)."); 

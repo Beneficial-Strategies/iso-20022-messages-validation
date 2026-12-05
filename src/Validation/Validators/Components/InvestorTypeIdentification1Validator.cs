@@ -14,6 +14,7 @@ public partial class InvestorTypeIdentification1Validator : AbstractValidator<II
     /// <summary>Validates the type.</summary>
     public InvestorTypeIdentification1Validator()
     {
+        RuleFor(x => x.InvestorTypeIdentification).NotDefaultValue().WithMessage("InvestorTypeIdentification1.InvestorTypeIdentification is required (1..1)."); 
         AddHandWrittenRules();
     }
 

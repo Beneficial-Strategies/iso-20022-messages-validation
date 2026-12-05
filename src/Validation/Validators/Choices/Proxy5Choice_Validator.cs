@@ -23,6 +23,7 @@ public class Proxy5Choice_Validator : AbstractValidator<IProxy5Choice>
         proxyVariantValidator.RuleForEach(x => x.AuthorisedProxy).SetValidator(proxy11Validator!);
 
         var proxyNotAllowedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Proxy5Choice.IProxyNotAllowed>();
+        proxyNotAllowedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Proxy5Choice.ProxyNotAllowed.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

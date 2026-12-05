@@ -67,7 +67,7 @@ public class RequiredMemberCoverageTests
         foreach (var property in model.GetProperties())
         {
             var type = property.PropertyType;
-            if (type.IsEnum || type == typeof(bool) || type.IsPrimitive || type == typeof(decimal)) continue;
+            if (type == typeof(bool) || type.IsPrimitive || type == typeof(decimal)) continue;
             if (Nullable.GetUnderlyingType(type) is not null) continue;
             if (type.IsValueType) { yield return (property.Name, "value"); continue; }
             if (type != typeof(string) && typeof(System.Collections.IEnumerable).IsAssignableFrom(type)) continue;

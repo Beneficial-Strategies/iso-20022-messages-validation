@@ -19,6 +19,7 @@ public partial class SecuritiesAccount8Validator : AbstractValidator<ISecurities
         IValidator<IStampDutyType1FormatChoice> stampDutyType1FormatChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("SecuritiesAccount8.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.AccountOwnerIdentification).SetValidator(partyIdentification2ChoiceValidator!);
         RuleFor(x => x.AccountIdentification).NotDefaultValue().WithMessage("SecuritiesAccount8.AccountIdentification is required (1..1)."); 
         RuleFor(x => x.BalanceType).SetValidator(securitiesBalanceType10FormatChoiceValidator!);

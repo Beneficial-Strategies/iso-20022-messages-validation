@@ -24,6 +24,7 @@ public partial class ReportParameters3Validator : AbstractValidator<IReportParam
         RuleFor(x => x.ReportCurrency).NotDefaultValue().WithMessage("ReportParameters3.ReportCurrency is required (1..1)."); 
         RuleFor(x => x.ReportCurrency).SetValidator(currencyCodeValidator!);
         RuleFor(x => x.CalculationDateAndTime).NotDefaultValue().WithMessage("ReportParameters3.CalculationDateAndTime is required (1..1)."); 
+        RuleFor(x => x.Frequency).NotDefaultValue().WithMessage("ReportParameters3.Frequency is required (1..1)."); 
 
         // ReportNumberRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: its sentences compare separate messages (the pages of a report, and reports sent one after the other): not checkable on one message
         //   If the report has multiple pages, then the ReportNumber must remain the same through all the pages. It is a unique number to the report. Two reports of the same type sent one after the other to the same receiver in relation to the same safekeeping account must have different ReportNumbers. For example, a daily report sent on day 1 would have ReportNumber 001, on day 2, 002, etc.

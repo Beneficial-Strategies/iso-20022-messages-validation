@@ -17,6 +17,7 @@ public class DetailedMissingValuationsStatistics4Choice_Validator : AbstractVali
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DetailedMissingValuationsStatistics4Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DetailedMissingValuationsStatistics4Choice.DataSetAction.Value is required (1..1)."); 
 
         var reportVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DetailedMissingValuationsStatistics4Choice.IReport>();
         reportVariantValidator.RuleFor(x => x.NumberOfOutstandingDerivatives).NotDefaultValue().WithMessage("DetailedMissingValuationsStatistics4Choice.Report.NumberOfOutstandingDerivatives is required (1..1)."); 

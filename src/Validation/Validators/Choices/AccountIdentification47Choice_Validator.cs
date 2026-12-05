@@ -24,6 +24,7 @@ public class AccountIdentification47Choice_Validator : AbstractValidator<IAccoun
         accountsListAndBalanceDetailsVariantValidator.When(x => x.Balance is not null, () => accountsListAndBalanceDetailsVariantValidator.RuleFor(x => x.Balance).SetValidator(corporateActionBalanceDetails43Validator!));
 
         var forAllAccountsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AccountIdentification47Choice.IForAllAccounts>();
+        forAllAccountsVariantValidator.RuleFor(x => x.IdentificationCode).NotDefaultValue().WithMessage("AccountIdentification47Choice.ForAllAccounts.IdentificationCode is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

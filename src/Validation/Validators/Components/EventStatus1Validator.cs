@@ -14,6 +14,8 @@ public partial class EventStatus1Validator : AbstractValidator<IEventStatus1>
     /// <summary>Validates the type.</summary>
     public EventStatus1Validator()
     {
+        RuleFor(x => x.EventCompletenessStatus).NotDefaultValue().WithMessage("EventStatus1.EventCompletenessStatus is required (1..1)."); 
+        RuleFor(x => x.EventConfirmationStatus).NotDefaultValue().WithMessage("EventStatus1.EventConfirmationStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

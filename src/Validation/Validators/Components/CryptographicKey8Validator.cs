@@ -17,6 +17,7 @@ public partial class CryptographicKey8Validator : AbstractValidator<ICryptograph
         IValidator<IPublicRSAKey1> publicRSAKey1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("CryptographicKey8.Type is required (1..1)."); 
         RuleFor(x => x.Function).NotEmpty().WithMessage("CryptographicKey8.Function must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.EncryptedKeyValue).SetValidator(contentInformationType10Validator!);
         RuleFor(x => x.PublicKeyValue).SetValidator(publicRSAKey1Validator!);

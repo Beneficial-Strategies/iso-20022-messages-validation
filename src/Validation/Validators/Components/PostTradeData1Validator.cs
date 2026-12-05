@@ -25,6 +25,7 @@ public partial class PostTradeData1Validator : AbstractValidator<IPostTradeData1
         RuleFor(x => x.TradingDateTime).NotDefaultValue().WithMessage("PostTradeData1.TradingDateTime is required (1..1)."); 
         RuleFor(x => x.TradingVenue).NotNull().WithMessage("PostTradeData1.TradingVenue is required (1..1)."); 
         RuleFor(x => x.TradingVenue).SetValidator(tradingVenueIdentification4ChoiceValidator!);
+        RuleFor(x => x.TradingSystemType).NotDefaultValue().WithMessage("PostTradeData1.TradingSystemType is required (1..1)."); 
         RuleFor(x => x.Price).SetValidator(securitiesTransactionPrice26ChoiceValidator!);
         RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity25ChoiceValidator!);
         When(x => x.NotionalAmount is not null, () => RuleFor(x => (string)x.NotionalAmount!.Currency).NotEmpty().WithMessage("PostTradeData1.NotionalAmount.Currency is required.")); 

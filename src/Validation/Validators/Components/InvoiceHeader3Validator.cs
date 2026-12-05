@@ -19,6 +19,7 @@ public partial class InvoiceHeader3Validator : AbstractValidator<IInvoiceHeader3
     )
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("InvoiceHeader3.Identification is required (1..1)."); 
+        RuleFor(x => x.TypeCode).NotDefaultValue().WithMessage("InvoiceHeader3.TypeCode is required (1..1)."); 
         RuleFor(x => x.IssueDateTime).NotDefaultValue().WithMessage("InvoiceHeader3.IssueDateTime is required (1..1)."); 
         RuleFor(x => x.Issuer).SetValidator(tradeParty4Validator!);
         When(x => x.LanguageCode is not null, () => RuleFor(x => x.LanguageCode!.Value).SetValidator(languageCodeValidator!));

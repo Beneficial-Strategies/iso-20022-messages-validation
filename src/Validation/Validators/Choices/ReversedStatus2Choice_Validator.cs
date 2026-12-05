@@ -18,6 +18,7 @@ public class ReversedStatus2Choice_Validator : AbstractValidator<IReversedStatus
         dataSourceSchemeVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ReversedStatus2Choice.DataSourceScheme.Identification is required (1..1)."); 
 
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReversedStatus2Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReversedStatus2Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReversedStatus2Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReversedStatus2Choice.Reason.Value is required (1..1)."); 

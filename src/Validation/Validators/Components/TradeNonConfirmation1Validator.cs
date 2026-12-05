@@ -14,6 +14,7 @@ public partial class TradeNonConfirmation1Validator : AbstractValidator<ITradeNo
     /// <summary>Validates the type.</summary>
     public TradeNonConfirmation1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TradeNonConfirmation1.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

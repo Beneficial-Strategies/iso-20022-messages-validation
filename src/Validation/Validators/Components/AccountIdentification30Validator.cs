@@ -16,6 +16,7 @@ public partial class AccountIdentification30Validator : AbstractValidator<IAccou
         IValidator<IAccountIdentification26> accountIdentification26Validator
     )
     {
+        RuleFor(x => x.AccountType).NotDefaultValue().WithMessage("AccountIdentification30.AccountType is required (1..1)."); 
         RuleFor(x => x.Identification).NotNull().WithMessage("AccountIdentification30.Identification is required (1..1)."); 
         RuleFor(x => x.Identification).SetValidator(accountIdentification26Validator!);
         AddHandWrittenRules();

@@ -15,6 +15,7 @@ public class CorporateActionEventType1CodeChoice_Validator : AbstractValidator<I
     public CorporateActionEventType1CodeChoice_Validator()
     {
         var structuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionEventType1CodeChoice.IStructured>();
+        structuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionEventType1CodeChoice.Structured.Value is required (1..1)."); 
 
         var unstructuredVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionEventType1CodeChoice.IUnstructured>();
         unstructuredVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionEventType1CodeChoice.Unstructured.Value is required (1..1)."); 

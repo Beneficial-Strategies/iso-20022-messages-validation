@@ -44,6 +44,7 @@ public partial class TradeLeg15Validator : AbstractValidator<ITradeLeg15>
         RuleFor(x => x.FinancialInstrumentIdentification).NotNull().WithMessage("TradeLeg15.FinancialInstrumentIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification48Validator!);
         When(x => x.TradingCurrency is not null, () => RuleFor(x => x.TradingCurrency!.Value).SetValidator(currencyCodeValidator!));
+        RuleFor(x => x.BuySellIndicator).NotDefaultValue().WithMessage("TradeLeg15.BuySellIndicator is required (1..1)."); 
         RuleFor(x => x.TradeQuantity).NotNull().WithMessage("TradeLeg15.TradeQuantity is required (1..1)."); 
         RuleFor(x => x.TradeQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.DealPrice).NotNull().WithMessage("TradeLeg15.DealPrice is required (1..1)."); 
@@ -52,11 +53,13 @@ public partial class TradeLeg15Validator : AbstractValidator<ITradeLeg15>
         RuleFor(x => x.PlaceOfTrade).NotNull().WithMessage("TradeLeg15.PlaceOfTrade is required (1..1)."); 
         RuleFor(x => x.PlaceOfTrade).SetValidator(marketIdentification84Validator!);
         RuleFor(x => x.PlaceOfListing).SetValidator(marketIdentification85Validator!);
+        RuleFor(x => x.TradeType).NotDefaultValue().WithMessage("TradeLeg15.TradeType is required (1..1)."); 
         RuleForEach(x => x.TradeTransactionCondition).SetValidator(tradeTransactionCondition5ChoiceValidator!);
         RuleFor(x => x.Broker).SetValidator(partyIdentificationAndAccount230Validator!);
         RuleFor(x => x.TradingParty).NotNull().WithMessage("TradeLeg15.TradingParty is required (1..1)."); 
         RuleFor(x => x.TradingParty).SetValidator(partyIdentification253ChoiceValidator!);
         RuleFor(x => x.TradingPartyAccount).SetValidator(securitiesAccount19Validator!);
+        RuleFor(x => x.TradingCapacity).NotDefaultValue().WithMessage("TradeLeg15.TradingCapacity is required (1..1)."); 
         RuleFor(x => x.SafekeepingPlace).SetValidator(safekeepingPlaceFormat43ChoiceValidator!);
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount19Validator!);
         RuleFor(x => x.SettlementDetails).SetValidator(settlement2Validator!);

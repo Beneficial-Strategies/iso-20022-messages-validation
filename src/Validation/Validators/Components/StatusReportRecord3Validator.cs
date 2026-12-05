@@ -18,6 +18,7 @@ public partial class StatusReportRecord3Validator : AbstractValidator<IStatusRep
     )
     {
         RuleFor(x => x.OriginalRecordIdentification).NotDefaultValue().WithMessage("StatusReportRecord3.OriginalRecordIdentification is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("StatusReportRecord3.Status is required (1..1)."); 
         RuleForEach(x => x.ValidationRule).SetValidator(genericValidationRuleIdentification1Validator!);
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();

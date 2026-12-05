@@ -17,6 +17,7 @@ public partial class PaymentCard17Validator : AbstractValidator<IPaymentCard17>
         IValidator<IPlainCardData14> plainCardData14Validator
     )
     {
+        RuleFor(x => x.CardDataEntryMode).NotDefaultValue().WithMessage("PaymentCard17.CardDataEntryMode is required (1..1)."); 
         RuleFor(x => x.ProtectedCardData).SetValidator(contentInformationType10Validator!);
         RuleFor(x => x.PlainCardData).SetValidator(plainCardData14Validator!);
         When(x => x.RetainedCardBalance is not null, () => RuleFor(x => (string)x.RetainedCardBalance!.Currency).NotEmpty().WithMessage("PaymentCard17.RetainedCardBalance.Currency is required.")); 

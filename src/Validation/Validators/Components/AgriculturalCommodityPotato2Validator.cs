@@ -14,6 +14,7 @@ public partial class AgriculturalCommodityPotato2Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public AgriculturalCommodityPotato2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AgriculturalCommodityPotato2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

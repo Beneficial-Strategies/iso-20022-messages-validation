@@ -20,6 +20,8 @@ public partial class Statement12Validator : AbstractValidator<IStatement12>
         IValidator<IDateOrDateTimePeriodChoice> dateOrDateTimePeriodChoiceValidator
     )
     {
+        RuleFor(x => x.StatementType).NotDefaultValue().WithMessage("Statement12.StatementType is required (1..1)."); 
+        RuleFor(x => x.ReportingType).NotDefaultValue().WithMessage("Statement12.ReportingType is required (1..1)."); 
         RuleFor(x => x.StatementIdentification).NotDefaultValue().WithMessage("Statement12.StatementIdentification is required (1..1)."); 
         RuleFor(x => x.StatementDateTime).NotNull().WithMessage("Statement12.StatementDateTime is required (1..1)."); 
         RuleFor(x => x.StatementDateTime).SetValidator(dateAndDateTimeChoiceValidator!);

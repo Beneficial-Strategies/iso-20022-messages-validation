@@ -18,6 +18,7 @@ public class AdjustmentType1Choice_Validator : AbstractValidator<IAdjustmentType
         otherAdjustmentTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AdjustmentType1Choice.OtherAdjustmentType.Value is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AdjustmentType1Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AdjustmentType1Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

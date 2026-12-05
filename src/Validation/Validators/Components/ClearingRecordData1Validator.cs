@@ -21,6 +21,7 @@ public partial class ClearingRecordData1Validator : AbstractValidator<IClearingR
     {
         RuleFor(x => x.Originator).SetValidator(originator1Validator!);
         RuleFor(x => x.Destination).SetValidator(destination1Validator!);
+        RuleFor(x => x.ClearingMethod).NotDefaultValue().WithMessage("ClearingRecordData1.ClearingMethod is required (1..1)."); 
         RuleFor(x => x.ClearingAmount).SetValidator(amount14Validator!);
         RuleFor(x => x.InterchangeFee).SetValidator(amount14Validator!);
         RuleFor(x => x.AgentFee).SetValidator(amount14Validator!);

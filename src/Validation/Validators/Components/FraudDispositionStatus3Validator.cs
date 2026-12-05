@@ -14,6 +14,7 @@ public partial class FraudDispositionStatus3Validator : AbstractValidator<IFraud
     /// <summary>Validates the type.</summary>
     public FraudDispositionStatus3Validator()
     {
+        RuleFor(x => x.ActionTaken).NotDefaultValue().WithMessage("FraudDispositionStatus3.ActionTaken is required (1..1)."); 
         AddHandWrittenRules();
     }
 

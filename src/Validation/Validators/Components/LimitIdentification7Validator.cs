@@ -21,6 +21,7 @@ public partial class LimitIdentification7Validator : AbstractValidator<ILimitIde
     {
         RuleFor(x => x.AccountIdentification).NotNull().WithMessage("LimitIdentification7.AccountIdentification is required (1..1)."); 
         RuleFor(x => x.AccountIdentification).SetValidator(accountIdentification4ChoiceValidator!);
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("LimitIdentification7.Type is required (1..1)."); 
         When(x => x.LimitCurrency is not null, () => RuleFor(x => x.LimitCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));
         RuleFor(x => x.AccountOwner).NotNull().WithMessage("LimitIdentification7.AccountOwner is required (1..1)."); 
         RuleFor(x => x.AccountOwner).SetValidator(partyIdentification136Validator!);

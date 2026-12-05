@@ -17,6 +17,7 @@ public partial class PaymentContext1Validator : AbstractValidator<IPaymentContex
     )
     {
         When(x => x.AttendantLanguage is not null, () => RuleFor(x => x.AttendantLanguage!.Value).SetValidator(iSO2ALanguageCodeValidator!));
+        RuleFor(x => x.CardDataEntryMode).NotDefaultValue().WithMessage("PaymentContext1.CardDataEntryMode is required (1..1)."); 
         AddHandWrittenRules();
     }
 

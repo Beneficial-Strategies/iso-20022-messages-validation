@@ -14,6 +14,7 @@ public partial class CashAccountType2Validator : AbstractValidator<ICashAccountT
     /// <summary>Validates the type.</summary>
     public CashAccountType2Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("CashAccountType2.Code is required (1..1)."); 
         RuleFor(x => x.Proprietary).NotDefaultValue().WithMessage("CashAccountType2.Proprietary is required (1..1)."); 
         AddHandWrittenRules();
     }

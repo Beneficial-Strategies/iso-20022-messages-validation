@@ -23,6 +23,7 @@ public partial class CollateralParameters12Validator : AbstractValidator<ICollat
         RuleFor(x => x.CollateralInstructionType).SetValidator(collateralTransactionType1ChoiceValidator!);
         RuleFor(x => x.ExposureType).NotNull().WithMessage("CollateralParameters12.ExposureType is required (1..1)."); 
         RuleFor(x => x.ExposureType).SetValidator(exposureType23ChoiceValidator!);
+        RuleFor(x => x.CollateralSide).NotDefaultValue().WithMessage("CollateralParameters12.CollateralSide is required (1..1)."); 
         RuleFor(x => x.SettlementProcess).SetValidator(genericIdentification30Validator!);
         RuleFor(x => x.Priority).SetValidator(genericIdentification30Validator!);
         AddHandWrittenRules();

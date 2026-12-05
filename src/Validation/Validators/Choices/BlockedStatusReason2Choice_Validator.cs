@@ -18,6 +18,7 @@ public class BlockedStatusReason2Choice_Validator : AbstractValidator<IBlockedSt
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BlockedStatusReason2Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("BlockedStatusReason2Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.BlockedStatusReason2Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.TransactionType).NotNull().WithMessage("BlockedStatusReason2Choice.Reason.TransactionType is required (1..1)."); 

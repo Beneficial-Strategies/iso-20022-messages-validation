@@ -14,6 +14,7 @@ public partial class ContractModification8Validator : AbstractValidator<IContrac
     /// <summary>Validates the type.</summary>
     public ContractModification8Validator()
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("ContractModification8.ActionType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

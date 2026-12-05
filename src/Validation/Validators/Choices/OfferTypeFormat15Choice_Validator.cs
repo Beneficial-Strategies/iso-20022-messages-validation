@@ -17,6 +17,7 @@ public class OfferTypeFormat15Choice_Validator : AbstractValidator<IOfferTypeFor
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OfferTypeFormat15Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OfferTypeFormat15Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OfferTypeFormat15Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("OfferTypeFormat15Choice.Proprietary.Value is required (1..1)."); 

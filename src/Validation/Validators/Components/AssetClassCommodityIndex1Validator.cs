@@ -14,6 +14,7 @@ public partial class AssetClassCommodityIndex1Validator : AbstractValidator<IAss
     /// <summary>Validates the type.</summary>
     public AssetClassCommodityIndex1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityIndex1.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

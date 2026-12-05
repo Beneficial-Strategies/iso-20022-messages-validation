@@ -14,6 +14,7 @@ public partial class FleetLineItem2Validator : AbstractValidator<IFleetLineItem2
     /// <summary>Validates the type.</summary>
     public FleetLineItem2Validator()
     {
+        RuleFor(x => x.FuelIndicator).NotDefaultValue().WithMessage("FleetLineItem2.FuelIndicator is required (1..1)."); 
         AddHandWrittenRules();
     }
 

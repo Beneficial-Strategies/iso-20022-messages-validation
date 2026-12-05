@@ -17,6 +17,8 @@ public partial class TransactionTypeAndAdditionalParameters17Validator : Abstrac
     )
     {
         RuleFor(x => x.AccountOwnerTransactionIdentification).NotDefaultValue().WithMessage("TransactionTypeAndAdditionalParameters17.AccountOwnerTransactionIdentification is required (1..1)."); 
+        RuleFor(x => x.SecuritiesFinancingTransactionType).NotDefaultValue().WithMessage("TransactionTypeAndAdditionalParameters17.SecuritiesFinancingTransactionType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("TransactionTypeAndAdditionalParameters17.Payment is required (1..1)."); 
         RuleFor(x => x.ModificationType).SetValidator(repurchaseType21ChoiceValidator!);
         AddHandWrittenRules();
     }

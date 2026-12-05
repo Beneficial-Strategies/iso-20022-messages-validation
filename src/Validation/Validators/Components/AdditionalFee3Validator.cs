@@ -16,6 +16,7 @@ public partial class AdditionalFee3Validator : AbstractValidator<IAdditionalFee3
         IValidator<ISO3NumericCurrencyCode> iSO3NumericCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("AdditionalFee3.Type is required (1..1)."); 
         RuleFor(x => x.Amount).NotDefaultValue().WithMessage("AdditionalFee3.Amount is required (1..1)."); 
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));
         When(x => x.ReconciliationCurrency is not null, () => RuleFor(x => x.ReconciliationCurrency!.Value).SetValidator(iSO3NumericCurrencyCodeValidator!));

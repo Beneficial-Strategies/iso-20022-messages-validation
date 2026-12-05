@@ -24,6 +24,7 @@ public class NetDividendRateFormat5Choice_Validator : AbstractValidator<INetDivi
         amountVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("NetDividendRateFormat5Choice.Amount.Value is required (1..1)."); 
 
         var notSpecifiedRateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat5Choice.INotSpecifiedRate>();
+        notSpecifiedRateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("NetDividendRateFormat5Choice.NotSpecifiedRate.Value is required (1..1)."); 
 
         var rateTypeAndAmountAndRateStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.NetDividendRateFormat5Choice.IRateTypeAndAmountAndRateStatus>();
         rateTypeAndAmountAndRateStatusVariantValidator.RuleFor(x => x.RateType).NotNull().WithMessage("NetDividendRateFormat5Choice.RateTypeAndAmountAndRateStatus.RateType is required (1..1)."); 

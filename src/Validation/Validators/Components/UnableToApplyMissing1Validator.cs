@@ -15,6 +15,8 @@ public partial class UnableToApplyMissing1Validator : AbstractValidator<IUnableT
     /// <summary>Validates the type.</summary>
     public UnableToApplyMissing1Validator()
     {
+        RuleFor(x => x.Code).NotDefaultValue().WithMessage("UnableToApplyMissing1.Code is required (1..1)."); 
+
         // ── AdditionalMissingInformationRule ── if Code equals Narrative: AdditionalMissingInformation is present
         // If Code is equal to NARR (Narrative), then AdditionalMissingInformation must be present.
         RuleFor(x => x).Custom((x, ctx) =>

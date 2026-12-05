@@ -16,6 +16,7 @@ public partial class Tax15Validator : AbstractValidator<ITax15>
         IValidator<IPartyIdentification2Choice> partyIdentification2ChoiceValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Tax15.Type is required (1..1)."); 
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("Tax15.ExtendedType is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("Tax15.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Tax15.Amount.Currency is required.")); 

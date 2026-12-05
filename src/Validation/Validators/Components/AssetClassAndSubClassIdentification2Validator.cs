@@ -16,6 +16,7 @@ public partial class AssetClassAndSubClassIdentification2Validator : AbstractVal
         IValidator<INonEquitySubClass1> nonEquitySubClass1Validator
     )
     {
+        RuleFor(x => x.AssetClass).NotDefaultValue().WithMessage("AssetClassAndSubClassIdentification2.AssetClass is required (1..1)."); 
         RuleFor(x => x.DerivativeSubClass).SetValidator(nonEquitySubClass1Validator!);
         AddHandWrittenRules();
     }

@@ -19,6 +19,7 @@ public partial class InterestResult1Validator : AbstractValidator<IInterestResul
         When(x => x.InterestDueToA is not null, () => RuleFor(x => (string)x.InterestDueToA!.Currency).NotEmpty().WithMessage("InterestResult1.InterestDueToA.Currency is required.")); 
         When(x => x.InterestDueToB is not null, () => RuleFor(x => (string)x.InterestDueToB!.Currency).NotEmpty().WithMessage("InterestResult1.InterestDueToB.Currency is required.")); 
         RuleFor(x => x.ValueDate).NotDefaultValue().WithMessage("InterestResult1.ValueDate is required (1..1)."); 
+        RuleFor(x => x.InterestMethod).NotDefaultValue().WithMessage("InterestResult1.InterestMethod is required (1..1)."); 
         RuleFor(x => x.OpeningCollateralBalance).SetValidator(collateralBalance1Validator!);
         RuleFor(x => x.ClosingCollateralBalance).NotNull().WithMessage("InterestResult1.ClosingCollateralBalance is required (1..1)."); 
         RuleFor(x => x.ClosingCollateralBalance).SetValidator(collateralBalance1Validator!);

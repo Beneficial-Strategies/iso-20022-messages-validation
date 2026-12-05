@@ -14,6 +14,7 @@ public partial class InvestigationRejectionJustification1Validator : AbstractVal
     /// <summary>Validates the type.</summary>
     public InvestigationRejectionJustification1Validator()
     {
+        RuleFor(x => x.RejectionReason).NotDefaultValue().WithMessage("InvestigationRejectionJustification1.RejectionReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

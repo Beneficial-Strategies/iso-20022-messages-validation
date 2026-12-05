@@ -15,6 +15,7 @@ public partial class NumberOfCancellationsPerStatus1Validator : AbstractValidato
     public NumberOfCancellationsPerStatus1Validator()
     {
         RuleFor(x => x.DetailedNumberOfTransactions).NotDefaultValue().WithMessage("NumberOfCancellationsPerStatus1.DetailedNumberOfTransactions is required (1..1)."); 
+        RuleFor(x => x.DetailedStatus).NotDefaultValue().WithMessage("NumberOfCancellationsPerStatus1.DetailedStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

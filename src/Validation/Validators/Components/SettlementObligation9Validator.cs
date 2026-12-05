@@ -39,6 +39,7 @@ public partial class SettlementObligation9Validator : AbstractValidator<ISettlem
         RuleFor(x => x.TradeDate).SetValidator(tradeDate3ChoiceValidator!);
         RuleFor(x => x.SafekeepingPlace).SetValidator(safekeepingPlaceFormat43ChoiceValidator!);
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount19Validator!);
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SettlementObligation9.Payment is required (1..1)."); 
         RuleFor(x => x.SettlementParties).SetValidator(settlementParties38ChoiceValidator!);
         RuleForEach(x => x.AdditionalSettlementObligationDetails).SetValidator(settlementObligation10Validator!);
         AddHandWrittenRules();

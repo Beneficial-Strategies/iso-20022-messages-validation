@@ -18,6 +18,7 @@ public partial class CurrencyControlRecordStatus2Validator : AbstractValidator<I
     )
     {
         RuleFor(x => x.RecordIdentification).NotDefaultValue().WithMessage("CurrencyControlRecordStatus2.RecordIdentification is required (1..1)."); 
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("CurrencyControlRecordStatus2.Status is required (1..1)."); 
         RuleForEach(x => x.StatusReason).SetValidator(validationStatusReason2Validator!);
         RuleFor(x => x.DocumentIdentification).SetValidator(documentIdentification28Validator!);
         AddHandWrittenRules();

@@ -14,6 +14,7 @@ public partial class RejectedStatus5Validator : AbstractValidator<IRejectedStatu
     /// <summary>Validates the type.</summary>
     public RejectedStatus5Validator()
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("RejectedStatus5.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("RejectedStatus5.ExtendedReason is required (1..1)."); 
         AddHandWrittenRules();
     }

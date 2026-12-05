@@ -15,6 +15,7 @@ public class DeliveryReturn4Choice_Validator : AbstractValidator<IDeliveryReturn
     public DeliveryReturn4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DeliveryReturn4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DeliveryReturn4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DeliveryReturn4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("DeliveryReturn4Choice.Proprietary.Identification is required (1..1)."); 

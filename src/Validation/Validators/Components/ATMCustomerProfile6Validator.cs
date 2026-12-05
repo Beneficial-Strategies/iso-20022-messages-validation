@@ -16,6 +16,7 @@ public partial class ATMCustomerProfile6Validator : AbstractValidator<IATMCustom
         IValidator<LanguageCode> languageCodeValidator
     )
     {
+        RuleFor(x => x.RetrievalMode).NotDefaultValue().WithMessage("ATMCustomerProfile6.RetrievalMode is required (1..1)."); 
         When(x => x.PreferredLanguage is not null, () => RuleFor(x => x.PreferredLanguage!.Value).SetValidator(languageCodeValidator!));
         AddHandWrittenRules();
     }

@@ -30,6 +30,7 @@ public partial class Baseline5Validator : AbstractValidator<IBaseline5>
     {
         RuleFor(x => x.SubmitterBaselineIdentification).NotNull().WithMessage("Baseline5.SubmitterBaselineIdentification is required (1..1)."); 
         RuleFor(x => x.SubmitterBaselineIdentification).SetValidator(documentIdentification1Validator!);
+        RuleFor(x => x.ServiceCode).NotDefaultValue().WithMessage("Baseline5.ServiceCode is required (1..1)."); 
         RuleFor(x => x.PurchaseOrderReference).NotNull().WithMessage("Baseline5.PurchaseOrderReference is required (1..1)."); 
         RuleFor(x => x.PurchaseOrderReference).SetValidator(documentIdentification7Validator!);
         RuleFor(x => x.Buyer).NotNull().WithMessage("Baseline5.Buyer is required (1..1)."); 

@@ -14,10 +14,12 @@ public partial class Adjustment3Validator : AbstractValidator<IAdjustment3>
     /// <summary>Validates the type.</summary>
     public Adjustment3Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Adjustment3.Type is required (1..1)."); 
         RuleFor(x => x.OtherAdjustmentType).NotDefaultValue().WithMessage("Adjustment3.OtherAdjustmentType is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("Adjustment3.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Adjustment3.Amount.Currency is required.")); 
         RuleFor(x => x.Rate).NotDefaultValue().WithMessage("Adjustment3.Rate is required (1..1)."); 
+        RuleFor(x => x.Direction).NotDefaultValue().WithMessage("Adjustment3.Direction is required (1..1)."); 
         AddHandWrittenRules();
     }
 

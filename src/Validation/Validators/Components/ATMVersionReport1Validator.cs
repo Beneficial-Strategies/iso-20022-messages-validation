@@ -15,6 +15,7 @@ public partial class ATMVersionReport1Validator : AbstractValidator<IATMVersionR
     public ATMVersionReport1Validator()
     {
         RuleFor(x => x.ConfigurationVersion).NotDefaultValue().WithMessage("ATMVersionReport1.ConfigurationVersion is required (1..1)."); 
+        RuleFor(x => x.ConfigurationStatus).NotDefaultValue().WithMessage("ATMVersionReport1.ConfigurationStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

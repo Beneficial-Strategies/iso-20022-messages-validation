@@ -16,6 +16,7 @@ public partial class SettlementTypeAndIdentification21Validator : AbstractValida
         IValidator<IDateAndDateTimeChoice> dateAndDateTimeChoiceValidator
     )
     {
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SettlementTypeAndIdentification21.Payment is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).NotDefaultValue().WithMessage("SettlementTypeAndIdentification21.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.SettlementDate).SetValidator(dateAndDateTimeChoiceValidator!);
         AddHandWrittenRules();

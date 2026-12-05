@@ -40,6 +40,7 @@ public partial class Order17Validator : AbstractValidator<IOrder17>
     )
     {
         RuleFor(x => x.BusinessProcessType).SetValidator(businessProcessType1ChoiceValidator!);
+        RuleFor(x => x.Side).NotDefaultValue().WithMessage("Order17.Side is required (1..1)."); 
         RuleFor(x => x.TradeTransactionType).SetValidator(tradeType3ChoiceValidator!);
         RuleForEach(x => x.TradeTransactionCondition).SetValidator(tradeTransactionCondition4ChoiceValidator!);
         RuleFor(x => x.PlaceOfTrade).SetValidator(marketIdentification79Validator!);

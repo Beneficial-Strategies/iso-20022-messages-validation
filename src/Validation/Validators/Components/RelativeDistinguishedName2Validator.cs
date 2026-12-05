@@ -14,6 +14,7 @@ public partial class RelativeDistinguishedName2Validator : AbstractValidator<IRe
     /// <summary>Validates the type.</summary>
     public RelativeDistinguishedName2Validator()
     {
+        RuleFor(x => x.AttributeType).NotDefaultValue().WithMessage("RelativeDistinguishedName2.AttributeType is required (1..1)."); 
         RuleFor(x => x.AttributeValue).NotDefaultValue().WithMessage("RelativeDistinguishedName2.AttributeValue is required (1..1)."); 
         AddHandWrittenRules();
     }

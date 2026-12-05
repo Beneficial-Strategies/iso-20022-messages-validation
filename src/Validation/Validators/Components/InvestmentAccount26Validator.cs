@@ -23,6 +23,7 @@ public partial class InvestmentAccount26Validator : AbstractValidator<IInvestmen
     )
     {
         RuleFor(x => x.Identification).SetValidator(accountIdentification1Validator!);
+        RuleFor(x => x.OwnershipType).NotDefaultValue().WithMessage("InvestmentAccount26.OwnershipType is required (1..1)."); 
         RuleFor(x => x.ExtendedOwnershipType).NotDefaultValue().WithMessage("InvestmentAccount26.ExtendedOwnershipType is required (1..1)."); 
         When(x => x.ReferenceCurrency is not null, () => RuleFor(x => x.ReferenceCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));
         When(x => x.Language is not null, () => RuleFor(x => x.Language!.Value).SetValidator(languageCodeValidator!));

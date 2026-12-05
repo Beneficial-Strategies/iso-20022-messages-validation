@@ -19,9 +19,12 @@ public partial class CollateralValuation2Validator : AbstractValidator<ICollater
         IValidator<IOtherCollateral3> otherCollateral3Validator
     )
     {
+        RuleFor(x => x.CollateralType).NotDefaultValue().WithMessage("CollateralValuation2.CollateralType is required (1..1)."); 
+        RuleFor(x => x.SettlementStatus).NotDefaultValue().WithMessage("CollateralValuation2.SettlementStatus is required (1..1)."); 
         RuleFor(x => x.NumberOfDaysAccrued).NotDefaultValue().WithMessage("CollateralValuation2.NumberOfDaysAccrued is required (1..1)."); 
         RuleFor(x => x.ValuationAmounts).NotNull().WithMessage("CollateralValuation2.ValuationAmounts is required (1..1)."); 
         RuleFor(x => x.ValuationAmounts).SetValidator(collateralAmount1Validator!);
+        RuleFor(x => x.DayCountBasis).NotDefaultValue().WithMessage("CollateralValuation2.DayCountBasis is required (1..1)."); 
         RuleFor(x => x.SecuritiesCollateral).SetValidator(securitiesCollateral2Validator!);
         RuleFor(x => x.CashCollateral).SetValidator(cashCollateral4Validator!);
         RuleFor(x => x.OtherCollateral).SetValidator(otherCollateral3Validator!);

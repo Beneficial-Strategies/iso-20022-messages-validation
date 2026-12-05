@@ -18,6 +18,7 @@ public partial class Adjustment6Validator : AbstractValidator<IAdjustment6>
     {
         RuleFor(x => x.Type).NotNull().WithMessage("Adjustment6.Type is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(adjustmentType1ChoiceValidator!);
+        RuleFor(x => x.Direction).NotDefaultValue().WithMessage("Adjustment6.Direction is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("Adjustment6.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Adjustment6.Amount.Currency is required.")); 
         AddHandWrittenRules();

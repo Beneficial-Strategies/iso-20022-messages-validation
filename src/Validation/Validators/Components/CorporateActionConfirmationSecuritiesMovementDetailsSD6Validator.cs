@@ -17,6 +17,8 @@ public partial class CorporateActionConfirmationSecuritiesMovementDetailsSD6Vali
         IValidator<IDateFormat48Choice> dateFormat48ChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CorporateActionConfirmationSecuritiesMovementDetailsSD6.CreditDebitIndicator is required (1..1)."); 
+        RuleFor(x => x.PayoutType).NotDefaultValue().WithMessage("CorporateActionConfirmationSecuritiesMovementDetailsSD6.PayoutType is required (1..1)."); 
         RuleFor(x => x.TransactionQuantity).SetValidator(financialInstrumentQuantity15ChoiceValidator!);
         RuleFor(x => x.PostingDate).SetValidator(dateFormat48ChoiceValidator!);
         AddHandWrittenRules();

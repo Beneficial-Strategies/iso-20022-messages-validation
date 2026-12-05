@@ -49,6 +49,7 @@ public class SystemPartyModification3Choice_Validator : AbstractValidator<ISyste
         partyNameVariantValidator.RuleFor(x => x.Value).SetValidator(partyName3Validator!);
 
         var residenceTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemPartyModification3Choice.IResidenceType>();
+        residenceTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SystemPartyModification3Choice.ResidenceType.Value is required (1..1)."); 
 
         var systemPartyDateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemPartyModification3Choice.ISystemPartyDate>();
         systemPartyDateVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("SystemPartyModification3Choice.SystemPartyDate.Value is required (1..1)."); 

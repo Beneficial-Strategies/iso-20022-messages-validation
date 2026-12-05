@@ -24,6 +24,7 @@ public class SystemPartyModification2Choice_Validator : AbstractValidator<ISyste
         contactDetailsVariantValidator.RuleForEach(x => x.Other).SetValidator(otherContact1Validator!);
 
         var lockStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemPartyModification2Choice.ILockStatus>();
+        lockStatusVariantValidator.RuleFor(x => x.Status).NotDefaultValue().WithMessage("SystemPartyModification2Choice.LockStatus.Status is required (1..1)."); 
 
         var marketSpecificAttributeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemPartyModification2Choice.IMarketSpecificAttribute>();
         marketSpecificAttributeVariantValidator.RuleFor(x => x.Name).NotDefaultValue().WithMessage("SystemPartyModification2Choice.MarketSpecificAttribute.Name is required (1..1)."); 
@@ -39,6 +40,7 @@ public class SystemPartyModification2Choice_Validator : AbstractValidator<ISyste
         var partyNameVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemPartyModification2Choice.IPartyName>();
 
         var residenceTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemPartyModification2Choice.IResidenceType>();
+        residenceTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SystemPartyModification2Choice.ResidenceType.Value is required (1..1)."); 
 
         var systemPartyDateVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SystemPartyModification2Choice.ISystemPartyDate>();
 

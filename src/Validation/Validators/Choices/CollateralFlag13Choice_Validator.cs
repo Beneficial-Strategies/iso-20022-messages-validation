@@ -22,6 +22,7 @@ public class CollateralFlag13Choice_Validator : AbstractValidator<ICollateralFla
         collateralisedVariantValidator.When(x => x.BasketIdentifier is not null, () => collateralisedVariantValidator.RuleFor(x => x.BasketIdentifier).SetValidator(securityIdentification26ChoiceValidator!));
 
         var uncollateralisedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CollateralFlag13Choice.IUncollateralised>();
+        uncollateralisedVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CollateralFlag13Choice.Uncollateralised.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

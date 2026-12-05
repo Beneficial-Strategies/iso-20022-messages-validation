@@ -16,6 +16,7 @@ public partial class RejectedStatus7Validator : AbstractValidator<IRejectedStatu
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("RejectedStatus7.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("RejectedStatus7.ExtendedReason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("RejectedStatus7.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);

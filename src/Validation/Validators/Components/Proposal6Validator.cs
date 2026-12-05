@@ -16,6 +16,7 @@ public partial class Proposal6Validator : AbstractValidator<IProposal6>
         IValidator<ICollateralProposal6Choice> collateralProposal6ChoiceValidator
     )
     {
+        RuleFor(x => x.CollateralProposalType).NotDefaultValue().WithMessage("Proposal6.CollateralProposalType is required (1..1)."); 
         RuleFor(x => x.CollateralProposal).NotNull().WithMessage("Proposal6.CollateralProposal is required (1..1)."); 
         RuleFor(x => x.CollateralProposal).SetValidator(collateralProposal6ChoiceValidator!);
         AddHandWrittenRules();

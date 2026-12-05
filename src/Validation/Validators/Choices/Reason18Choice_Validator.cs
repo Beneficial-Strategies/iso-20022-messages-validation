@@ -17,6 +17,7 @@ public class Reason18Choice_Validator : AbstractValidator<IReason18Choice>
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Reason18Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Reason18Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Reason18Choice.IReason>();
         reasonVariantValidator.When(x => x.Value is not null, () => reasonVariantValidator.RuleFor(x => x.Value).SetValidator(genericIdentification30Validator!));

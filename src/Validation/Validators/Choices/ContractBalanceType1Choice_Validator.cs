@@ -15,6 +15,7 @@ public class ContractBalanceType1Choice_Validator : AbstractValidator<IContractB
     public ContractBalanceType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ContractBalanceType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ContractBalanceType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ContractBalanceType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ContractBalanceType1Choice.Proprietary.Value is required (1..1)."); 

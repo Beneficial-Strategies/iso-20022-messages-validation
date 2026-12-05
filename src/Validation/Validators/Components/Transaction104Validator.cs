@@ -20,6 +20,7 @@ public partial class Transaction104Validator : AbstractValidator<ITransaction104
         IValidator<IAdditionalData1> additionalData1Validator
     )
     {
+        RuleFor(x => x.SettlementReportType).NotDefaultValue().WithMessage("Transaction104.SettlementReportType is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("Transaction104.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentification12Validator!);
         RuleForEach(x => x.AdditionalFees).SetValidator(additionalFee1Validator!);

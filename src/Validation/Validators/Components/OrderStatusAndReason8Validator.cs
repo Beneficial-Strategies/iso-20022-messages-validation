@@ -17,6 +17,7 @@ public partial class OrderStatusAndReason8Validator : AbstractValidator<IOrderSt
         IValidator<IPartyIdentification2Choice> partyIdentification2ChoiceValidator
     )
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("OrderStatusAndReason8.Status is required (1..1)."); 
         RuleFor(x => x.Rejected).NotNull().WithMessage("OrderStatusAndReason8.Rejected is required (1..1)."); 
         RuleFor(x => x.Rejected).SetValidator(rejectedStatus7Validator!);
         RuleFor(x => x.StatusInitiator).SetValidator(partyIdentification2ChoiceValidator!);

@@ -18,6 +18,7 @@ public class SecurityIdentification37Choice_Validator : AbstractValidator<ISecur
         iSINVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityIdentification37Choice.ISIN.Value is required (1..1)."); 
 
         var indexVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecurityIdentification37Choice.IIndex>();
+        indexVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityIdentification37Choice.Index.Value is required (1..1)."); 
 
         var nameVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecurityIdentification37Choice.IName>();
         nameVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityIdentification37Choice.Name.Value is required (1..1)."); 

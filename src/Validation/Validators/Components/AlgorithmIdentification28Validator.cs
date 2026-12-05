@@ -16,6 +16,7 @@ public partial class AlgorithmIdentification28Validator : AbstractValidator<IAlg
         IValidator<IParameter14> parameter14Validator
     )
     {
+        RuleFor(x => x.Algorithm).NotDefaultValue().WithMessage("AlgorithmIdentification28.Algorithm is required (1..1)."); 
         RuleFor(x => x.Parameter).SetValidator(parameter14Validator!);
         AddHandWrittenRules();
     }

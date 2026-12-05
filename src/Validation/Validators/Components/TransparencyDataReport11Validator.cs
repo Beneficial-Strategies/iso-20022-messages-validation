@@ -17,6 +17,7 @@ public partial class TransparencyDataReport11Validator : AbstractValidator<ITran
     public TransparencyDataReport11Validator()
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TransparencyDataReport11.Identification is required (1..1)."); 
+        RuleFor(x => x.FinancialInstrumentClassification).NotDefaultValue().WithMessage("TransparencyDataReport11.FinancialInstrumentClassification is required (1..1)."); 
         When(x => x.IssuanceSize is not null, () => RuleFor(x => (string)x.IssuanceSize!.Currency).NotEmpty().WithMessage("TransparencyDataReport11.IssuanceSize.Currency is required.")); 
         When(x => x.InstrumentPrice is not null, () => RuleFor(x => (string)x.InstrumentPrice!.Currency).NotEmpty().WithMessage("TransparencyDataReport11.InstrumentPrice.Currency is required.")); 
 

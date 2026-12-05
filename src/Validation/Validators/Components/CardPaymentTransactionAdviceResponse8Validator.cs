@@ -18,6 +18,7 @@ public partial class CardPaymentTransactionAdviceResponse8Validator : AbstractVa
     {
         RuleFor(x => x.TransactionIdentification).NotNull().WithMessage("CardPaymentTransactionAdviceResponse8.TransactionIdentification is required (1..1)."); 
         RuleFor(x => x.TransactionIdentification).SetValidator(transactionIdentifier1Validator!);
+        RuleFor(x => x.Response).NotDefaultValue().WithMessage("CardPaymentTransactionAdviceResponse8.Response is required (1..1)."); 
         AddHandWrittenRules();
     }
 

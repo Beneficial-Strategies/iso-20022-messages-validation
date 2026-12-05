@@ -15,6 +15,7 @@ public class SettlementStatus5Choice_Validator : AbstractValidator<ISettlementSt
     public SettlementStatus5Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementStatus5Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SettlementStatus5Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SettlementStatus5Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SettlementStatus5Choice.Proprietary.Identification is required (1..1)."); 

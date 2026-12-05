@@ -16,6 +16,8 @@ public partial class CardholderAuthentication1Validator : AbstractValidator<ICar
         IValidator<IOnLinePIN1> onLinePIN1Validator
     )
     {
+        RuleFor(x => x.AuthenticationMethod).NotDefaultValue().WithMessage("CardholderAuthentication1.AuthenticationMethod is required (1..1)."); 
+        RuleFor(x => x.AuthenticationEntity).NotDefaultValue().WithMessage("CardholderAuthentication1.AuthenticationEntity is required (1..1)."); 
         RuleFor(x => x.CardholderOnLinePIN).SetValidator(onLinePIN1Validator!);
         AddHandWrittenRules();
     }

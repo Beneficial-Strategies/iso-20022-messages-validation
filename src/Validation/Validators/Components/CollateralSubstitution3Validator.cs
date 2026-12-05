@@ -20,8 +20,10 @@ public partial class CollateralSubstitution3Validator : AbstractValidator<IColla
         IValidator<IReference17> reference17Validator
     )
     {
+        RuleFor(x => x.CollateralSubstitutionSequence).NotDefaultValue().WithMessage("CollateralSubstitution3.CollateralSubstitutionSequence is required (1..1)."); 
         RuleFor(x => x.SubstitutionRequirement).NotNull().WithMessage("CollateralSubstitution3.SubstitutionRequirement is required (1..1)."); 
         When(x => x.SubstitutionRequirement is not null, () => RuleFor(x => (string)x.SubstitutionRequirement!.Currency).NotEmpty().WithMessage("CollateralSubstitution3.SubstitutionRequirement.Currency is required.")); 
+        RuleFor(x => x.CollateralSubstitutionType).NotDefaultValue().WithMessage("CollateralSubstitution3.CollateralSubstitutionType is required (1..1)."); 
         RuleForEach(x => x.SecuritiesCollateral).SetValidator(securitiesCollateral3Validator!);
         RuleForEach(x => x.CashCollateral).SetValidator(cashCollateral3Validator!);
         RuleForEach(x => x.OtherCollateral).SetValidator(otherCollateral2Validator!);

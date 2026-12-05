@@ -15,6 +15,7 @@ public class FXAmountType1Choice_Validator : AbstractValidator<IFXAmountType1Cho
     public FXAmountType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FXAmountType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FXAmountType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FXAmountType1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FXAmountType1Choice.Proprietary.Value is required (1..1)."); 

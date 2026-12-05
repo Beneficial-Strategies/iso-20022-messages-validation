@@ -14,6 +14,7 @@ public partial class NumberOfItemsPerStatus1Validator : AbstractValidator<INumbe
     /// <summary>Validates the type.</summary>
     public NumberOfItemsPerStatus1Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("NumberOfItemsPerStatus1.Status is required (1..1)."); 
         RuleFor(x => x.NumberOfItems).NotDefaultValue().WithMessage("NumberOfItemsPerStatus1.NumberOfItems is required (1..1)."); 
         AddHandWrittenRules();
     }

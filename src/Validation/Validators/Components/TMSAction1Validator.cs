@@ -19,8 +19,10 @@ public partial class TMSAction1Validator : AbstractValidator<ITMSAction1>
         IValidator<IErrorAction1> errorAction1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TMSAction1.Type is required (1..1)."); 
         RuleFor(x => x.Address).SetValidator(networkParameters1Validator!);
         RuleFor(x => x.DataSetIdentification).SetValidator(dataSetIdentification2Validator!);
+        RuleFor(x => x.Trigger).NotDefaultValue().WithMessage("TMSAction1.Trigger is required (1..1)."); 
         RuleFor(x => x.TimeCondition).SetValidator(processTiming1Validator!);
         RuleForEach(x => x.ErrorAction).SetValidator(errorAction1Validator!);
         AddHandWrittenRules();

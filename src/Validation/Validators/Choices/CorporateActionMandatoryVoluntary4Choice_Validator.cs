@@ -15,6 +15,7 @@ public class CorporateActionMandatoryVoluntary4Choice_Validator : AbstractValida
     public CorporateActionMandatoryVoluntary4Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary4Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CorporateActionMandatoryVoluntary4Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionMandatoryVoluntary4Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CorporateActionMandatoryVoluntary4Choice.Proprietary.Identification is required (1..1)."); 

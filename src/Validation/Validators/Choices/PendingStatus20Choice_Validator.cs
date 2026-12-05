@@ -15,8 +15,10 @@ public class PendingStatus20Choice_Validator : AbstractValidator<IPendingStatus2
     public PendingStatus20Choice_Validator()
     {
         var forwardedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingStatus20Choice.IForwarded>();
+        forwardedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("PendingStatus20Choice.Forwarded.NoSpecifiedReason is required (1..1)."); 
 
         var underInvestigationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PendingStatus20Choice.IUnderInvestigation>();
+        underInvestigationVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("PendingStatus20Choice.UnderInvestigation.NoSpecifiedReason is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

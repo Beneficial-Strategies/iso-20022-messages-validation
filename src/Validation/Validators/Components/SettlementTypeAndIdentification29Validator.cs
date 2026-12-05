@@ -16,6 +16,8 @@ public partial class SettlementTypeAndIdentification29Validator : AbstractValida
     public SettlementTypeAndIdentification29Validator()
     {
         RuleFor(x => x.AccountOwnerTransactionIdentification).NotDefaultValue().WithMessage("SettlementTypeAndIdentification29.AccountOwnerTransactionIdentification is required (1..1)."); 
+        RuleFor(x => x.SecuritiesMovementType).NotDefaultValue().WithMessage("SettlementTypeAndIdentification29.SecuritiesMovementType is required (1..1)."); 
+        RuleFor(x => x.Payment).NotDefaultValue().WithMessage("SettlementTypeAndIdentification29.Payment is required (1..1)."); 
 
         // NoAccountOwnerTransactionIdentificationRule: delegated to the caller (docs/KnownRuleChallenges.md), not decided by the message: whether a reference is available to the sender is not in the message data
         //   If no reference is available for the AccountOwnerTransactionIdentification, for example, the transaction was sent by fax, then the AccountOwnerTransactionIdentification must be NONREF.

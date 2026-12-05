@@ -15,6 +15,7 @@ public class PartyRole5Choice_Validator : AbstractValidator<IPartyRole5Choice>
     public PartyRole5Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PartyRole5Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PartyRole5Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PartyRole5Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("PartyRole5Choice.Proprietary.Identification is required (1..1)."); 

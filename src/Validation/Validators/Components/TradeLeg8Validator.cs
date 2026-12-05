@@ -34,6 +34,7 @@ public partial class TradeLeg8Validator : AbstractValidator<ITradeLeg8>
         RuleFor(x => x.FinancialInstrumentIdentification).NotNull().WithMessage("TradeLeg8.FinancialInstrumentIdentification is required (1..1)."); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification14Validator!);
         When(x => x.TradingCurrency is not null, () => RuleFor(x => x.TradingCurrency!.Value).SetValidator(currencyCodeValidator!));
+        RuleFor(x => x.BuySellIndicator).NotDefaultValue().WithMessage("TradeLeg8.BuySellIndicator is required (1..1)."); 
         RuleFor(x => x.TradeQuantity).NotNull().WithMessage("TradeLeg8.TradeQuantity is required (1..1)."); 
         RuleFor(x => x.TradeQuantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
         RuleFor(x => x.DealPrice).NotNull().WithMessage("TradeLeg8.DealPrice is required (1..1)."); 
@@ -43,10 +44,12 @@ public partial class TradeLeg8Validator : AbstractValidator<ITradeLeg8>
         RuleFor(x => x.PlaceOfTrade).NotNull().WithMessage("TradeLeg8.PlaceOfTrade is required (1..1)."); 
         RuleFor(x => x.PlaceOfTrade).SetValidator(marketIdentification84Validator!);
         RuleFor(x => x.PlaceOfListing).SetValidator(marketIdentification85Validator!);
+        RuleFor(x => x.TradeType).NotDefaultValue().WithMessage("TradeLeg8.TradeType is required (1..1)."); 
         RuleFor(x => x.Broker).SetValidator(partyIdentificationAndAccount100Validator!);
         RuleFor(x => x.TradingParty).NotNull().WithMessage("TradeLeg8.TradingParty is required (1..1)."); 
         RuleFor(x => x.TradingParty).SetValidator(partyIdentification35ChoiceValidator!);
         RuleFor(x => x.TradingPartyAccount).SetValidator(securitiesAccount19Validator!);
+        RuleFor(x => x.TradingCapacity).NotDefaultValue().WithMessage("TradeLeg8.TradingCapacity is required (1..1)."); 
         RuleFor(x => x.SafekeepingPlace).SetValidator(safekeepingPlaceFormat7ChoiceValidator!);
         RuleFor(x => x.SafekeepingAccount).SetValidator(securitiesAccount19Validator!);
         AddHandWrittenRules();

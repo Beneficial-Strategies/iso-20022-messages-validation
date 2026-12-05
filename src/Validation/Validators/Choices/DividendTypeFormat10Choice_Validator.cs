@@ -15,6 +15,7 @@ public class DividendTypeFormat10Choice_Validator : AbstractValidator<IDividendT
     public DividendTypeFormat10Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DividendTypeFormat10Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("DividendTypeFormat10Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.DividendTypeFormat10Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("DividendTypeFormat10Choice.Proprietary.Identification is required (1..1)."); 

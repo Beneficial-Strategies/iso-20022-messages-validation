@@ -21,6 +21,7 @@ public class PositionSetReport3Choice_Validator : AbstractValidator<IPositionSet
     )
     {
         var dataSetActionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PositionSetReport3Choice.IDataSetAction>();
+        dataSetActionVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PositionSetReport3Choice.DataSetAction.Value is required (1..1)."); 
 
         var reportVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PositionSetReport3Choice.IReport>();
         reportVariantValidator.RuleFor(x => x.ReferenceDate).NotDefaultValue().WithMessage("PositionSetReport3Choice.Report.ReferenceDate is required (1..1)."); 

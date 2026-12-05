@@ -17,6 +17,7 @@ public partial class CryptographicKey6Validator : AbstractValidator<ICryptograph
     )
     {
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CryptographicKey6.Identification is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("CryptographicKey6.Type is required (1..1)."); 
         RuleFor(x => x.Function).NotEmpty().WithMessage("CryptographicKey6.Function must have at least 1 item(s) (1..n)."); 
         RuleFor(x => x.EncryptedKeyValue).SetValidator(contentInformationType10Validator!);
         AddHandWrittenRules();

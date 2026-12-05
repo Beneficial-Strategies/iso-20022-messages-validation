@@ -14,6 +14,8 @@ public partial class Exemption2Validator : AbstractValidator<IExemption2>
     /// <summary>Validates the type.</summary>
     public Exemption2Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Exemption2.Type is required (1..1)."); 
+        RuleFor(x => x.Value).NotDefaultValue().WithMessage("Exemption2.Value is required (1..1)."); 
         AddHandWrittenRules();
     }
 

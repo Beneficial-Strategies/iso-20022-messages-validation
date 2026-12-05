@@ -17,6 +17,7 @@ public partial class ATMService7Validator : AbstractValidator<IATMService7>
         IValidator<IATMTransaction8> aTMTransaction8Validator
     )
     {
+        RuleFor(x => x.ServiceType).NotDefaultValue().WithMessage("ATMService7.ServiceType is required (1..1)."); 
         RuleForEach(x => x.Limits).SetValidator(aTMTransactionAmounts3Validator!);
         RuleFor(x => x.PreferredWithdrawal).SetValidator(aTMTransaction8Validator!);
         AddHandWrittenRules();

@@ -20,6 +20,7 @@ public partial class PaymentMeans1Validator : AbstractValidator<IPaymentMeans1>
     {
         RuleFor(x => x.PaymentType).NotNull().WithMessage("PaymentMeans1.PaymentType is required (1..1)."); 
         RuleFor(x => x.PaymentType).SetValidator(paymentTypeInformation19Validator!);
+        RuleFor(x => x.PaymentMethodCode).NotDefaultValue().WithMessage("PaymentMeans1.PaymentMethodCode is required (1..1)."); 
         RuleFor(x => x.PayeeCreditorAccount).NotNull().WithMessage("PaymentMeans1.PayeeCreditorAccount is required (1..1)."); 
         RuleFor(x => x.PayeeCreditorAccount).SetValidator(cashAccount16Validator!);
         RuleFor(x => x.PayeeFinancialInstitution).NotNull().WithMessage("PaymentMeans1.PayeeFinancialInstitution is required (1..1)."); 

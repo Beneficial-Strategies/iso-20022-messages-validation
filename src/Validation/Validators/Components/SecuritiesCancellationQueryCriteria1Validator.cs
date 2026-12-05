@@ -19,6 +19,7 @@ public partial class SecuritiesCancellationQueryCriteria1Validator : AbstractVal
         IValidator<IDateAndDateTimeSearch5Choice> dateAndDateTimeSearch5ChoiceValidator
     )
     {
+        RuleFor(x => x.InstructionQueryType).NotDefaultValue().WithMessage("SecuritiesCancellationQueryCriteria1.InstructionQueryType is required (1..1)."); 
         RuleForEach(x => x.ProcessingStatus).SetValidator(cancellationProcessingStatus9ChoiceValidator!);
         RuleForEach(x => x.SafekeepingAccount).SetValidator(securitiesAccount19Validator!);
         RuleForEach(x => x.AccountOwner).SetValidator(systemPartyIdentification8Validator!);

@@ -16,6 +16,7 @@ public partial class SignedQuantityFormat15Validator : AbstractValidator<ISigned
         IValidator<IFinancialInstrumentQuantity46Choice> financialInstrumentQuantity46ChoiceValidator
     )
     {
+        RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("SignedQuantityFormat15.ShortLongPosition is required (1..1)."); 
         RuleFor(x => x.Quantity).NotNull().WithMessage("SignedQuantityFormat15.Quantity is required (1..1)."); 
         RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity46ChoiceValidator!);
         AddHandWrittenRules();

@@ -35,6 +35,9 @@ public partial class Trade7Validator : AbstractValidator<ITrade7>
         RuleFor(x => x.DateAndTime).NotDefaultValue().WithMessage("Trade7.DateAndTime is required (1..1)."); 
         When(x => x.TradingCurrency is not null, () => RuleFor(x => x.TradingCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));
         When(x => x.SettlementCurrency is not null, () => RuleFor(x => x.SettlementCurrency!.Value).SetValidator(activeCurrencyCodeValidator!));
+        RuleFor(x => x.TradingMethod).NotDefaultValue().WithMessage("Trade7.TradingMethod is required (1..1)."); 
+        RuleFor(x => x.ClearingMethod).NotDefaultValue().WithMessage("Trade7.ClearingMethod is required (1..1)."); 
+        RuleFor(x => x.ExecutionType).NotDefaultValue().WithMessage("Trade7.ExecutionType is required (1..1)."); 
         RuleFor(x => x.Symbol).NotDefaultValue().WithMessage("Trade7.Symbol is required (1..1)."); 
         RuleFor(x => x.ForeignExchangeDetails).SetValidator(trade10Validator!);
         RuleForEach(x => x.SwapLeg).SetValidator(instrumentLeg7Validator!);

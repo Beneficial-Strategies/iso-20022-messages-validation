@@ -18,6 +18,7 @@ public partial class Amendment7Validator : AbstractValidator<IAmendment7>
     {
         RuleFor(x => x.AmendmentIdentification).NotNull().WithMessage("Amendment7.AmendmentIdentification is required (1..1)."); 
         RuleFor(x => x.AmendmentIdentification).SetValidator(amendment8Validator!);
+        RuleFor(x => x.AmendmentStatus).NotDefaultValue().WithMessage("Amendment7.AmendmentStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

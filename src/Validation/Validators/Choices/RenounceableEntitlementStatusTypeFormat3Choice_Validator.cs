@@ -15,6 +15,7 @@ public class RenounceableEntitlementStatusTypeFormat3Choice_Validator : Abstract
     public RenounceableEntitlementStatusTypeFormat3Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RenounceableEntitlementStatusTypeFormat3Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RenounceableEntitlementStatusTypeFormat3Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RenounceableEntitlementStatusTypeFormat3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("RenounceableEntitlementStatusTypeFormat3Choice.Proprietary.Identification is required (1..1)."); 

@@ -15,6 +15,7 @@ public class FailedSettlementReason1FormatChoice_Validator : AbstractValidator<I
     public FailedSettlementReason1FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FailedSettlementReason1FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("FailedSettlementReason1FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.FailedSettlementReason1FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("FailedSettlementReason1FormatChoice.Proprietary.Identification is required (1..1)."); 

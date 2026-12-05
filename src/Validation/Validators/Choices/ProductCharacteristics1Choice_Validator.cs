@@ -19,6 +19,7 @@ public class ProductCharacteristics1Choice_Validator : AbstractValidator<IProduc
         otherProductCharacteristicsVariantValidator.RuleFor(x => x.IdentificationType).NotDefaultValue().WithMessage("ProductCharacteristics1Choice.OtherProductCharacteristics.IdentificationType is required (1..1)."); 
 
         var structuredProductCharacteristicsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProductCharacteristics1Choice.IStructuredProductCharacteristics>();
+        structuredProductCharacteristicsVariantValidator.RuleFor(x => x.Type).NotDefaultValue().WithMessage("ProductCharacteristics1Choice.StructuredProductCharacteristics.Type is required (1..1)."); 
         structuredProductCharacteristicsVariantValidator.RuleFor(x => x.Characteristics).NotDefaultValue().WithMessage("ProductCharacteristics1Choice.StructuredProductCharacteristics.Characteristics is required (1..1)."); 
 
         this.SetVariantValidators(v =>

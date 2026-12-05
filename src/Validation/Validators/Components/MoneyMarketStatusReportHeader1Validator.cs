@@ -20,6 +20,7 @@ public partial class MoneyMarketStatusReportHeader1Validator : AbstractValidator
         RuleFor(x => x.ReportingAgent).NotDefaultValue().WithMessage("MoneyMarketStatusReportHeader1.ReportingAgent is required (1..1)."); 
         RuleFor(x => x.ReportingPeriod).NotNull().WithMessage("MoneyMarketStatusReportHeader1.ReportingPeriod is required (1..1)."); 
         RuleFor(x => x.ReportingPeriod).SetValidator(dateTimePeriod1Validator!);
+        RuleFor(x => x.ReportStatus).NotDefaultValue().WithMessage("MoneyMarketStatusReportHeader1.ReportStatus is required (1..1)."); 
         RuleForEach(x => x.ValidationRule).SetValidator(genericValidationRuleIdentification1Validator!);
         AddHandWrittenRules();
     }

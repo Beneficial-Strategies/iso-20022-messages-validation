@@ -16,6 +16,7 @@ public partial class SecuritiesOptionSD9Validator : AbstractValidator<ISecuritie
         IValidator<IPeriod13> period13Validator
     )
     {
+        RuleFor(x => x.PayoutType).NotDefaultValue().WithMessage("SecuritiesOptionSD9.PayoutType is required (1..1)."); 
         RuleFor(x => x.DTCFractionalShareInstructionPeriod).SetValidator(period13Validator!);
         RuleFor(x => x.DTCUSTaxInstructionPeriod).SetValidator(period13Validator!);
         AddHandWrittenRules();

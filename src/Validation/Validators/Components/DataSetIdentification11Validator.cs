@@ -14,6 +14,7 @@ public partial class DataSetIdentification11Validator : AbstractValidator<IDataS
     /// <summary>Validates the type.</summary>
     public DataSetIdentification11Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("DataSetIdentification11.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

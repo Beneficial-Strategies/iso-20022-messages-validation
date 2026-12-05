@@ -19,6 +19,7 @@ public partial class CancellationPendingStatus1Validator : AbstractValidator<ICa
         RuleFor(x => x.Reason).NotDefaultValue().WithMessage("CancellationPendingStatus1.Reason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("CancellationPendingStatus1.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("CancellationPendingStatus1.NoSpecifiedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

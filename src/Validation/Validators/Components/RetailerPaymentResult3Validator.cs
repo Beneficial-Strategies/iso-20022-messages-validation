@@ -21,6 +21,7 @@ public partial class RetailerPaymentResult3Validator : AbstractValidator<IRetail
         IValidator<LanguageCode> languageCodeValidator
     )
     {
+        RuleFor(x => x.TransactionType).NotDefaultValue().WithMessage("RetailerPaymentResult3.TransactionType is required (1..1)."); 
         RuleFor(x => x.RequestedTransaction).SetValidator(cardPaymentTransaction110Validator!);
         RuleFor(x => x.TransactionResponse).SetValidator(cardPaymentTransaction109Validator!);
         RuleForEach(x => x.CustomerOrder).SetValidator(customerOrder1Validator!);

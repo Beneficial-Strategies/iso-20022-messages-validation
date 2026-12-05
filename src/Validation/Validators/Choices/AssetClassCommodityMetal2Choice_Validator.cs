@@ -15,8 +15,10 @@ public class AssetClassCommodityMetal2Choice_Validator : AbstractValidator<IAsse
     public AssetClassCommodityMetal2Choice_Validator()
     {
         var nonPreciousVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityMetal2Choice.INonPrecious>();
+        nonPreciousVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityMetal2Choice.NonPrecious.BaseProduct is required (1..1)."); 
 
         var preciousVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodityMetal2Choice.IPrecious>();
+        preciousVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodityMetal2Choice.Precious.BaseProduct is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

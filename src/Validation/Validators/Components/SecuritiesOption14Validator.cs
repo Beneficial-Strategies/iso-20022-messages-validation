@@ -28,6 +28,7 @@ public partial class SecuritiesOption14Validator : AbstractValidator<ISecurities
     {
         RuleFor(x => x.SecurityDetails).NotNull().WithMessage("SecuritiesOption14.SecurityDetails is required (1..1)."); 
         RuleFor(x => x.SecurityDetails).SetValidator(financialInstrumentAttributes16Validator!);
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("SecuritiesOption14.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.TemporaryFinancialInstrumentIndicator).SetValidator(temporaryFinancialInstrumentIndicator1ChoiceValidator!);
         RuleFor(x => x.NonEligibleProceedsIndicator).SetValidator(nonEligibleProceedsIndicator1ChoiceValidator!);
         RuleFor(x => x.EntitledQuantity).SetValidator(quantity6ChoiceValidator!);

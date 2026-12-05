@@ -15,6 +15,7 @@ public class OrganisationIdentificationSchemeName1Choice_Validator : AbstractVal
     public OrganisationIdentificationSchemeName1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrganisationIdentificationSchemeName1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OrganisationIdentificationSchemeName1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OrganisationIdentificationSchemeName1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OrganisationIdentificationSchemeName1Choice.Proprietary.Value is required (1..1)."); 

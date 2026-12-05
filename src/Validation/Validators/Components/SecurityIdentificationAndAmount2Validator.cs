@@ -18,6 +18,7 @@ public partial class SecurityIdentificationAndAmount2Validator : AbstractValidat
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SecurityIdentificationAndAmount2.Identification is required (1..1)."); 
         RuleFor(x => x.MarketValue).NotNull().WithMessage("SecurityIdentificationAndAmount2.MarketValue is required (1..1)."); 
         When(x => x.MarketValue is not null, () => RuleFor(x => (string)x.MarketValue!.Currency).NotEmpty().WithMessage("SecurityIdentificationAndAmount2.MarketValue.Currency is required.")); 
+        RuleFor(x => x.FinancialInstrumentType).NotDefaultValue().WithMessage("SecurityIdentificationAndAmount2.FinancialInstrumentType is required (1..1)."); 
 
         // ── DebtIssuerTypeRule ── if FinancialInstrumentType equals BOND: DebtIssuerType is present
         // If FinancialInstrumentType is equal to value 'BOND', then DebtIssuerType must be present.

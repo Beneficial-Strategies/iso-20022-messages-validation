@@ -15,6 +15,7 @@ public class ReservationStatus1Choice_Validator : AbstractValidator<IReservation
     public ReservationStatus1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReservationStatus1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReservationStatus1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReservationStatus1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReservationStatus1Choice.Proprietary.Value is required (1..1)."); 

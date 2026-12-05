@@ -15,8 +15,10 @@ public class CancellationStatus1Choice_Validator : AbstractValidator<ICancellati
     public CancellationStatus1Choice_Validator()
     {
         var processingStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationStatus1Choice.IProcessingStatus>();
+        processingStatusVariantValidator.RuleFor(x => x.Status).NotDefaultValue().WithMessage("CancellationStatus1Choice.ProcessingStatus.Status is required (1..1)."); 
 
         var rejectionStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CancellationStatus1Choice.IRejectionStatus>();
+        rejectionStatusVariantValidator.RuleFor(x => x.Reason).NotDefaultValue().WithMessage("CancellationStatus1Choice.RejectionStatus.Reason is required (1..1)."); 
         rejectionStatusVariantValidator.RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("CancellationStatus1Choice.RejectionStatus.ExtendedReason is required (1..1)."); 
 
         this.SetVariantValidators(v =>

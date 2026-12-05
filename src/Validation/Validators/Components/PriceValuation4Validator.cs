@@ -32,6 +32,7 @@ public partial class PriceValuation4Validator : AbstractValidator<IPriceValuatio
         RuleFor(x => x.TotalUnitsNumber).SetValidator(financialInstrumentQuantity1Validator!);
         RuleFor(x => x.NextValuationDateTime).SetValidator(dateAndDateTimeChoiceValidator!);
         RuleFor(x => x.PreviousValuationDateTime).SetValidator(dateAndDateTimeChoiceValidator!);
+        RuleFor(x => x.ValuationType).NotDefaultValue().WithMessage("PriceValuation4.ValuationType is required (1..1)."); 
         RuleFor(x => x.OfficialValuationIndicator).NotDefaultValue().WithMessage("PriceValuation4.OfficialValuationIndicator is required (1..1)."); 
         RuleFor(x => x.SuspendedIndicator).NotDefaultValue().WithMessage("PriceValuation4.SuspendedIndicator is required (1..1)."); 
         RuleForEach(x => x.PriceDetails).SetValidator(unitPrice15Validator!);

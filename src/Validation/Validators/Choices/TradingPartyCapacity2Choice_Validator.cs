@@ -15,6 +15,7 @@ public class TradingPartyCapacity2Choice_Validator : AbstractValidator<ITradingP
     public TradingPartyCapacity2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradingPartyCapacity2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradingPartyCapacity2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradingPartyCapacity2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TradingPartyCapacity2Choice.Proprietary.Identification is required (1..1)."); 

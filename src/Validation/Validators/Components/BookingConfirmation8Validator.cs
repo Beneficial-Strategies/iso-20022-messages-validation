@@ -21,6 +21,7 @@ public partial class BookingConfirmation8Validator : AbstractValidator<IBookingC
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("BookingConfirmation8.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("BookingConfirmation8.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("BookingConfirmation8.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.Account).SetValidator(cashAccount40Validator!);
         RuleFor(x => x.BookingDate).SetValidator(dateAndDateTime2ChoiceValidator!);
         RuleFor(x => x.ValueDate).NotNull().WithMessage("BookingConfirmation8.ValueDate is required (1..1)."); 

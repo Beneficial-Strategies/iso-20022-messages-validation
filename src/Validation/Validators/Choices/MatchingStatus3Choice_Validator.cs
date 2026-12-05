@@ -19,6 +19,7 @@ public class MatchingStatus3Choice_Validator : AbstractValidator<IMatchingStatus
     )
     {
         var matchedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingStatus3Choice.IMatched>();
+        matchedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("MatchingStatus3Choice.Matched.NoSpecifiedReason is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.MatchingStatus3Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.ProprietaryStatus).NotNull().WithMessage("MatchingStatus3Choice.Proprietary.ProprietaryStatus is required (1..1)."); 

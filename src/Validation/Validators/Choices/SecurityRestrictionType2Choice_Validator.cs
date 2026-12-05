@@ -19,6 +19,7 @@ public class SecurityRestrictionType2Choice_Validator : AbstractValidator<ISecur
         proprietaryRestrictionVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("SecurityRestrictionType2Choice.ProprietaryRestriction.Issuer is required (1..1)."); 
 
         var restrictionTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecurityRestrictionType2Choice.IRestrictionType>();
+        restrictionTypeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecurityRestrictionType2Choice.RestrictionType.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

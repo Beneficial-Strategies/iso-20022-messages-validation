@@ -15,6 +15,7 @@ public partial class CardholderIdentification1Validator : AbstractValidator<ICar
     public CardholderIdentification1Validator()
     {
         RuleFor(x => x.CardholderIdentificationValue).NotDefaultValue().WithMessage("CardholderIdentification1.CardholderIdentificationValue is required (1..1)."); 
+        RuleFor(x => x.CardholderIdentificationType).NotDefaultValue().WithMessage("CardholderIdentification1.CardholderIdentificationType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

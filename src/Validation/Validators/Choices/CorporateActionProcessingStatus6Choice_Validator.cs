@@ -15,6 +15,8 @@ public class CorporateActionProcessingStatus6Choice_Validator : AbstractValidato
     public CorporateActionProcessingStatus6Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionProcessingStatus6Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.EventCompletenessStatus).NotDefaultValue().WithMessage("CorporateActionProcessingStatus6Choice.Code.EventCompletenessStatus is required (1..1)."); 
+        codeVariantValidator.RuleFor(x => x.EventConfirmationStatus).NotDefaultValue().WithMessage("CorporateActionProcessingStatus6Choice.Code.EventConfirmationStatus is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CorporateActionProcessingStatus6Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("CorporateActionProcessingStatus6Choice.Proprietary.Identification is required (1..1)."); 

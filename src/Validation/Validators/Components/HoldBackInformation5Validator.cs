@@ -16,6 +16,7 @@ public partial class HoldBackInformation5Validator : AbstractValidator<IHoldBack
         IValidator<ISecurityIdentification46Choice> securityIdentification46ChoiceValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("HoldBackInformation5.Type is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("HoldBackInformation5.Amount.Currency is required.")); 
         RuleFor(x => x.FinancialInstrumentIdentification).SetValidator(securityIdentification46ChoiceValidator!);
         AddHandWrittenRules();

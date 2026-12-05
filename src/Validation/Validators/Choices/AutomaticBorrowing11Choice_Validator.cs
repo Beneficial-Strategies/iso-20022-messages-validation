@@ -15,6 +15,7 @@ public class AutomaticBorrowing11Choice_Validator : AbstractValidator<IAutomatic
     public AutomaticBorrowing11Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AutomaticBorrowing11Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AutomaticBorrowing11Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AutomaticBorrowing11Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("AutomaticBorrowing11Choice.Proprietary.Identification is required (1..1)."); 

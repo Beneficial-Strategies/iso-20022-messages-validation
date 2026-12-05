@@ -17,6 +17,7 @@ public class RejectionOrRepairStatus2Choice_Validator : AbstractValidator<IRejec
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectionOrRepairStatus2Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("RejectionOrRepairStatus2Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.RejectionOrRepairStatus2Choice.IReason>();
         reasonVariantValidator.RuleForEach(x => x.Code).SetValidator(rejectionAndRepairReason4ChoiceValidator!);

@@ -15,6 +15,7 @@ public class ClosedStatusReason2Choice_Validator : AbstractValidator<IClosedStat
     public ClosedStatusReason2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ClosedStatusReason2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ClosedStatusReason2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ClosedStatusReason2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("ClosedStatusReason2Choice.Proprietary.Identification is required (1..1)."); 

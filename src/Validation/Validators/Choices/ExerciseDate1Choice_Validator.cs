@@ -18,6 +18,7 @@ public class ExerciseDate1Choice_Validator : AbstractValidator<IExerciseDate1Cho
         firstExerciseDateVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExerciseDate1Choice.FirstExerciseDate.Value is required (1..1)."); 
 
         var pendingDateApplicableVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ExerciseDate1Choice.IPendingDateApplicable>();
+        pendingDateApplicableVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ExerciseDate1Choice.PendingDateApplicable.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

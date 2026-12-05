@@ -17,6 +17,7 @@ public class Quantity5Choice_Validator : AbstractValidator<IQuantity5Choice>
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Quantity5Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("Quantity5Choice.Code.Value is required (1..1)."); 
 
         var originalAndCurrentFaceAmountVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Quantity5Choice.IOriginalAndCurrentFaceAmount>();
         originalAndCurrentFaceAmountVariantValidator.RuleFor(x => x.FaceAmount).NotDefaultValue().WithMessage("Quantity5Choice.OriginalAndCurrentFaceAmount.FaceAmount is required (1..1)."); 

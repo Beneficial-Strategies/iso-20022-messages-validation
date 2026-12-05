@@ -26,6 +26,7 @@ public partial class IndividualOrderConfirmationStatusAndReason1Validator : Abst
         RuleFor(x => x.AmendmentRejected).NotEmpty().WithMessage("IndividualOrderConfirmationStatusAndReason1.AmendmentRejected must have at least 1 item(s) (1..10)."); 
         RuleFor(x => x.AmendmentRejected).MaximumItems(10).WithMessage("IndividualOrderConfirmationStatusAndReason1.AmendmentRejected may have at most 10 items."); 
         RuleForEach(x => x.AmendmentRejected).SetValidator(confirmationRejectedStatus1Validator!);
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("IndividualOrderConfirmationStatusAndReason1.Status is required (1..1)."); 
         RuleFor(x => x.StatusInitiator).SetValidator(partyIdentification2ChoiceValidator!);
         RuleFor(x => x.InvestmentAccountDetails).SetValidator(investmentAccount13Validator!);
         RuleFor(x => x.FinancialInstrumentDetails).SetValidator(financialInstrument10Validator!);

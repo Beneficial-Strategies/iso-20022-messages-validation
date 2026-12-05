@@ -18,6 +18,7 @@ public partial class TradePartyQueryCriteria7Validator : AbstractValidator<ITrad
         IValidator<ITradePartyIdentificationQuery11Choice> tradePartyIdentificationQuery11ChoiceValidator
     )
     {
+        RuleFor(x => x.Operator).NotDefaultValue().WithMessage("TradePartyQueryCriteria7.Operator is required (1..1)."); 
         RuleFor(x => x.ReportingCounterparty).SetValidator(tradePartyIdentificationQuery10ChoiceValidator!);
         RuleFor(x => x.OtherCounterparty).SetValidator(tradePartyIdentificationQuery10ChoiceValidator!);
         RuleFor(x => x.Beneficiary).SetValidator(tradePartyIdentificationQuery10ChoiceValidator!);

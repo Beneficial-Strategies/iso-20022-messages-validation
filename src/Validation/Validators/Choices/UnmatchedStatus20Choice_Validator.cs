@@ -17,6 +17,7 @@ public class UnmatchedStatus20Choice_Validator : AbstractValidator<IUnmatchedSta
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnmatchedStatus20Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("UnmatchedStatus20Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UnmatchedStatus20Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("UnmatchedStatus20Choice.Reason.Code is required (1..1)."); 

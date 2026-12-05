@@ -14,6 +14,7 @@ public partial class TradeCollateralReport1Validator : AbstractValidator<ITradeC
     /// <summary>Validates the type.</summary>
     public TradeCollateralReport1Validator()
     {
+        RuleFor(x => x.Collateralisation).NotDefaultValue().WithMessage("TradeCollateralReport1.Collateralisation is required (1..1)."); 
         When(x => x.InitialMarginPosted is not null, () => RuleFor(x => (string)x.InitialMarginPosted!.Currency).NotEmpty().WithMessage("TradeCollateralReport1.InitialMarginPosted.Currency is required.")); 
         When(x => x.VariationMarginPosted is not null, () => RuleFor(x => (string)x.VariationMarginPosted!.Currency).NotEmpty().WithMessage("TradeCollateralReport1.VariationMarginPosted.Currency is required.")); 
         When(x => x.InitialMarginReceived is not null, () => RuleFor(x => (string)x.InitialMarginReceived!.Currency).NotEmpty().WithMessage("TradeCollateralReport1.InitialMarginReceived.Currency is required.")); 

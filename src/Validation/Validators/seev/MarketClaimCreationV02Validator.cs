@@ -34,6 +34,7 @@ public partial class MarketClaimCreationV02Validator : AbstractValidator<IMarket
         RuleFor(x => x.AccountDetails).NotNull().WithMessage("MarketClaimCreationV02.AccountDetails is required (1..1)."); 
         RuleFor(x => x.AccountDetails).SetValidator(accountIdentification46Validator!);
         RuleFor(x => x.CorporateActionDetails).SetValidator(corporateAction59Validator!);
+        RuleFor(x => x.MarketClaimType).NotDefaultValue().WithMessage("MarketClaimCreationV02.MarketClaimType is required (1..1)."); 
         RuleFor(x => x.MarketClaimDetails).NotNull().WithMessage("MarketClaimCreationV02.MarketClaimDetails is required (1..1)."); 
         RuleFor(x => x.MarketClaimDetails).SetValidator(corporateActionOption217Validator!);
         RuleFor(x => x.DeliveringSettlementParties).SetValidator(settlementParties122Validator!);

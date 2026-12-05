@@ -15,6 +15,7 @@ public class SecuritiesBalanceType7Choice_Validator : AbstractValidator<ISecurit
     public SecuritiesBalanceType7Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType7Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesBalanceType7Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType7Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SecuritiesBalanceType7Choice.Proprietary.Identification is required (1..1)."); 

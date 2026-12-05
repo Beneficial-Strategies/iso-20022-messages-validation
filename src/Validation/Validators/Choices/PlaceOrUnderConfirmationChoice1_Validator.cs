@@ -17,9 +17,11 @@ public class PlaceOrUnderConfirmationChoice1_Validator : AbstractValidator<IPlac
     )
     {
         var placeOfPresentationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PlaceOrUnderConfirmationChoice1.IPlaceOfPresentation>();
+        placeOfPresentationVariantValidator.RuleFor(x => x.Place).NotDefaultValue().WithMessage("PlaceOrUnderConfirmationChoice1.PlaceOfPresentation.Place is required (1..1)."); 
         placeOfPresentationVariantValidator.When(x => x.Country is not null, () => placeOfPresentationVariantValidator.RuleFor(x => x.Country!.Value).SetValidator(countryCodeValidator!));
 
         var presentationUnderConfirmationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PlaceOrUnderConfirmationChoice1.IPresentationUnderConfirmation>();
+        presentationUnderConfirmationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PlaceOrUnderConfirmationChoice1.PresentationUnderConfirmation.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

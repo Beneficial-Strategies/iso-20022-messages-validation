@@ -16,6 +16,7 @@ public partial class TradeData1Validator : AbstractValidator<ITradeData1>
     {
         RuleFor(x => x.NotificationIdentification).NotDefaultValue().WithMessage("TradeData1.NotificationIdentification is required (1..1)."); 
         RuleFor(x => x.MatchingSystemUniqueReference).NotDefaultValue().WithMessage("TradeData1.MatchingSystemUniqueReference is required (1..1)."); 
+        RuleFor(x => x.CurrentStatus).NotDefaultValue().WithMessage("TradeData1.CurrentStatus is required (1..1)."); 
         RuleFor(x => x.ExtendedCurrentStatus).NotDefaultValue().WithMessage("TradeData1.ExtendedCurrentStatus is required (1..1)."); 
         AddHandWrittenRules();
     }

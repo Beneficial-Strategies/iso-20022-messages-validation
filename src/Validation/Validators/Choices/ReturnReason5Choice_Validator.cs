@@ -15,6 +15,7 @@ public class ReturnReason5Choice_Validator : AbstractValidator<IReturnReason5Cho
     public ReturnReason5Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReturnReason5Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReturnReason5Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReturnReason5Choice.Proprietary.Value is required (1..1)."); 

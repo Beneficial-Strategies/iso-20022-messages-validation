@@ -15,6 +15,7 @@ public class InsuranceType2Choice_Validator : AbstractValidator<IInsuranceType2C
     public InsuranceType2Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InsuranceType2Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("InsuranceType2Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InsuranceType2Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("InsuranceType2Choice.Proprietary.Identification is required (1..1)."); 

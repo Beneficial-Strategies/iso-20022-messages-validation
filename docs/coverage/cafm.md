@@ -8,11 +8,11 @@ a message with a link has them written out.
 
 | | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |
 |:-:|---|---|--:|--:|--:|--:|
-| ✅ | `cafm.001.001.01` | File Action Initiation | 220 | 0 | 1 | 11 |
-| ✅ | `cafm.001.001.03` | File Action Initiation | 738 | 0 | 1 | 13 |
-| ✅ | `cafm.001.001.04` **latest** | File Action Initiation | 844 | 0 | 0 | 2 |
-| ✅ | `cafm.002.001.01` | File Action Response | 209 | 0 | 1 | 9 |
-| ✅ | `cafm.002.001.03` | File Action Response | 732 | 0 | 1 | 13 |
-| ✅ | `cafm.002.001.04` **latest** | File Action Response | 839 | 0 | 0 | 2 |
+| ✅ | `cafm.001.001.01` | File Action Initiation | 231 | 0 | 1 | 0 |
+| ✅ | `cafm.001.001.03` | File Action Initiation | 751 | 0 | 1 | 0 |
+| ✅ | `cafm.001.001.04` **latest** | File Action Initiation | 846 | 0 | 0 | 0 |
+| ✅ | `cafm.002.001.01` | File Action Response | 218 | 0 | 1 | 0 |
+| ✅ | `cafm.002.001.03` | File Action Response | 745 | 0 | 1 | 0 |
+| ✅ | `cafm.002.001.04` **latest** | File Action Response | 841 | 0 | 0 | 0 |
 
 [All areas](../MessageCoverage.md)

@@ -15,6 +15,7 @@ public class SecuritiesBalanceType9FormatChoice_Validator : AbstractValidator<IS
     public SecuritiesBalanceType9FormatChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType9FormatChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SecuritiesBalanceType9FormatChoice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SecuritiesBalanceType9FormatChoice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SecuritiesBalanceType9FormatChoice.Proprietary.Identification is required (1..1)."); 

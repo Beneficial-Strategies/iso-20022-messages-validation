@@ -8,49 +8,49 @@ a message with a link has them written out.
 
 | | Message | Name | Checks | Of them rules | Delegated to the caller | Not enforced |
 |:-:|---|---|--:|--:|--:|--:|
-| ✅ | `catp.001.001.01` | ATM Withdrawal Request | 555 | 0 | 0 | 51 |
-| ✅ | `catp.001.001.02` | ATM Withdrawal Request | 565 | 0 | 0 | 51 |
-| ✅ | `catp.001.001.03` **latest** | ATM Withdrawal Request | 579 | 0 | 0 | 51 |
-| ✅ | `catp.002.001.01` | ATM Withdrawal Response | 467 | 0 | 0 | 39 |
-| ✅ | `catp.002.001.02` | ATM Withdrawal Response | 465 | 0 | 0 | 39 |
-| ✅ | `catp.002.001.03` **latest** | ATM Withdrawal Response | 529 | 0 | 0 | 40 |
-| ✅ | `catp.003.001.01` | ATM Withdrawal Completion Advice | 491 | 0 | 0 | 41 |
-| ✅ | `catp.003.001.02` | ATM Withdrawal Completion Advice | 498 | 0 | 0 | 41 |
-| ✅ | `catp.003.001.03` **latest** | ATM Withdrawal Completion Advice | 523 | 0 | 0 | 41 |
-| ✅ | `catp.004.001.01` | ATM Withdrawal Completion Acknowledgement | 199 | 0 | 0 | 23 |
-| ✅ | `catp.004.001.02` | ATM Withdrawal Completion Acknowledgement | 200 | 0 | 0 | 23 |
-| ✅ | `catp.004.001.03` **latest** | ATM Withdrawal Completion Acknowledgement | 201 | 0 | 0 | 23 |
-| ✅ | `catp.005.001.01` | ATM Reject | 42 | 0 | 0 | 8 |
-| ✅ | `catp.005.001.02` **latest** | ATM Reject | 42 | 0 | 0 | 8 |
-| ✅ | `catp.006.001.01` | ATM Inquiry Request | 519 | 0 | 0 | 51 |
-| ✅ | `catp.006.001.02` | ATM Inquiry Request | 528 | 0 | 0 | 51 |
-| ✅ | `catp.006.001.03` **latest** | ATM Inquiry Request | 537 | 0 | 0 | 51 |
-| ✅ | `catp.007.001.01` | ATM Inquiry Response | 411 | 0 | 0 | 34 |
-| ✅ | `catp.007.001.02` | ATM Inquiry Response | 418 | 0 | 0 | 35 |
-| ✅ | `catp.007.001.03` **latest** | ATM Inquiry Response | 461 | 0 | 0 | 37 |
-| ✅ | `catp.008.001.01` | ATM Completion Advice | 321 | 0 | 0 | 31 |
-| ✅ | `catp.008.001.02` | ATM Completion Advice | 330 | 0 | 0 | 31 |
-| ✅ | `catp.008.001.03` **latest** | ATM Completion Advice | 338 | 0 | 0 | 31 |
-| ✅ | `catp.009.001.01` | ATM Completion Acknowledgement | 200 | 0 | 0 | 23 |
-| ✅ | `catp.009.001.02` | ATM Completion Acknowledgement | 201 | 0 | 0 | 23 |
-| ✅ | `catp.009.001.03` **latest** | ATM Completion Acknowledgement | 202 | 0 | 0 | 23 |
-| ✅ | `catp.010.001.01` | ATMPIN Management Request | 476 | 0 | 0 | 52 |
-| ✅ | `catp.010.001.02` | ATMPIN Management Request | 485 | 0 | 0 | 52 |
-| ✅ | `catp.010.001.03` **latest** | ATMPIN Management Request | 489 | 0 | 0 | 52 |
-| ✅ | `catp.011.001.01` | ATMPIN Management Response | 292 | 0 | 0 | 32 |
-| ✅ | `catp.011.001.02` | ATMPIN Management Response | 293 | 0 | 0 | 32 |
-| ✅ | `catp.011.001.03` **latest** | ATMPIN Management Response | 295 | 0 | 0 | 32 |
-| ✅ | `catp.012.001.01` | ATM Deposit Request | 545 | 0 | 0 | 52 |
-| ✅ | `catp.012.001.02` **latest** | ATM Deposit Request | 585 | 0 | 0 | 53 |
-| ✅ | `catp.013.001.01` | ATM Deposit Response | 438 | 0 | 0 | 40 |
-| ✅ | `catp.013.001.02` **latest** | ATM Deposit Response | 534 | 0 | 0 | 43 |
-| ✅ | `catp.014.001.01` | ATM Deposit Completion Advice | 502 | 0 | 0 | 42 |
-| ✅ | `catp.014.001.02` **latest** | ATM Deposit Completion Advice | 566 | 0 | 0 | 43 |
-| ✅ | `catp.015.001.01` | ATM Deposit Completion Acknowledgement | 203 | 0 | 0 | 23 |
-| ✅ | `catp.015.001.02` **latest** | ATM Deposit Completion Acknowledgement | 204 | 0 | 0 | 23 |
-| ✅ | `catp.016.001.01` | ATM Transfer Request | 632 | 0 | 0 | 58 |
-| ✅ | `catp.016.001.02` **latest** | ATM Transfer Request | 646 | 0 | 0 | 58 |
-| ✅ | `catp.017.001.01` | ATM Transfer Response | 534 | 0 | 0 | 48 |
-| ✅ | `catp.017.001.02` **latest** | ATM Transfer Response | 601 | 0 | 0 | 49 |
+| ✅ | `catp.001.001.01` | ATM Withdrawal Request | 606 | 0 | 0 | 0 |
+| ✅ | `catp.001.001.02` | ATM Withdrawal Request | 616 | 0 | 0 | 0 |
+| ✅ | `catp.001.001.03` **latest** | ATM Withdrawal Request | 630 | 0 | 0 | 0 |
+| ✅ | `catp.002.001.01` | ATM Withdrawal Response | 506 | 0 | 0 | 0 |
+| ✅ | `catp.002.001.02` | ATM Withdrawal Response | 504 | 0 | 0 | 0 |
+| ✅ | `catp.002.001.03` **latest** | ATM Withdrawal Response | 569 | 0 | 0 | 0 |
+| ✅ | `catp.003.001.01` | ATM Withdrawal Completion Advice | 532 | 0 | 0 | 0 |
+| ✅ | `catp.003.001.02` | ATM Withdrawal Completion Advice | 539 | 0 | 0 | 0 |
+| ✅ | `catp.003.001.03` **latest** | ATM Withdrawal Completion Advice | 564 | 0 | 0 | 0 |
+| ✅ | `catp.004.001.01` | ATM Withdrawal Completion Acknowledgement | 222 | 0 | 0 | 0 |
+| ✅ | `catp.004.001.02` | ATM Withdrawal Completion Acknowledgement | 223 | 0 | 0 | 0 |
+| ✅ | `catp.004.001.03` **latest** | ATM Withdrawal Completion Acknowledgement | 224 | 0 | 0 | 0 |
+| ✅ | `catp.005.001.01` | ATM Reject | 50 | 0 | 0 | 0 |
+| ✅ | `catp.005.001.02` **latest** | ATM Reject | 50 | 0 | 0 | 0 |
+| ✅ | `catp.006.001.01` | ATM Inquiry Request | 570 | 0 | 0 | 0 |
+| ✅ | `catp.006.001.02` | ATM Inquiry Request | 579 | 0 | 0 | 0 |
+| ✅ | `catp.006.001.03` **latest** | ATM Inquiry Request | 588 | 0 | 0 | 0 |
+| ✅ | `catp.007.001.01` | ATM Inquiry Response | 445 | 0 | 0 | 0 |
+| ✅ | `catp.007.001.02` | ATM Inquiry Response | 453 | 0 | 0 | 0 |
+| ✅ | `catp.007.001.03` **latest** | ATM Inquiry Response | 498 | 0 | 0 | 0 |
+| ✅ | `catp.008.001.01` | ATM Completion Advice | 352 | 0 | 0 | 0 |
+| ✅ | `catp.008.001.02` | ATM Completion Advice | 361 | 0 | 0 | 0 |
+| ✅ | `catp.008.001.03` **latest** | ATM Completion Advice | 369 | 0 | 0 | 0 |
+| ✅ | `catp.009.001.01` | ATM Completion Acknowledgement | 223 | 0 | 0 | 0 |
+| ✅ | `catp.009.001.02` | ATM Completion Acknowledgement | 224 | 0 | 0 | 0 |
+| ✅ | `catp.009.001.03` **latest** | ATM Completion Acknowledgement | 225 | 0 | 0 | 0 |
+| ✅ | `catp.010.001.01` | ATMPIN Management Request | 528 | 0 | 0 | 0 |
+| ✅ | `catp.010.001.02` | ATMPIN Management Request | 537 | 0 | 0 | 0 |
+| ✅ | `catp.010.001.03` **latest** | ATMPIN Management Request | 541 | 0 | 0 | 0 |
+| ✅ | `catp.011.001.01` | ATMPIN Management Response | 324 | 0 | 0 | 0 |
+| ✅ | `catp.011.001.02` | ATMPIN Management Response | 325 | 0 | 0 | 0 |
+| ✅ | `catp.011.001.03` **latest** | ATMPIN Management Response | 327 | 0 | 0 | 0 |
+| ✅ | `catp.012.001.01` | ATM Deposit Request | 597 | 0 | 0 | 0 |
+| ✅ | `catp.012.001.02` **latest** | ATM Deposit Request | 638 | 0 | 0 | 0 |
+| ✅ | `catp.013.001.01` | ATM Deposit Response | 478 | 0 | 0 | 0 |
+| ✅ | `catp.013.001.02` **latest** | ATM Deposit Response | 577 | 0 | 0 | 0 |
+| ✅ | `catp.014.001.01` | ATM Deposit Completion Advice | 544 | 0 | 0 | 0 |
+| ✅ | `catp.014.001.02` **latest** | ATM Deposit Completion Advice | 609 | 0 | 0 | 0 |
+| ✅ | `catp.015.001.01` | ATM Deposit Completion Acknowledgement | 226 | 0 | 0 | 0 |
+| ✅ | `catp.015.001.02` **latest** | ATM Deposit Completion Acknowledgement | 227 | 0 | 0 | 0 |
+| ✅ | `catp.016.001.01` | ATM Transfer Request | 690 | 0 | 0 | 0 |
+| ✅ | `catp.016.001.02` **latest** | ATM Transfer Request | 704 | 0 | 0 | 0 |
+| ✅ | `catp.017.001.01` | ATM Transfer Response | 582 | 0 | 0 | 0 |
+| ✅ | `catp.017.001.02` **latest** | ATM Transfer Response | 650 | 0 | 0 | 0 |
 
 [All areas](../MessageCoverage.md)

@@ -21,6 +21,7 @@ public partial class InterestRecord2Validator : AbstractValidator<IInterestRecor
     {
         RuleFor(x => x.Amount).NotNull().WithMessage("InterestRecord2.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("InterestRecord2.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("InterestRecord2.CreditDebitIndicator is required (1..1)."); 
         RuleFor(x => x.Type).SetValidator(interestType1ChoiceValidator!);
         RuleFor(x => x.Rate).SetValidator(rate4Validator!);
         RuleFor(x => x.FromToDate).SetValidator(dateTimePeriod1Validator!);

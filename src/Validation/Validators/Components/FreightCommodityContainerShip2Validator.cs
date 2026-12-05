@@ -14,6 +14,7 @@ public partial class FreightCommodityContainerShip2Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public FreightCommodityContainerShip2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("FreightCommodityContainerShip2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

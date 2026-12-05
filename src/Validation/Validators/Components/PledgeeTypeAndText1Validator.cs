@@ -14,6 +14,7 @@ public partial class PledgeeTypeAndText1Validator : AbstractValidator<IPledgeeTy
     /// <summary>Validates the type.</summary>
     public PledgeeTypeAndText1Validator()
     {
+        RuleFor(x => x.PledgeeType).NotDefaultValue().WithMessage("PledgeeTypeAndText1.PledgeeType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

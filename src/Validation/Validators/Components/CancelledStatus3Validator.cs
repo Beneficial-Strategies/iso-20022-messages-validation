@@ -16,6 +16,8 @@ public partial class CancelledStatus3Validator : AbstractValidator<ICancelledSta
         IValidator<IGenericIdentification1> genericIdentification1Validator
     )
     {
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("CancelledStatus3.NoSpecifiedReason is required (1..1)."); 
+        RuleFor(x => x.Reason).NotDefaultValue().WithMessage("CancelledStatus3.Reason is required (1..1)."); 
         RuleFor(x => x.ExtendedReason).NotDefaultValue().WithMessage("CancelledStatus3.ExtendedReason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("CancelledStatus3.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);

@@ -20,6 +20,7 @@ public partial class AccountParties4Validator : AbstractValidator<IAccountPartie
         IValidator<IExtendedParty1> extendedParty1Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("AccountParties4.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.PrimaryOwner).SetValidator(investmentAccountOwnershipInformation4Validator!);
         RuleFor(x => x.Trustee).MaximumItems(5).WithMessage("AccountParties4.Trustee may have at most 5 items."); 
         RuleForEach(x => x.Trustee).SetValidator(investmentAccountOwnershipInformation4Validator!);

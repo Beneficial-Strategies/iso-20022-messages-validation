@@ -19,6 +19,7 @@ public partial class InRepairStatus3Validator : AbstractValidator<IInRepairStatu
         RuleFor(x => x.Reason).NotDefaultValue().WithMessage("InRepairStatus3.Reason is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).NotNull().WithMessage("InRepairStatus3.DataSourceScheme is required (1..1)."); 
         RuleFor(x => x.DataSourceScheme).SetValidator(genericIdentification1Validator!);
+        RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("InRepairStatus3.NoSpecifiedReason is required (1..1)."); 
         AddHandWrittenRules();
     }
 

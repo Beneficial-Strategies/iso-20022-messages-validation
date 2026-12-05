@@ -29,6 +29,7 @@ public partial class RegisteredContract15Validator : AbstractValidator<IRegister
         RuleFor(x => x.RegistrationAgent).SetValidator(branchAndFinancialInstitutionIdentification6Validator!);
         RuleFor(x => x.OriginalRegisteredContract).NotNull().WithMessage("RegisteredContract15.OriginalRegisteredContract is required (1..1)."); 
         RuleFor(x => x.OriginalRegisteredContract).SetValidator(documentIdentification29Validator!);
+        RuleFor(x => x.Priority).NotDefaultValue().WithMessage("RegisteredContract15.Priority is required (1..1)."); 
         RuleFor(x => x.ClosureReason).NotNull().WithMessage("RegisteredContract15.ClosureReason is required (1..1)."); 
         RuleFor(x => x.ClosureReason).SetValidator(contractClosureReason1ChoiceValidator!);
         RuleFor(x => x.Cession).SetValidator(contractCessionData1Validator!);

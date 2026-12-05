@@ -28,6 +28,7 @@ public partial class DeviceResponse8Validator : AbstractValidator<IDeviceRespons
     {
         RuleFor(x => x.Environment).SetValidator(cardPaymentEnvironment81Validator!);
         RuleFor(x => x.Context).SetValidator(paymentContext30Validator!);
+        RuleFor(x => x.ServiceContent).NotDefaultValue().WithMessage("DeviceResponse8.ServiceContent is required (1..1)."); 
         RuleFor(x => x.DisplayResponse).SetValidator(deviceDisplayResponse2Validator!);
         RuleFor(x => x.InputResponse).SetValidator(deviceInputResponse6Validator!);
         RuleFor(x => x.PrintResponse).SetValidator(devicePrintResponse1Validator!);

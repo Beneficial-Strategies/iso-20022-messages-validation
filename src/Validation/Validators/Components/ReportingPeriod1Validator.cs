@@ -21,6 +21,7 @@ public partial class ReportingPeriod1Validator : AbstractValidator<IReportingPer
         RuleFor(x => x.FromToDate).SetValidator(datePeriodDetails1Validator!);
         RuleFor(x => x.FromToTime).NotNull().WithMessage("ReportingPeriod1.FromToTime is required (1..1)."); 
         RuleFor(x => x.FromToTime).SetValidator(timePeriodDetails1Validator!);
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ReportingPeriod1.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

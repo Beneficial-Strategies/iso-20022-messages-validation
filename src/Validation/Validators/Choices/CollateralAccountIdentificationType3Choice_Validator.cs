@@ -19,6 +19,7 @@ public class CollateralAccountIdentificationType3Choice_Validator : AbstractVali
         proprietaryVariantValidator.RuleFor(x => x.Issuer).NotDefaultValue().WithMessage("CollateralAccountIdentificationType3Choice.Proprietary.Issuer is required (1..1)."); 
 
         var typeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.CollateralAccountIdentificationType3Choice.IType>();
+        typeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("CollateralAccountIdentificationType3Choice.Type.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

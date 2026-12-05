@@ -16,6 +16,7 @@ public partial class CorporateActionUnallocatedCashTransactionDetailsSD6Validato
         IValidator<IDateFormat48Choice> dateFormat48ChoiceValidator
     )
     {
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("CorporateActionUnallocatedCashTransactionDetailsSD6.CreditDebitIndicator is required (1..1)."); 
         When(x => x.TransactionAmount is not null, () => RuleFor(x => (string)x.TransactionAmount!.Currency).NotEmpty().WithMessage("CorporateActionUnallocatedCashTransactionDetailsSD6.TransactionAmount.Currency is required.")); 
         RuleFor(x => x.EarliestPaymentDate).SetValidator(dateFormat48ChoiceValidator!);
         AddHandWrittenRules();

@@ -17,6 +17,7 @@ public class AcceptedWithWarningStatus1Format1Choice_Validator : AbstractValidat
     )
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AcceptedWithWarningStatus1Format1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("AcceptedWithWarningStatus1Format1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AcceptedWithWarningStatus1Format1Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("AcceptedWithWarningStatus1Format1Choice.Proprietary.Value is required (1..1)."); 

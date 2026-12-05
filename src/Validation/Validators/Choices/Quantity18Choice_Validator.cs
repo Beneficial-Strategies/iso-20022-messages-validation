@@ -17,10 +17,12 @@ public class Quantity18Choice_Validator : AbstractValidator<IQuantity18Choice>
     )
     {
         var originalAndCurrentFaceAmountVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Quantity18Choice.IOriginalAndCurrentFaceAmount>();
+        originalAndCurrentFaceAmountVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("Quantity18Choice.OriginalAndCurrentFaceAmount.ShortLongPosition is required (1..1)."); 
         originalAndCurrentFaceAmountVariantValidator.RuleFor(x => x.FaceAmount).NotDefaultValue().WithMessage("Quantity18Choice.OriginalAndCurrentFaceAmount.FaceAmount is required (1..1)."); 
         originalAndCurrentFaceAmountVariantValidator.RuleFor(x => x.AmortisedValue).NotDefaultValue().WithMessage("Quantity18Choice.OriginalAndCurrentFaceAmount.AmortisedValue is required (1..1)."); 
 
         var signedQuantityVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.Quantity18Choice.ISignedQuantity>();
+        signedQuantityVariantValidator.RuleFor(x => x.ShortLongPosition).NotDefaultValue().WithMessage("Quantity18Choice.SignedQuantity.ShortLongPosition is required (1..1)."); 
         signedQuantityVariantValidator.RuleFor(x => x.Quantity).NotNull().WithMessage("Quantity18Choice.SignedQuantity.Quantity is required (1..1)."); 
         signedQuantityVariantValidator.RuleFor(x => x.Quantity).SetValidator(financialInstrumentQuantity1ChoiceValidator!);
 

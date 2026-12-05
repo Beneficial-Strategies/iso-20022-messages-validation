@@ -20,6 +20,7 @@ public partial class TradeSecurityIdentificationQueryCriteria3Validator : Abstra
         IValidator<ISecurityIdentificationQuery4Choice> securityIdentificationQuery4ChoiceValidator
     )
     {
+        RuleFor(x => x.Operator).NotDefaultValue().WithMessage("TradeSecurityIdentificationQueryCriteria3.Operator is required (1..1)."); 
         RuleForEach(x => x.Identification).SetValidator(securityIdentificationQueryCriteria1Validator!);
         RuleForEach(x => x.ISIN).SetValidator(iSINQueryCriteria1Validator!);
         RuleForEach(x => x.UniqueProductIdentifier).SetValidator(uPIQueryCriteria1Validator!);

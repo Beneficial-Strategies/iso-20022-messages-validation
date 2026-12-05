@@ -14,6 +14,7 @@ public partial class ReportingAssetBreakdown1Validator : AbstractValidator<IRepo
     /// <summary>Validates the type.</summary>
     public ReportingAssetBreakdown1Validator()
     {
+        RuleFor(x => x.ReportingAssetType).NotDefaultValue().WithMessage("ReportingAssetBreakdown1.ReportingAssetType is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("ReportingAssetBreakdown1.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("ReportingAssetBreakdown1.Amount.Currency is required.")); 
         AddHandWrittenRules();

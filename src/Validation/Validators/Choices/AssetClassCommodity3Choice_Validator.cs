@@ -50,16 +50,20 @@ public class AssetClassCommodity3Choice_Validator : AbstractValidator<IAssetClas
         industrialProductVariantValidator.RuleFor(x => x.Value).SetValidator(assetClassCommodityIndustrialProduct1ChoiceValidator!);
 
         var inflationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity3Choice.IInflation>();
+        inflationVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity3Choice.Inflation.BaseProduct is required (1..1)."); 
 
         var metalVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity3Choice.IMetal>();
         metalVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("AssetClassCommodity3Choice.Metal.Value is required (1..1)."); 
         metalVariantValidator.RuleFor(x => x.Value).SetValidator(assetClassCommodityMetal1ChoiceValidator!);
 
         var multiCommodityExoticVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity3Choice.IMultiCommodityExotic>();
+        multiCommodityExoticVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity3Choice.MultiCommodityExotic.BaseProduct is required (1..1)."); 
 
         var officialEconomicStatisticsVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity3Choice.IOfficialEconomicStatistics>();
+        officialEconomicStatisticsVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity3Choice.OfficialEconomicStatistics.BaseProduct is required (1..1)."); 
 
         var otherVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity3Choice.IOther>();
+        otherVariantValidator.RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AssetClassCommodity3Choice.Other.BaseProduct is required (1..1)."); 
 
         var otherC10VariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.AssetClassCommodity3Choice.IOtherC10>();
         otherC10VariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("AssetClassCommodity3Choice.OtherC10.Value is required (1..1)."); 

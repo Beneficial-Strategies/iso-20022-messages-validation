@@ -14,6 +14,7 @@ public partial class MessageReconcillation1Validator : AbstractValidator<IMessag
     /// <summary>Validates the type.</summary>
     public MessageReconcillation1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("MessageReconcillation1.Type is required (1..1)."); 
         RuleFor(x => x.Count).NotDefaultValue().WithMessage("MessageReconcillation1.Count is required (1..1)."); 
         AddHandWrittenRules();
     }

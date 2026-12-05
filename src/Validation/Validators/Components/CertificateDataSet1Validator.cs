@@ -24,6 +24,7 @@ public partial class CertificateDataSet1Validator : AbstractValidator<ICertifica
     {
         RuleFor(x => x.DataSetIdentification).NotNull().WithMessage("CertificateDataSet1.DataSetIdentification is required (1..1)."); 
         RuleFor(x => x.DataSetIdentification).SetValidator(documentIdentification1Validator!);
+        RuleFor(x => x.CertificateType).NotDefaultValue().WithMessage("CertificateDataSet1.CertificateType is required (1..1)."); 
         RuleForEach(x => x.LineItem).SetValidator(lineItemAndPOIdentification1Validator!);
         RuleFor(x => x.CertifiedCharacteristics).NotNull().WithMessage("CertificateDataSet1.CertifiedCharacteristics is required (1..1)."); 
         RuleFor(x => x.CertifiedCharacteristics).SetValidator(certifiedCharacteristics1ChoiceValidator!);

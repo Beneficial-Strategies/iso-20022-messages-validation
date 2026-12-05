@@ -16,6 +16,7 @@ public partial class ModificationScope14Validator : AbstractValidator<IModificat
         IValidator<IPartyProfileInformation2> partyProfileInformation2Validator
     )
     {
+        RuleFor(x => x.ModificationScopeIndication).NotDefaultValue().WithMessage("ModificationScope14.ModificationScopeIndication is required (1..1)."); 
         RuleFor(x => x.InvestorProfileValidation).NotNull().WithMessage("ModificationScope14.InvestorProfileValidation is required (1..1)."); 
         RuleFor(x => x.InvestorProfileValidation).SetValidator(partyProfileInformation2Validator!);
         AddHandWrittenRules();

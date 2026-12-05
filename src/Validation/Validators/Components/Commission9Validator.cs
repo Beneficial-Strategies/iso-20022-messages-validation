@@ -14,6 +14,7 @@ public partial class Commission9Validator : AbstractValidator<ICommission9>
     /// <summary>Validates the type.</summary>
     public Commission9Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("Commission9.Type is required (1..1)."); 
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("Commission9.ExtendedType is required (1..1)."); 
         RuleFor(x => x.Amount).NotNull().WithMessage("Commission9.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("Commission9.Amount.Currency is required.")); 

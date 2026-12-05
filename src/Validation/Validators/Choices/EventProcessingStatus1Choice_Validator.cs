@@ -19,6 +19,7 @@ public class EventProcessingStatus1Choice_Validator : AbstractValidator<IEventPr
     )
     {
         var completeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EventProcessingStatus1Choice.IComplete>();
+        completeVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("EventProcessingStatus1Choice.Complete.NoSpecifiedReason is required (1..1)."); 
 
         var pendingVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EventProcessingStatus1Choice.IPending>();
         pendingVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("EventProcessingStatus1Choice.Pending.Value is required (1..1)."); 
@@ -30,6 +31,7 @@ public class EventProcessingStatus1Choice_Validator : AbstractValidator<IEventPr
         proprietaryStatusVariantValidator.RuleForEach(x => x.ProprietaryReason).SetValidator(proprietaryReason1Validator!);
 
         var reconciledVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.EventProcessingStatus1Choice.IReconciled>();
+        reconciledVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("EventProcessingStatus1Choice.Reconciled.NoSpecifiedReason is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

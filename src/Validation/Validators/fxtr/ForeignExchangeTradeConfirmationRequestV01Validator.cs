@@ -30,9 +30,11 @@ public partial class ForeignExchangeTradeConfirmationRequestV01Validator : Abstr
         RuleFor(x => x.RequestIdentification).SetValidator(messageIdentification1Validator!);
         RuleFor(x => x.TradeDetail).NotNull().WithMessage("ForeignExchangeTradeConfirmationRequestV01.TradeDetail is required (1..1)."); 
         RuleFor(x => x.TradeDetail).SetValidator(trade2Validator!);
+        RuleFor(x => x.ConfirmationType).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationRequestV01.ConfirmationType is required (1..1)."); 
         RuleFor(x => x.QueryPeriod).NotNull().WithMessage("ForeignExchangeTradeConfirmationRequestV01.QueryPeriod is required (1..1)."); 
         RuleFor(x => x.QueryPeriod).SetValidator(period4Validator!);
         RuleFor(x => x.QueryStartNumber).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationRequestV01.QueryStartNumber is required (1..1)."); 
+        RuleFor(x => x.QueryTradeStatus).NotDefaultValue().WithMessage("ForeignExchangeTradeConfirmationRequestV01.QueryTradeStatus is required (1..1)."); 
         RuleForEach(x => x.SupplementaryData).SetValidator(supplementaryData1Validator!);
         AddHandWrittenRules();
     }

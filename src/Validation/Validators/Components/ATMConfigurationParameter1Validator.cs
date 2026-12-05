@@ -14,6 +14,7 @@ public partial class ATMConfigurationParameter1Validator : AbstractValidator<IAT
     /// <summary>Validates the type.</summary>
     public ATMConfigurationParameter1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ATMConfigurationParameter1.Type is required (1..1)."); 
         RuleFor(x => x.Version).NotDefaultValue().WithMessage("ATMConfigurationParameter1.Version is required (1..1)."); 
         AddHandWrittenRules();
     }

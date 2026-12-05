@@ -14,6 +14,7 @@ public partial class AgriculturalCommoditySoft2Validator : AbstractValidator<IAg
     /// <summary>Validates the type.</summary>
     public AgriculturalCommoditySoft2Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("AgriculturalCommoditySoft2.BaseProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

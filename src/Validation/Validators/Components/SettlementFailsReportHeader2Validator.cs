@@ -23,6 +23,7 @@ public partial class SettlementFailsReportHeader2Validator : AbstractValidator<I
         RuleFor(x => x.ReportingPeriod).SetValidator(datePeriod2Validator!);
         RuleFor(x => x.Currency).NotDefaultValue().WithMessage("SettlementFailsReportHeader2.Currency is required (1..1)."); 
         RuleFor(x => x.Currency).SetValidator(activeCurrencyCodeValidator!);
+        RuleFor(x => x.ReportStatus).NotDefaultValue().WithMessage("SettlementFailsReportHeader2.ReportStatus is required (1..1)."); 
         RuleFor(x => x.SecuritiesSettlementSystem).NotNull().WithMessage("SettlementFailsReportHeader2.SecuritiesSettlementSystem is required (1..1)."); 
         RuleFor(x => x.SecuritiesSettlementSystem).SetValidator(securitiesSettlementSystemIdentification2Validator!);
         AddHandWrittenRules();

@@ -15,6 +15,7 @@ public class PaymentSchemeChoice_Validator : AbstractValidator<IPaymentSchemeCho
     public PaymentSchemeChoice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentSchemeChoice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentSchemeChoice.Code.Value is required (1..1)."); 
 
         var proprietaryInformationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PaymentSchemeChoice.IProprietaryInformation>();
         proprietaryInformationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PaymentSchemeChoice.ProprietaryInformation.Value is required (1..1)."); 

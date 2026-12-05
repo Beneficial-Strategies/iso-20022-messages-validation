@@ -16,6 +16,8 @@ public partial class TradeCounterpartyRelationshipRecord1Validator : AbstractVal
         IValidator<ITradeCounterpartyRelationship1Choice> tradeCounterpartyRelationship1ChoiceValidator
     )
     {
+        RuleFor(x => x.StartRelationshipParty).NotDefaultValue().WithMessage("TradeCounterpartyRelationshipRecord1.StartRelationshipParty is required (1..1)."); 
+        RuleFor(x => x.EndRelationshipParty).NotDefaultValue().WithMessage("TradeCounterpartyRelationshipRecord1.EndRelationshipParty is required (1..1)."); 
         RuleFor(x => x.RelationshipType).NotNull().WithMessage("TradeCounterpartyRelationshipRecord1.RelationshipType is required (1..1)."); 
         RuleFor(x => x.RelationshipType).SetValidator(tradeCounterpartyRelationship1ChoiceValidator!);
         AddHandWrittenRules();

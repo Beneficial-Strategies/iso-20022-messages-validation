@@ -67,6 +67,8 @@ public class UpdateLogPartyRecord1Choice_Validator : AbstractValidator<IUpdateLo
         otherVariantValidator.RuleFor(x => x.NewFieldValue).NotDefaultValue().WithMessage("UpdateLogPartyRecord1Choice.Other.NewFieldValue is required (1..1)."); 
 
         var residenceTypeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UpdateLogPartyRecord1Choice.IResidenceType>();
+        residenceTypeVariantValidator.RuleFor(x => x.Old).NotDefaultValue().WithMessage("UpdateLogPartyRecord1Choice.ResidenceType.Old is required (1..1)."); 
+        residenceTypeVariantValidator.RuleFor(x => x.New).NotDefaultValue().WithMessage("UpdateLogPartyRecord1Choice.ResidenceType.New is required (1..1)."); 
 
         var restrictionVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.UpdateLogPartyRecord1Choice.IRestriction>();
         restrictionVariantValidator.RuleFor(x => x.Old).NotNull().WithMessage("UpdateLogPartyRecord1Choice.Restriction.Old is required (1..1)."); 

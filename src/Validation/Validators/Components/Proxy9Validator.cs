@@ -16,6 +16,7 @@ public partial class Proxy9Validator : AbstractValidator<IProxy9>
         IValidator<IIndividualPerson43> individualPerson43Validator
     )
     {
+        RuleFor(x => x.ProxyType).NotDefaultValue().WithMessage("Proxy9.ProxyType is required (1..1)."); 
         RuleFor(x => x.PersonDetails).SetValidator(individualPerson43Validator!);
         AddHandWrittenRules();
     }

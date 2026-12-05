@@ -15,6 +15,7 @@ public class TradeTransactionCondition6Choice_Validator : AbstractValidator<ITra
     public TradeTransactionCondition6Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeTransactionCondition6Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TradeTransactionCondition6Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TradeTransactionCondition6Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TradeTransactionCondition6Choice.Proprietary.Identification is required (1..1)."); 

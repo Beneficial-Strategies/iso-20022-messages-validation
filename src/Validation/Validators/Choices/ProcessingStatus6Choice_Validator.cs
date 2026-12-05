@@ -26,6 +26,7 @@ public class ProcessingStatus6Choice_Validator : AbstractValidator<IProcessingSt
         acknowledgedAcceptedVariantValidator.RuleFor(x => x.Value).SetValidator(acknowledgedAcceptedStatus3ChoiceValidator!);
 
         var cancellationRequestedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus6Choice.ICancellationRequested>();
+        cancellationRequestedVariantValidator.RuleFor(x => x.NoSpecifiedReason).NotDefaultValue().WithMessage("ProcessingStatus6Choice.CancellationRequested.NoSpecifiedReason is required (1..1)."); 
 
         var pendingCancellationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ProcessingStatus6Choice.IPendingCancellation>();
         pendingCancellationVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ProcessingStatus6Choice.PendingCancellation.Value is required (1..1)."); 

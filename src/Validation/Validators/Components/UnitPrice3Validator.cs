@@ -16,6 +16,7 @@ public partial class UnitPrice3Validator : AbstractValidator<IUnitPrice3>
         IValidator<IPriceValue1> priceValue1Validator
     )
     {
+        RuleFor(x => x.PriceType).NotDefaultValue().WithMessage("UnitPrice3.PriceType is required (1..1)."); 
         RuleFor(x => x.Value).NotNull().WithMessage("UnitPrice3.Value is required (1..1)."); 
         RuleFor(x => x.Value).SetValidator(priceValue1Validator!);
         When(x => x.AccruedInterestNAV is not null, () => RuleFor(x => (string)x.AccruedInterestNAV!.Currency).NotEmpty().WithMessage("UnitPrice3.AccruedInterestNAV.Currency is required.")); 

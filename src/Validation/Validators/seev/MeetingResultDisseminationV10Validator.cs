@@ -30,6 +30,7 @@ public partial class MeetingResultDisseminationV10Validator : AbstractValidator<
     )
     {
         RuleFor(x => x.Pagination).SetValidator(pagination1Validator!);
+        RuleFor(x => x.MeetingResultsDisseminationType).NotDefaultValue().WithMessage("MeetingResultDisseminationV10.MeetingResultsDisseminationType is required (1..1)."); 
         RuleFor(x => x.MeetingReference).NotNull().WithMessage("MeetingResultDisseminationV10.MeetingReference is required (1..1)."); 
         RuleFor(x => x.MeetingReference).SetValidator(meetingReference10Validator!);
         RuleFor(x => x.Security).NotEmpty().WithMessage("MeetingResultDisseminationV10.Security must have at least 1 item(s) (1..200)."); 

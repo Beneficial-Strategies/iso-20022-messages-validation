@@ -14,6 +14,7 @@ public partial class TransactionVerificationResult3Validator : AbstractValidator
     /// <summary>Validates the type.</summary>
     public TransactionVerificationResult3Validator()
     {
+        RuleFor(x => x.Method).NotDefaultValue().WithMessage("TransactionVerificationResult3.Method is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -17,6 +17,7 @@ public partial class ProtectedData1Validator : AbstractValidator<IProtectedData1
         IValidator<IEncryptedData1> encryptedData1Validator
     )
     {
+        RuleFor(x => x.ContentType).NotDefaultValue().WithMessage("ProtectedData1.ContentType is required (1..1)."); 
         RuleFor(x => x.EnvelopedData).SetValidator(envelopedData6Validator!);
         RuleFor(x => x.EncryptedData).SetValidator(encryptedData1Validator!);
         AddHandWrittenRules();

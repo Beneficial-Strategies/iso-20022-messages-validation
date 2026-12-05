@@ -14,6 +14,7 @@ public partial class ApprovalEntity1Validator : AbstractValidator<IApprovalEntit
     /// <summary>Validates the type.</summary>
     public ApprovalEntity1Validator()
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("ApprovalEntity1.Type is required (1..1)."); 
         AddHandWrittenRules();
     }
 

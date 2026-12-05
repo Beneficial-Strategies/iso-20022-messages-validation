@@ -20,6 +20,7 @@ public partial class ContractBalance1Validator : AbstractValidator<IContractBala
         RuleFor(x => x.Type).SetValidator(contractBalanceType1ChoiceValidator!);
         RuleFor(x => x.Amount).NotNull().WithMessage("ContractBalance1.Amount is required (1..1)."); 
         When(x => x.Amount is not null, () => RuleFor(x => (string)x.Amount!.Currency).NotEmpty().WithMessage("ContractBalance1.Amount.Currency is required.")); 
+        RuleFor(x => x.CreditDebitIndicator).NotDefaultValue().WithMessage("ContractBalance1.CreditDebitIndicator is required (1..1)."); 
         AddHandWrittenRules();
     }
 

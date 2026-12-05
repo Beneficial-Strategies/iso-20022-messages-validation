@@ -15,7 +15,9 @@ public partial class CryptographicKey7Validator : AbstractValidator<ICryptograph
     public CryptographicKey7Validator()
     {
         RuleFor(x => x.Version).NotDefaultValue().WithMessage("CryptographicKey7.Version is required (1..1)."); 
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("CryptographicKey7.Type is required (1..1)."); 
         RuleFor(x => x.Function).NotEmpty().WithMessage("CryptographicKey7.Function must have at least 1 item(s) (1..n)."); 
+        RuleFor(x => x.CurrentStatus).NotDefaultValue().WithMessage("CryptographicKey7.CurrentStatus is required (1..1)."); 
         AddHandWrittenRules();
     }
 

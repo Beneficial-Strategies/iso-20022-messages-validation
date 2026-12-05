@@ -14,6 +14,7 @@ public partial class CollateralMovement9Validator : AbstractValidator<ICollatera
     /// <summary>Validates the type.</summary>
     public CollateralMovement9Validator()
     {
+        RuleFor(x => x.CollateralType).NotDefaultValue().WithMessage("CollateralMovement9.CollateralType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

@@ -21,6 +21,7 @@ public class TimeToMaturity1Choice_Validator : AbstractValidator<ITimeToMaturity
         periodVariantValidator.When(x => x.End is not null, () => periodVariantValidator.RuleFor(x => x.End).SetValidator(maturityTerm2Validator!));
 
         var specialVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.TimeToMaturity1Choice.ISpecial>();
+        specialVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("TimeToMaturity1Choice.Special.Value is required (1..1)."); 
 
         this.SetVariantValidators(v =>
         {

@@ -14,6 +14,7 @@ public partial class ElectronicInvoice1Validator : AbstractValidator<IElectronic
     /// <summary>Validates the type.</summary>
     public ElectronicInvoice1Validator()
     {
+        RuleFor(x => x.PresentmentType).NotDefaultValue().WithMessage("ElectronicInvoice1.PresentmentType is required (1..1)."); 
         AddHandWrittenRules();
     }
 

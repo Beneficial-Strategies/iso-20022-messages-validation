@@ -15,6 +15,7 @@ public class SubBalanceType9Choice_Validator : AbstractValidator<ISubBalanceType
     public SubBalanceType9Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SubBalanceType9Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("SubBalanceType9Choice.Code.Value is required (1..1)."); 
 
         var proprietaryVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.SubBalanceType9Choice.IProprietary>();
         proprietaryVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("SubBalanceType9Choice.Proprietary.Identification is required (1..1)."); 

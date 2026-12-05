@@ -33,6 +33,7 @@ public partial class PaymentInstruction41Validator : AbstractValidator<IPaymentI
         IValidator<ICreditTransferTransaction55> creditTransferTransaction55Validator
     )
     {
+        RuleFor(x => x.PaymentMethod).NotDefaultValue().WithMessage("PaymentInstruction41.PaymentMethod is required (1..1)."); 
         RuleFor(x => x.RequestedAdviceType).SetValidator(adviceType1Validator!);
         RuleFor(x => x.PaymentTypeInformation).SetValidator(paymentTypeInformation26Validator!);
         RuleFor(x => x.RequestedExecutionDate).NotNull().WithMessage("PaymentInstruction41.RequestedExecutionDate is required (1..1)."); 

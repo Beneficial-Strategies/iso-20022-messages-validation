@@ -17,6 +17,7 @@ public class PersonOrOrganisation4Choice_Validator : AbstractValidator<IPersonOr
     )
     {
         var exceptionIdentificationVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PersonOrOrganisation4Choice.IExceptionIdentification>();
+        exceptionIdentificationVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PersonOrOrganisation4Choice.ExceptionIdentification.Value is required (1..1)."); 
 
         var lEIVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.PersonOrOrganisation4Choice.ILEI>();
         lEIVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("PersonOrOrganisation4Choice.LEI.Value is required (1..1)."); 

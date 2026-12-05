@@ -22,6 +22,7 @@ public class InstructionStatus11Choice_Validator : AbstractValidator<IInstructio
         pendingVariantValidator.RuleFor(x => x.Value).SetValidator(pendingStatus55ChoiceValidator!);
 
         var processingStatusVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionStatus11Choice.IProcessingStatus>();
+        processingStatusVariantValidator.RuleFor(x => x.Status).NotDefaultValue().WithMessage("InstructionStatus11Choice.ProcessingStatus.Status is required (1..1)."); 
 
         var rejectedVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.InstructionStatus11Choice.IRejected>();
         rejectedVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("InstructionStatus11Choice.Rejected.Value is required (1..1)."); 

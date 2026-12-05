@@ -16,6 +16,7 @@ public partial class SecuritiesTransactionPrice1Validator : AbstractValidator<IS
         IValidator<ActiveOrHistoricCurrencyCode> activeOrHistoricCurrencyCodeValidator
     )
     {
+        RuleFor(x => x.Pending).NotDefaultValue().WithMessage("SecuritiesTransactionPrice1.Pending is required (1..1)."); 
         When(x => x.Currency is not null, () => RuleFor(x => x.Currency!.Value).SetValidator(activeOrHistoricCurrencyCodeValidator!));
         AddHandWrittenRules();
     }

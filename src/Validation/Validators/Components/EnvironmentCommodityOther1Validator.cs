@@ -14,6 +14,8 @@ public partial class EnvironmentCommodityOther1Validator : AbstractValidator<IEn
     /// <summary>Validates the type.</summary>
     public EnvironmentCommodityOther1Validator()
     {
+        RuleFor(x => x.BaseProduct).NotDefaultValue().WithMessage("EnvironmentCommodityOther1.BaseProduct is required (1..1)."); 
+        RuleFor(x => x.SubProduct).NotDefaultValue().WithMessage("EnvironmentCommodityOther1.SubProduct is required (1..1)."); 
         AddHandWrittenRules();
     }
 

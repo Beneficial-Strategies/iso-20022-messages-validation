@@ -15,6 +15,7 @@ public class OtherAmountType1Choice_Validator : AbstractValidator<IOtherAmountTy
     public OtherAmountType1Choice_Validator()
     {
         var codeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OtherAmountType1Choice.ICode>();
+        codeVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("OtherAmountType1Choice.Code.Value is required (1..1)."); 
 
         var proprietaryCodeVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.OtherAmountType1Choice.IProprietaryCode>();
         proprietaryCodeVariantValidator.RuleFor(x => x.Identification).NotDefaultValue().WithMessage("OtherAmountType1Choice.ProprietaryCode.Identification is required (1..1)."); 

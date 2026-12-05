@@ -17,6 +17,7 @@ public class ReturnedStatus1Choice_Validator : AbstractValidator<IReturnedStatus
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReturnedStatus1Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("ReturnedStatus1Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.ReturnedStatus1Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Value).NotNull().WithMessage("ReturnedStatus1Choice.Reason.Value is required (1..1)."); 

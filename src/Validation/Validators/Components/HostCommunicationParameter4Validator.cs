@@ -18,6 +18,7 @@ public partial class HostCommunicationParameter4Validator : AbstractValidator<IH
         IValidator<INetworkParameters5> networkParameters5Validator
     )
     {
+        RuleFor(x => x.ActionType).NotDefaultValue().WithMessage("HostCommunicationParameter4.ActionType is required (1..1)."); 
         RuleFor(x => x.HostIdentification).NotDefaultValue().WithMessage("HostCommunicationParameter4.HostIdentification is required (1..1)."); 
         RuleFor(x => x.Address).SetValidator(networkParameters3Validator!);
         RuleForEach(x => x.Key).SetValidator(kEKIdentifier5Validator!);

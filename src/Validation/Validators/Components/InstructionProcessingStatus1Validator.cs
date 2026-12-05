@@ -14,6 +14,7 @@ public partial class InstructionProcessingStatus1Validator : AbstractValidator<I
     /// <summary>Validates the type.</summary>
     public InstructionProcessingStatus1Validator()
     {
+        RuleFor(x => x.Status).NotDefaultValue().WithMessage("InstructionProcessingStatus1.Status is required (1..1)."); 
         AddHandWrittenRules();
     }
 

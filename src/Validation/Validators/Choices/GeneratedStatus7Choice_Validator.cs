@@ -17,6 +17,7 @@ public class GeneratedStatus7Choice_Validator : AbstractValidator<IGeneratedStat
     )
     {
         var noSpecifiedReasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.GeneratedStatus7Choice.INoSpecifiedReason>();
+        noSpecifiedReasonVariantValidator.RuleFor(x => x.Value).NotDefaultValue().WithMessage("GeneratedStatus7Choice.NoSpecifiedReason.Value is required (1..1)."); 
 
         var reasonVariantValidator = new InlineValidator<BeneficialStrategies.Iso20022.Choices.GeneratedStatus7Choice.IReason>();
         reasonVariantValidator.RuleFor(x => x.Code).NotNull().WithMessage("GeneratedStatus7Choice.Reason.Code is required (1..1)."); 

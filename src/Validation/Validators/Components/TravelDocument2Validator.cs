@@ -16,6 +16,7 @@ public partial class TravelDocument2Validator : AbstractValidator<ITravelDocumen
         IValidator<ISOMax3ACountryCode> iSOMax3ACountryCodeValidator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("TravelDocument2.Type is required (1..1)."); 
         RuleFor(x => x.Identification).NotDefaultValue().WithMessage("TravelDocument2.Identification is required (1..1)."); 
         When(x => x.Country is not null, () => RuleFor(x => x.Country!.Value).SetValidator(iSOMax3ACountryCodeValidator!));
         AddHandWrittenRules();

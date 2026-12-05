@@ -18,6 +18,7 @@ public partial class TMSEvent9Validator : AbstractValidator<ITMSEvent9>
     )
     {
         RuleFor(x => x.TimeStamp).NotDefaultValue().WithMessage("TMSEvent9.TimeStamp is required (1..1)."); 
+        RuleFor(x => x.Result).NotDefaultValue().WithMessage("TMSEvent9.Result is required (1..1)."); 
         RuleFor(x => x.ActionIdentification).NotNull().WithMessage("TMSEvent9.ActionIdentification is required (1..1)."); 
         RuleFor(x => x.ActionIdentification).SetValidator(tMSActionIdentification8Validator!);
         RuleFor(x => x.DeviceResponse).SetValidator(deviceResponse5Validator!);

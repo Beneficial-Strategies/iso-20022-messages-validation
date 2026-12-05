@@ -16,6 +16,7 @@ public partial class UnitPrice12Validator : AbstractValidator<IUnitPrice12>
         IValidator<IPriceValue1> priceValue1Validator
     )
     {
+        RuleFor(x => x.Type).NotDefaultValue().WithMessage("UnitPrice12.Type is required (1..1)."); 
         RuleFor(x => x.ExtendedType).NotDefaultValue().WithMessage("UnitPrice12.ExtendedType is required (1..1)."); 
         RuleFor(x => x.Value).NotNull().WithMessage("UnitPrice12.Value is required (1..1)."); 
         RuleFor(x => x.Value).SetValidator(priceValue1Validator!);
