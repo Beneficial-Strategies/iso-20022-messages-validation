@@ -294,6 +294,7 @@ class Gen:
         self.lists = {}
         self.check_names = {}  # the lists of names that a check reads, kept once in a file of their own (see the "check" readings)
         self.ext_used = set()
+        self.in_condition = False  # section() is generating the condition of a rule (see boolean())
         self.vacuous_ok = False  # a rule whose condition names an element the type does not have never applies (see build())
         self.lenient_variants = False  # see rows_of(): a translation may name alternatives of a choice that an older version of the type lacks
         self.lenient_codes = False  # see boolean(): a translation may name codes that an older version of the type lacks
@@ -592,20 +593,37 @@ class Gen:
                             raise Unsupported(f"{lit} is not a member of {t}")
                     return f"{e} {'!=' if neg else '=='} {t}.{name}"
                 return f"{'!' if neg else ''}RuleOps.IsText({e}, \"{lit}\")"
-            return self.walk(x, itype, left, cmp)
+            every = self.walk(x, itype, left, cmp)
+            if self.in_condition and not neg and "[*]" in left:
+                return self.at_least_one(x, itype, left, cmp, every)
+            return every
         if typ in ("WithInList", "NotWithInList"):
             code = right
             members = enum_members(code)
             if members is None:
                 raise Unsupported(f"list {code} is not an enum")
             self.lists[code] = sorted(members)
-            body = self.walk(x, itype, left, lambda e, t, c: f"RuleOps.InList({self.unwrap(e, t)[0]}, CodeLists.{code})")
+            leaf = lambda e, t, c: f"RuleOps.InList({self.unwrap(e, t)[0]}, CodeLists.{code})"
+            body = self.walk(x, itype, left, leaf)
+            if self.in_condition and typ == "WithInList" and "[*]" in left:
+                body = self.at_least_one(x, itype, left, leaf, body)
             return body if typ == "WithInList" else f"!({body})"
         raise Unsupported(f"rule type {typ}")
 
-    def section(self, x, itype, sec):
+    def at_least_one(self, x, itype, left, leaf, every):
+        """The condition of a rule that says a value is (one of) the code(s), over `[*]`, holds when every occurrence has it, and there is one:
+        `All` alone is true of a collection with no item, and the rule would then apply to every message that leaves the collection out
+        ("If InstructionForCreditorAgent/Code contains CHQB" refused every transaction that has no instruction). The same guard as Presence."""
+        return f"({every}) && ({self.walk(x, itype, left.replace('[*]', ''), leaf)})"
+
+    def section(self, x, itype, sec, cond=False):
+        """cond: the section is the condition ("if ...") of a rule, not its consequence; see the guard in boolean()"""
         conn, brs = sec
-        parts = [self.boolean(x, itype, t, l, r) for t, l, r in brs]
+        was, self.in_condition = self.in_condition, cond
+        try:
+            parts = [self.boolean(x, itype, t, l, r) for t, l, r in brs]
+        finally:
+            self.in_condition = was
         if len(parts) == 1:
             return parts[0]
         j = " && " if conn == "AND" else " || "
@@ -865,7 +883,7 @@ def emit_type(g, e, report):
             each, each_cond = (r[3], r[4]) if len(r) > 3 else (None, None)
             if g.vacuous_ok and cond is not None:
                 try:
-                    g.section("x", itype, cond)
+                    g.section("x", itype, cond, cond=True)
                 except Unsupported as u:
                     if "has no member" in str(u):
                         continue  # "if X is present then ...", and the type has no X: the rule never applies
@@ -876,12 +894,12 @@ def emit_type(g, e, report):
                 v = g.var()
                 inner = g.section(v, ct, must)
                 if each_cond is not None:
-                    inner = f"!({g.section(v, ct, each_cond)}) || ({inner})"
+                    inner = f"!({g.section(v, ct, each_cond, cond=True)}) || ({inner})"
                 body = f"(x?.{name_} ?? []).All({v} => {inner})"
-                parts.append(body if cond is None else f"!({g.section('x', itype, cond)}) || ({body})")
+                parts.append(body if cond is None else f"!({g.section('x', itype, cond, cond=True)}) || ({body})")
                 continue
             body_must = g.section("x", itype, must)
-            parts.append(body_must if (kind == "SimpleRule" or cond is None) else f"!({g.section('x', itype, cond)}) || ({body_must})")
+            parts.append(body_must if (kind == "SimpleRule" or cond is None) else f"!({g.section('x', itype, cond, cond=True)}) || ({body_must})")
         if not parts:
             return None
         return parts[0] if len(parts) == 1 else " && ".join(f"({p})" for p in parts)
@@ -1038,7 +1056,7 @@ def emit_type(g, e, report):
             each, each_cond = (r[3], r[4]) if len(r) > 3 else (None, None)
             if g.vacuous_ok and cond is not None:
                 try:
-                    g.section("x", itype, cond)
+                    g.section("x", itype, cond, cond=True)
                 except Unsupported as u:
                     if "has no member" in str(u):
                         continue
@@ -1052,7 +1070,7 @@ def emit_type(g, e, report):
             because = re.sub(r"\[(\d+)\]", lambda m_: f"[{int(m_.group(1)) - 1}]", because)  # the specification counts from 1; a property is named from 0, as the field it names is
             depth = 2
             if cond is not None and kind != "SimpleRule":
-                cond_cs = g.section('x', itype, cond)
+                cond_cs = g.section('x', itype, cond, cond=True)
                 if cond_cs.strip() == "false":
                     continue  # the condition is never met in this type (an element it names is not there): the rule never applies
                 body.append(f"    if ({cond_cs})")
@@ -1073,7 +1091,7 @@ def emit_type(g, e, report):
                 body.append(f"{pad}{{")
                 body.append(f'{pad}    var {row}Name = "{name_}[" + {row}++ + "].";')
                 if each_cond is not None:
-                    body.append(f"{pad}    if ({g.section(v, ct, each_cond)})")
+                    body.append(f"{pad}    if ({g.section(v, ct, each_cond, cond=True)})")
                     body.append(f"{pad}    {{")
                     tests(v, ct, must, f"{row}Name + ", depth * 4 + 8, because)
                     body.append(f"{pad}    }}")
