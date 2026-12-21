@@ -194,7 +194,7 @@ public partial class CorporateActionOption236Validator : AbstractValidator<ICorp
         {
             void Fail(string property, string expected) =>
                 ctx.Report("DissenterRights1Rule", "CorporateActionOption236: If OfferType/Code value is equal to DISS (DissenterRights), then OfferType/Code value equal to NDIS (DissenterRightsNotApplicable) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights1Rule).", property, expected);
-            if ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat14Choice.ICode)?.Value == OfferType5Code.DissenterRights))
+            if (((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat14Choice.ICode)?.Value == OfferType5Code.DissenterRights)) && ((x?.OfferType ?? []).Any(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat14Choice.ICode)?.Value == OfferType5Code.DissenterRights)))
             {
                 var r2 = 0;
                 foreach (var i2 in x?.OfferType ?? [])
@@ -212,7 +212,7 @@ public partial class CorporateActionOption236Validator : AbstractValidator<ICorp
         {
             void Fail(string property, string expected) =>
                 ctx.Report("DissenterRights2Rule", "CorporateActionOption236: If OfferType/Code value is equal to NDIS (DissenterRightsNotApplicable), then OfferType/Code value equal to DISS (DissenterRights) is not allowed in any occurrence of OfferType. (MT 564 NVR C27) (DissenterRights2Rule).", property, expected);
-            if ((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat14Choice.ICode)?.Value == OfferType5Code.DissenterRightsNotApplicable))
+            if (((x?.OfferType ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat14Choice.ICode)?.Value == OfferType5Code.DissenterRightsNotApplicable)) && ((x?.OfferType ?? []).Any(i3 => (i3 as BeneficialStrategies.Iso20022.Choices.OfferTypeFormat14Choice.ICode)?.Value == OfferType5Code.DissenterRightsNotApplicable)))
             {
                 var r2 = 0;
                 foreach (var i2 in x?.OfferType ?? [])

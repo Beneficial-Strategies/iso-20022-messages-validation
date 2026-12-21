@@ -111,7 +111,7 @@ public partial class CreditTransferTransaction54Validator : AbstractValidator<IC
         {
             void Fail(string property, string expected) =>
                 ctx.Report("InstructionForCreditorAgentRule", "CreditTransferTransaction54: If InstructionForCreditorAgent/Code contains CHQB, then CreditorAccount is not allowed. (InstructionForCreditorAgentRule).", property, expected);
-            if ((x?.InstructionForCreditorAgent ?? []).All(i1 => RuleOps.InList(i1?.Code, CodeLists.ValidationRulePayCreditorByCheque1Code)))
+            if (((x?.InstructionForCreditorAgent ?? []).All(i1 => RuleOps.InList(i1?.Code, CodeLists.ValidationRulePayCreditorByCheque1Code))) && ((x?.InstructionForCreditorAgent ?? []).Any(i2 => RuleOps.InList(i2?.Code, CodeLists.ValidationRulePayCreditorByCheque1Code))))
             {
                 if (!(!(x?.CreditorAccount is not null)))
                     Fail("CreditorAccount", "must not be present when InstructionForCreditorAgent[*].Code is in ValidationRulePayCreditorByCheque1Code");

@@ -45,7 +45,7 @@ public partial class FIToFIPaymentStatusReportV07Validator : AbstractValidator<I
         {
             void Fail(string property, string expected) =>
                 ctx.Report("GroupStatusAcceptedRule", "FIToFIPaymentStatusReportV07: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to ACTC (AcceptedTechnicalValidation), ACCP (AcceptedCustomerProfile), ACSP (AcceptedSettlementInProcess), ACSC (AcceptedSettlementCompleted) or ACWC (AcceptedWithChange), then TransactionInformationAndStatus/TransactionStatus must be different from RJCT (Rejected). (GroupStatusAcceptedRule).", property, expected);
-            if ((((x?.OriginalGroupInformationAndStatus ?? []).All(i1 => i1?.GroupStatus is not null)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i2 => i2?.GroupStatus is not null))) && ((x?.OriginalGroupInformationAndStatus ?? []).All(i3 => RuleOps.InList(i3?.GroupStatus, CodeLists.PartialGroupStatus1Code))) && (((x?.TransactionInformationAndStatus ?? []).All(i4 => i4?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i5 => i5?.TransactionStatus is not null))))
+            if ((((x?.OriginalGroupInformationAndStatus ?? []).All(i1 => i1?.GroupStatus is not null)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i2 => i2?.GroupStatus is not null))) && (((x?.OriginalGroupInformationAndStatus ?? []).All(i3 => RuleOps.InList(i3?.GroupStatus, CodeLists.PartialGroupStatus1Code))) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i7 => RuleOps.InList(i7?.GroupStatus, CodeLists.PartialGroupStatus1Code)))) && (((x?.TransactionInformationAndStatus ?? []).All(i4 => i4?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i5 => i5?.TransactionStatus is not null))))
             {
                 var r2 = 0;
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
@@ -63,7 +63,7 @@ public partial class FIToFIPaymentStatusReportV07Validator : AbstractValidator<I
         {
             void Fail(string property, string expected) =>
                 ctx.Report("GroupStatusPendingRule", "FIToFIPaymentStatusReportV07: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to PDNG (Pending), then TransactionInformationAndStatus/TransactionStatus must be different from RJCT (Rejected). (GroupStatusPendingRule).", property, expected);
-            if ((((x?.OriginalGroupInformationAndStatus ?? []).All(i1 => i1?.GroupStatus is not null)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i2 => i2?.GroupStatus is not null))) && ((x?.OriginalGroupInformationAndStatus ?? []).All(i3 => i3?.GroupStatus == TransactionGroupStatus3Code.Pending)) && (((x?.TransactionInformationAndStatus ?? []).All(i4 => i4?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i5 => i5?.TransactionStatus is not null))))
+            if ((((x?.OriginalGroupInformationAndStatus ?? []).All(i1 => i1?.GroupStatus is not null)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i2 => i2?.GroupStatus is not null))) && (((x?.OriginalGroupInformationAndStatus ?? []).All(i3 => i3?.GroupStatus == TransactionGroupStatus3Code.Pending)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i7 => i7?.GroupStatus == TransactionGroupStatus3Code.Pending))) && (((x?.TransactionInformationAndStatus ?? []).All(i4 => i4?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i5 => i5?.TransactionStatus is not null))))
             {
                 var r2 = 0;
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
@@ -81,7 +81,7 @@ public partial class FIToFIPaymentStatusReportV07Validator : AbstractValidator<I
         {
             void Fail(string property, string expected) =>
                 ctx.Report("GroupStatusRejectedRule", "FIToFIPaymentStatusReportV07: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RJCT (Rejected), then TransactionInformationAndStatus/TransactionStatus, if present, must be equal to RJCT (Rejected). (GroupStatusRejectedRule).", property, expected);
-            if ((((x?.OriginalGroupInformationAndStatus ?? []).All(i1 => i1?.GroupStatus is not null)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i2 => i2?.GroupStatus is not null))) && ((x?.OriginalGroupInformationAndStatus ?? []).All(i3 => i3?.GroupStatus == TransactionGroupStatus3Code.Rejected)) && (((x?.TransactionInformationAndStatus ?? []).All(i4 => i4?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i5 => i5?.TransactionStatus is not null))))
+            if ((((x?.OriginalGroupInformationAndStatus ?? []).All(i1 => i1?.GroupStatus is not null)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i2 => i2?.GroupStatus is not null))) && (((x?.OriginalGroupInformationAndStatus ?? []).All(i3 => i3?.GroupStatus == TransactionGroupStatus3Code.Rejected)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i7 => i7?.GroupStatus == TransactionGroupStatus3Code.Rejected))) && (((x?.TransactionInformationAndStatus ?? []).All(i4 => i4?.TransactionStatus is not null)) && ((x?.TransactionInformationAndStatus ?? []).Any(i5 => i5?.TransactionStatus is not null))))
             {
                 var r2 = 0;
                 foreach (var i6 in x?.TransactionInformationAndStatus ?? [])
@@ -99,7 +99,7 @@ public partial class FIToFIPaymentStatusReportV07Validator : AbstractValidator<I
         {
             void Fail(string property, string expected) =>
                 ctx.Report("GroupStatusReceivedRule", "FIToFIPaymentStatusReportV07: If OriginalGroupInformationAndStatus/GroupStatus is present and is equal to RCVD (Received), then TransactionInformationAndStatus/TransactionStatus is not allowed. (GroupStatusReceivedRule).", property, expected);
-            if ((((x?.OriginalGroupInformationAndStatus ?? []).All(i1 => i1?.GroupStatus is not null)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i2 => i2?.GroupStatus is not null))) && ((x?.OriginalGroupInformationAndStatus ?? []).All(i3 => i3?.GroupStatus == TransactionGroupStatus3Code.Received)) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
+            if ((((x?.OriginalGroupInformationAndStatus ?? []).All(i1 => i1?.GroupStatus is not null)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i2 => i2?.GroupStatus is not null))) && (((x?.OriginalGroupInformationAndStatus ?? []).All(i3 => i3?.GroupStatus == TransactionGroupStatus3Code.Received)) && ((x?.OriginalGroupInformationAndStatus ?? []).Any(i6 => i6?.GroupStatus == TransactionGroupStatus3Code.Received))) && (x?.TransactionInformationAndStatus?.Skip(0).FirstOrDefault() is not null))
             {
                 var r2 = 0;
                 foreach (var i5 in x?.TransactionInformationAndStatus ?? [])

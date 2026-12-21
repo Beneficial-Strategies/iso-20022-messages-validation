@@ -70,7 +70,7 @@ class RuleBase(unittest.TestCase):
     def expr(self, xml):
         kind, must, cond = gv.parse_rule(xml)
         body = self.g.section("x", "IA", must)
-        return body if cond is None else f"!({self.g.section('x', 'IA', cond)}) || ({body})"
+        return body if cond is None else f"!({self.g.section('x', 'IA', cond, cond=True)}) || ({body})"
 
 
 class RuleTests(RuleBase):
@@ -83,6 +83,16 @@ class RuleTests(RuleBase):
     def test_absence_without_an_index_means_no_item_has_it(self):
         e = self.expr(rule("SimpleRule", ("mustBe", "AND", [("Absence", "/Coll/X", None)])))
         self.assertEqual(e, "(x?.Coll ?? []).All(i1 => !(i1?.X is not null))")
+
+    def test_a_condition_that_a_value_is_so_in_every_item_asks_for_an_item(self):
+        # "If Coll/X is A, then Opt is absent": All(...) alone is true of an empty collection, and the rule would apply to every message with no item
+        e = self.expr(rule("ComplexRule", ("mustBe", "AND", [("Absence", "/Opt", None)]), ("onCondition", "AND", [("EqualToValue", "/Coll[*]/X", "A")])))
+        self.assertEqual(e, '!(((x?.Coll ?? []).All(i1 => RuleOps.IsText(i1?.X, "A"))) && ((x?.Coll ?? []).Any(i2 => RuleOps.IsText(i2?.X, "A")))) || (!(x?.Opt is not null))')
+
+    def test_a_consequence_that_a_value_is_so_in_every_item_is_left_as_it_is(self):
+        # in the consequence an empty collection passes: a rule never refuses a message the standard accepts
+        e = self.expr(rule("SimpleRule", ("mustBe", "AND", [("EqualToValue", "/Coll[*]/X", "A")])))
+        self.assertEqual(e, '(x?.Coll ?? []).All(i1 => RuleOps.IsText(i1?.X, "A"))')
 
     def test_presence_of_every_item(self):
         # every item has an X, and there is an item: with no item at all, X is not present

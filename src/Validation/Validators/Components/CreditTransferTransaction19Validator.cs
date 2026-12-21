@@ -167,7 +167,7 @@ public partial class CreditTransferTransaction19Validator : AbstractValidator<IC
         {
             void Fail(string property, string expected) =>
                 ctx.Report("InstructionForCreditorAgentRule", "CreditTransferTransaction19: If InstructionForCreditorAgent/Code contains PayCreditorByCheque (CHQB), then CreditorAccount is not allowed. (InstructionForCreditorAgentRule).", property, expected);
-            if ((x?.InstructionForCreditorAgent ?? []).All(i1 => i1?.Code == Instruction3Code.PayCreditorByCheque))
+            if (((x?.InstructionForCreditorAgent ?? []).All(i1 => i1?.Code == Instruction3Code.PayCreditorByCheque)) && ((x?.InstructionForCreditorAgent ?? []).Any(i2 => i2?.Code == Instruction3Code.PayCreditorByCheque)))
             {
                 if (!(!(x?.CreditorAccount is not null)))
                     Fail("CreditorAccount", "must not be present when InstructionForCreditorAgent[*].Code equals PayCreditorByCheque");

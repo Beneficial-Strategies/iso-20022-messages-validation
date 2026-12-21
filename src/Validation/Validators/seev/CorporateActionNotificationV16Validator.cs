@@ -591,7 +591,7 @@ public partial class CorporateActionNotificationV16Validator : AbstractValidator
         {
             void Fail(string property, string expected) =>
                 ctx.Report("BeneficialOwnerBreakdownRequestRule", "CorporateActionNotificationV16: If in at least one occurrence of CorporateActionOptionDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestRule).", property, expected);
-            if ((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest))
+            if (((x?.CorporateActionOptionDetails ?? []).All(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest)) && ((x?.CorporateActionOptionDetails ?? []).Any(i2 => (i2?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest)))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType107Choice.ICode)?.Value == CorporateActionEventType35Code.WithholdingTaxReliefCertification))
                     Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification when CorporateActionOptionDetails[*].OptionType.Code equals BeneficialOwnerBreakdownRequest");
@@ -604,7 +604,7 @@ public partial class CorporateActionNotificationV16Validator : AbstractValidator
         {
             void Fail(string property, string expected) =>
                 ctx.Report("IncentivePremiumEventType1Rule", "CorporateActionNotificationV16: If Code value is equal to INCP (IncentivePremiumPayment) in any occurrence of CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 564 NVR C26) (IncentivePremiumEventType1Rule).", property, expected);
-            if ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.IncentivePremiumPayment))
+            if (((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.IncentivePremiumPayment)) && ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat17Choice.ICode)?.Value == AdditionalBusinessProcess9Code.IncentivePremiumPayment)))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType107Choice.ICode)?.Value == CorporateActionEventType35Code.Consent))
                     Fail("CorporateActionGeneralInformation.EventType.Code", "must equal Consent when CorporateActionDetails.AdditionalBusinessProcessIndicator[*].Code equals IncentivePremiumPayment");

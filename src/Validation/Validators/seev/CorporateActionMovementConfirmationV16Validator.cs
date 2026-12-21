@@ -123,7 +123,7 @@ public partial class CorporateActionMovementConfirmationV16Validator : AbstractV
         {
             void Fail(string property, string expected) =>
                 ctx.Report("IncentivePremiumEventType1Rule", "CorporateActionMovementConfirmationV16: If Code value is equal to INCP (IncentivePremiumPayment) in CorporateActionDetails/AdditionalBusinessProcessIndicator, then CorporateActionGeneralInformation/EventType/Code value must be equal to CONS (Consent). (MT 566 NVR C9) (IncentivePremiumEventType1Rule).", property, expected);
-            if ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment))
+            if (((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).All(i1 => (i1 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment)) && ((x?.CorporateActionDetails?.AdditionalBusinessProcessIndicator ?? []).Any(i2 => (i2 as BeneficialStrategies.Iso20022.Choices.AdditionalBusinessProcessFormat23Choice.ICode)?.Value == AdditionalBusinessProcess12Code.IncentivePremiumPayment)))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType109Choice.ICode)?.Value == CorporateActionEventType37Code.Consent))
                     Fail("CorporateActionGeneralInformation.EventType.Code", "must equal Consent when CorporateActionDetails.AdditionalBusinessProcessIndicator[*].Code equals IncentivePremiumPayment");

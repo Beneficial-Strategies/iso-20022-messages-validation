@@ -238,7 +238,7 @@ public partial class CorporateActionMovementPreliminaryAdviceV12Validator : Abst
         {
             void Fail(string property, string expected) =>
                 ctx.Report("BeneficialOwnerBreakdownRequestRule", "CorporateActionMovementPreliminaryAdviceV12: If in at least one occurrence of CorporateActionMovementDetails, OptionType/Code value is BOBD (BeneficialOwnerBreakdownRequest), then CorporateActionGeneralInformation/EventType/Code value must be WTRC (Withholding Tax Relief Certification). (MT 564 NVR C23). (BeneficialOwnerBreakdownRequestRule).", property, expected);
-            if ((x?.CorporateActionMovementDetails ?? []).All(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest))
+            if (((x?.CorporateActionMovementDetails ?? []).All(i1 => (i1?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest)) && ((x?.CorporateActionMovementDetails ?? []).Any(i2 => (i2?.OptionType as BeneficialStrategies.Iso20022.Choices.CorporateActionOption37Choice.ICode)?.Value == CorporateActionOption15Code.BeneficialOwnerBreakdownRequest)))
             {
                 if (!((x?.CorporateActionGeneralInformation?.EventType as BeneficialStrategies.Iso20022.Choices.CorporateActionEventType86Choice.ICode)?.Value == CorporateActionEventType32Code.WithholdingTaxReliefCertification))
                     Fail("CorporateActionGeneralInformation.EventType.Code", "must equal WithholdingTaxReliefCertification when CorporateActionMovementDetails[*].OptionType.Code equals BeneficialOwnerBreakdownRequest");
