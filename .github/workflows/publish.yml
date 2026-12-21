@@ -42,7 +42,7 @@ jobs:
           else echo "No passed CI run of $GITHUB_SHA on main: the tests run here." >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Build
-        run: dotnet build -c Release
+        run: dotnet build -c Release -m:2 -v:m
 
       - name: Test
         if: steps.ci.outputs.passed == '0'
