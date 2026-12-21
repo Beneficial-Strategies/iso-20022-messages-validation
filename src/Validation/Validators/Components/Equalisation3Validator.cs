@@ -30,7 +30,7 @@ public partial class Equalisation3Validator : AbstractValidator<IEqualisation3>
         {
             void Fail(string property, string expected) =>
                 ctx.Report("RedemptionEqualisationMethodologyTypes1Rule", "Equalisation3: Contingent Liquidation and Depreciation Deposit are mutually exclusive. (RedemptionEqualisationMethodologyTypes1Rule).", property, expected);
-            if ((x?.EqualisationMethodologyType ?? []).All(i1 => i1?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.ContingentLiquidation))
+            if (((x?.EqualisationMethodologyType ?? []).All(i1 => i1?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.ContingentLiquidation)) && ((x?.EqualisationMethodologyType ?? []).Any(i4 => i4?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.ContingentLiquidation)))
             {
                 var r2 = 0;
                 foreach (var i2 in x?.EqualisationMethodologyType ?? [])
@@ -53,7 +53,7 @@ public partial class Equalisation3Validator : AbstractValidator<IEqualisation3>
         {
             void Fail(string property, string expected) =>
                 ctx.Report("RedemptionEqualisationMethodologyTypes2Rule", "Equalisation3: Contingent Liquidation and Depreciation Deposit are mutually exclusive. (RedemptionEqualisationMethodologyTypes2Rule).", property, expected);
-            if ((x?.EqualisationMethodologyType ?? []).All(i1 => i1?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.DepreciationDeposit))
+            if (((x?.EqualisationMethodologyType ?? []).All(i1 => i1?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.DepreciationDeposit)) && ((x?.EqualisationMethodologyType ?? []).Any(i4 => i4?.EqualisationMethodologyTypeCode == EqualisationMethodologyType1Code.DepreciationDeposit)))
             {
                 var r2 = 0;
                 foreach (var i2 in x?.EqualisationMethodologyType ?? [])
